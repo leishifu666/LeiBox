@@ -12,7 +12,7 @@
 
 修改本目录源文件后，运行 `npm run motion:build`、`npm run docs:assets`、`npm run assets:optimize`、`npm run ai:catalog`，生成相应演示、代码包和索引。不要手改生成文件。
 
-`records` 可替换封面、配色、元数据与音源；`defaultSelectedId` 和 `defaultView` 为初始设置。`showPlayer=false` 可关闭媒体区。音源优先用 `audioSrc`；可选 Spotify 专辑使用官方嵌入接口，不自动播放。示例封面保留 Spotify 外链，实际可用性和试听长度由平台决定。
+`records` 可替换封面、配色、元数据与音源；`defaultSelectedId` 和 `defaultView` 为初始设置。`showPlayer=false` 可关闭媒体区。音源优先用 `audioSrc`；可选 Spotify 专辑使用官方嵌入接口，首次主动播放时才加载。准备期间再次点击可取消播放，失败后可重试；选中唱片本身不会加载播放器。示例封面保留 Spotify 图片外链，实际可用性和试听长度由平台决定。
 
 品牌默认为 LEIBOX。容器小于 810 像素宽时切换为纵向书架；高度可用 `options.height` 调整，默认 900 像素。`options.reducedMotion` 可覆盖系统偏好。默认最小高度为 480 像素。
 

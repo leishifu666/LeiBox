@@ -47,7 +47,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (locale !== readLocale()) return;
     document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
     document.documentElement.dataset.locale = locale;
-    if (locale === "zh") loadChineseFonts(document);
+    if (locale === "zh") return loadChineseFonts(document);
   }, [locale]);
   const value = useMemo(() => ({ locale, setLocale, t: (text: string) => translateText(text, locale) }), [locale, setLocale]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

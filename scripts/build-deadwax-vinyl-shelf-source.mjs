@@ -22,7 +22,28 @@ export async function buildDeadwaxVinylShelfSource() {
   const entry=`import { mountDeadwaxVinylShelf as mountScene } from './mount';\nconst css=${JSON.stringify(css)};\nexport function mountDeadwaxVinylShelf(target,options={}){return mountScene(target,options,css);}`;
   const settings={stdin:{contents:entry,resolveDir:folder,sourcefile:'leibox-deadwax-entry.js'},bundle:true,write:false,platform:'browser',target:'es2020',legalComments:'inline',logLevel:'silent',plugins:[{name:'deadwax-css',setup(bundler){bundler.onLoad({filter:/deadwax\.css$/},()=>({contents:'',loader:'js'}));}}]};
   const packaged=await build({...settings,format:'esm',external});
-  const standalone=await build({...settings,stdin:{...settings.stdin,contents:entry+`\nconst scene=mountDeadwaxVinylShelf(document.getElementById('deadwax-demo'),{height:innerHeight});\nconst resize=()=>scene.update({height:innerHeight});addEventListener('resize',resize);addEventListener('pagehide',()=>{removeEventListener('resize',resize);scene.destroy();},{once:true});`},format:'iife',minify:true,define:{'process.env.NODE_ENV':'"production"'}});
+  const standalone=await build({...settings,stdin:{...settings.stdin,contents:entry+`
+const scene = mountDeadwaxVinylShelf(document.getElementById('deadwax-demo'), { height: innerHeight });
+let previewReady = false;
+const announceReady = () => {
+  if (previewReady || !scene.root.querySelector('.dw-root[data-ready=true]')) return;
+  previewReady = true;
+  readyObserver.disconnect();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    parent.postMessage({ type: 'leibox-preview-ready', slug: 'deadwax-vinyl-shelf' }, '*');
+  }));
+};
+const readyObserver = new MutationObserver(announceReady);
+readyObserver.observe(scene.root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-ready'] });
+announceReady();
+const resize = () => scene.update({ height: innerHeight });
+addEventListener('resize', resize);
+addEventListener('pagehide', () => {
+  removeEventListener('resize', resize);
+  readyObserver.disconnect();
+  scene.destroy();
+}, { once: true });
+`},format:'iife',minify:true,define:{'process.env.NODE_ENV':'"production"'}});
   await fs.mkdir('public/motion',{recursive:true});
   await fs.writeFile('public/motion/deadwax-vinyl-shelf.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deadwax Vinyl Shelf · LeiBox</title><style>html,body{margin:0;background:#e4ded3}</style></head><body><div id="deadwax-demo"></div><script>${standalone.outputFiles[0].text.replaceAll('</script','<\\/script')}</script></body></html>`);
   return '/* CSS 3D record shelf inspired by Filatov Design. React scene shared by all framework adapters. */\n'+packaged.outputFiles[0].text;

@@ -101,3 +101,6 @@
 @container(width < 810px){.dw-header{height:56px;padding:0 16px;grid-template-columns:1fr}.dw-views,.dw-status{display:none}.dw-root .dw-artist,.dw-root .dw-meta{font-size:12px;line-height:16px}}
 .dw-root[data-reduced-motion=true] *{transition:none!important}.dw-root[data-reduced-motion=true] .dw-cursor{display:none!important}.dw-root[data-reduced-motion=true][data-pointer=true],.dw-root[data-reduced-motion=true][data-pointer=true] button{cursor:auto}
 @media(prefers-reduced-motion:reduce){.dw-root:not([data-reduced-motion=false]) *{transition:none!important}.dw-root:not([data-reduced-motion=false]) .dw-cursor{display:none!important}.dw-root:not([data-reduced-motion=false])[data-pointer=true],.dw-root:not([data-reduced-motion=false])[data-pointer=true] button{cursor:auto}}
+
+.dw-spotify-placeholder{position:absolute;inset:0}
+.dw-track a{display:flex;align-items:center;gap:5px;color:inherit;text-decoration:underline}

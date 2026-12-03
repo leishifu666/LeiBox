@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ExternalLink, RotateCcw } from "lucide-react";
 import { T, useLanguage } from "@/components/common/language-provider";
 import { MotionDemoFrame } from "@/components/docs/component-doc-chrome";
@@ -8,6 +8,7 @@ import { motionDocuments } from "@/lib/motion-document";
 import { sendMotionRenderSize } from "@/lib/motion-render-size";
 import { optimizedImage } from "@/lib/optimized-image";
 import { siteMotionUrl, usesViewportMotionPlayback } from "@/lib/site-motion";
+import { isolatedPreviewDocument } from "@/lib/isolated-preview-document";
 
 export function MotionPreview({ slug, name, width, height, responsive = false, poster }: {
   slug: string; name: string; width: number; height: number; responsive?: boolean; poster?: string;
@@ -24,7 +25,12 @@ export function MotionPreview({ slug, name, width, height, responsive = false, p
   const url = siteMotionUrl(slug);
   const key = `${url}:${version}`;
   const html = started && content.key === key ? content.html : "";
+  const isolatedDocument = useMemo(() => {
+    if (!html || slug !== "deadwax-vinyl-shelf") return undefined;
+    return isolatedPreviewDocument(html, new URL(url, window.location.href).href);
+  }, [html, slug, url]);
   const library = html.includes("data-leibox-library");
+  const explicitReady = library || slug === "deadwax-vinyl-shelf";
   const failed = started && content.key === key && content.failed;
   useEffect(() => {
     if (!started) return;
@@ -80,7 +86,7 @@ export function MotionPreview({ slug, name, width, height, responsive = false, p
     if (library) iframe.current?.contentWindow?.postMessage({ type: "leibox-library-locale", locale }, "*");
   }, [library, locale, version]);
   useEffect(() => {
-    if (!library || !poster) return;
+    if (!explicitReady || !poster) return;
     const receive = (event: MessageEvent) => {
       if (event.source === iframe.current?.contentWindow && event.data?.type === "leibox-preview-ready" && event.data?.slug === slug) {
         setLoadedKey(key);
@@ -88,7 +94,7 @@ export function MotionPreview({ slug, name, width, height, responsive = false, p
     };
     window.addEventListener("message", receive);
     return () => window.removeEventListener("message", receive);
-  }, [library, poster, slug, key]);
+  }, [explicitReady, poster, slug, key]);
   return (
     <div>
       <MotionDemoFrame width={width} height={height} responsive={responsive} viewportRef={ref} borderless={viewportPlayback}>
@@ -101,14 +107,16 @@ export function MotionPreview({ slug, name, width, height, responsive = false, p
           <iframe
             ref={iframe}
             key={key}
-            srcDoc={html}
+            src={isolatedDocument}
+            srcDoc={isolatedDocument ? undefined : html}
             onLoad={() => {
               sendMotionRenderSize(iframe.current, slug);
               if (library) iframe.current?.contentWindow?.postMessage({ type: "leibox-library-locale", locale }, "*");
-              if (poster && !library) setLoadedKey(key);
+              if (poster && !explicitReady) setLoadedKey(key);
             }}
             title={t(name)}
-            sandbox={slug === "spider-music-player" || slug === "deadwax-vinyl-shelf" ? "allow-scripts allow-popups allow-popups-to-escape-sandbox" : "allow-scripts"}
+            // data: keeps this document opaque; allow-same-origin preserves Spotify's own child origin.
+            sandbox={isolatedDocument ? "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" : slug === "spider-music-player" ? "allow-scripts allow-popups allow-popups-to-escape-sandbox" : "allow-scripts"}
             allow={slug === "deadwax-vinyl-shelf" ? "autoplay; clipboard-write; encrypted-media; fullscreen" : "clipboard-write"}
             style={{ width: responsive ? "100%" : Math.max(width, available), height, border: 0, display: "block", transform: `scale(${scale})`, transformOrigin: "top left" }}
           />

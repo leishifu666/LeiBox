@@ -3,7 +3,7 @@
 import { T } from "@/components/common/language-provider";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { InteractionPreview } from "@/components/common/interaction-preview";
 import { PreviewVideo } from "@/components/common/preview-video";
@@ -70,41 +70,121 @@ function GalleryCard({
 
 function MarqueeRow({ row, near }: { row: typeof ROWS[number]; near: boolean }) {
   const root = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState<Set<number>>(new Set());
+  const track = useRef<HTMLDivElement>(null);
+  const [window, setWindow] = useState({ start: 0, end: 1, pitch: 272 });
   const [focused, setFocused] = useState<number>();
+  const pendingFocus = useRef<number | undefined>(undefined);
+  const movingFocus = useRef(false);
+  const pointerFocus = useRef(false);
 
   useEffect(() => {
-    const element = root.current;
-    if (!element || !near) return;
-    // One observer per track also sees cards moving under its overflow clip.
-    const observer = new IntersectionObserver(entries => {
-      setVisible(previous => {
-        const next = new Set(previous);
-        for (const entry of entries) {
-          const index = Number((entry.target as HTMLElement).dataset.marqueeSlot);
-          if (entry.isIntersecting) next.add(index);
-          else next.delete(index);
-        }
-        return next;
-      });
-    }, { root: element, rootMargin: "0px 320px" });
-    element.querySelectorAll("[data-marquee-slot]").forEach(slot => observer.observe(slot));
-    return () => observer.disconnect();
-  }, [near]);
+    const pointer = () => { pointerFocus.current = true; };
+    const keyboard = () => { pointerFocus.current = false; };
+    document.addEventListener("pointerdown", pointer, true);
+    document.addEventListener("keydown", keyboard, true);
+    return () => {
+      document.removeEventListener("pointerdown", pointer, true);
+      document.removeEventListener("keydown", keyboard, true);
+    };
+  }, []);
+  const count = row.items.length;
 
-  return <div ref={root} className="marquee" onFocusCapture={event => {
+  useLayoutEffect(() => {
+    const element = root.current;
+    const belt = track.current;
+    if (!element || !belt) return;
+    let frame = 0;
+    let lastSample = -Infinity;
+    const measure = () => {
+      const card = belt.querySelector<HTMLElement>("[data-component-home-card]");
+      const pitch = (card?.getBoundingClientRect().width || 256) + 16;
+      const offset = -new DOMMatrixReadOnly(getComputedStyle(belt).transform).m41;
+      const start = Math.max(0, Math.floor(offset / pitch) - 1);
+      const end = Math.min(count * 2, Math.ceil((offset + element.clientWidth) / pitch) + 1);
+      setWindow(previous => previous.start === start && previous.end === end && previous.pitch === pitch
+        ? previous : { start, end, pitch });
+    };
+    const resize = new ResizeObserver(measure);
+    resize.observe(element);
+    measure();
+    // The compositor owns every animation frame. React only changes the small
+    // window when a card crosses its boundary (at most once per 100ms sample).
+    const sample = (time: number) => {
+      if (time - lastSample >= 100) { measure(); lastSample = time; }
+      frame = requestAnimationFrame(sample);
+    };
+    if (near) frame = requestAnimationFrame(sample);
+    return () => { resize.disconnect(); cancelAnimationFrame(frame); };
+  }, [near, count]);
+
+  useLayoutEffect(() => {
+    const slot = pendingFocus.current;
+    if (slot === undefined) return;
+    const link = track.current?.querySelector<HTMLAnchorElement>(`[data-marquee-slot="${slot}"] a`);
+    if (link) {
+      pendingFocus.current = undefined;
+      movingFocus.current = true;
+      link.focus({ preventScroll: true });
+      movingFocus.current = false;
+    }
+  });
+
+  const focusItem = (index: number) => {
+    const belt = track.current;
+    const element = root.current;
+    if (!belt || !element) return;
+    const slot = Math.max(0, Math.min(count - 1, index));
+    const offset = Math.max(0, slot * window.pitch - (element.clientWidth - window.pitch) / 2);
+    const animation = belt.getAnimations()[0];
+    if (animation) {
+      const duration = Number(animation.effect?.getTiming().duration);
+      const fraction = offset / (count * window.pitch);
+      // At an exact reverse iteration boundary CSS jumps to the duplicate
+      // track. Stay just inside the iteration so the focused first copy stays visible.
+      animation.currentTime = row.direction === "reverse"
+        ? Math.max(0, (1 - fraction) * duration - .001)
+        : fraction * duration;
+    } else belt.style.transform = `translateX(${-offset}px)`;
+    pendingFocus.current = slot;
+    setFocused(slot);
+    setWindow(previous => ({ ...previous,
+      start: Math.max(0, Math.floor(offset / previous.pitch) - 1),
+      end: Math.min(count * 2, Math.ceil((offset + element.clientWidth) / previous.pitch) + 1),
+    }));
+  };
+  const slots = Array.from({ length: Math.max(0, window.end - window.start) }, (_, i) => window.start + i);
+  // Keep the actual focused anchor mounted even when the window is resized.
+  if (focused !== undefined && !slots.includes(focused)) slots.push(focused);
+  slots.sort((a, b) => a - b);
+
+  return <div ref={root} className="marquee" onKeyDown={event => {
+    if (focused === undefined) return;
+    const index = focused % count;
+    const delta = event.key === "ArrowRight" || (event.key === "Tab" && !event.shiftKey) ? 1
+      : event.key === "ArrowLeft" || (event.key === "Tab" && event.shiftKey) ? -1 : 0;
+    if (event.key === "Home" || event.key === "End") {
+      event.preventDefault(); focusItem(event.key === "Home" ? 0 : count - 1);
+    } else if (delta && (event.key !== "Tab" || (index + delta >= 0 && index + delta < count))) {
+      event.preventDefault(); focusItem((index + delta + count) % count);
+    }
+  }} onFocusCapture={event => {
     const slot = (event.target as Element).closest<HTMLElement>("[data-marquee-slot]");
-    if (slot) setFocused(Number(slot.dataset.marqueeSlot));
+    if (!slot) return;
+    if (!pointerFocus.current && !movingFocus.current && !event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      const fromAfter = event.relatedTarget instanceof Node && Boolean(event.currentTarget.compareDocumentPosition(event.relatedTarget) & Node.DOCUMENT_POSITION_FOLLOWING);
+      focusItem(fromAfter ? count - 1 : 0);
+    } else setFocused(Number(slot.dataset.marqueeSlot));
   }} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(undefined); }}>
-    <div className="marquee-track" data-direction={row.direction} data-ready="" data-in-view={near ? "" : undefined} style={{ "--marquee-duration": row.duration } as React.CSSProperties}>
-      {[0, 1].map(copy => <ul key={copy} aria-hidden={copy === 1 || undefined} className="flex gap-4 pr-4">
-        {row.items.map((component, index) => {
-          const slot = copy * row.items.length + index;
-          return <li key={component.href} data-marquee-slot={slot}>
-            <GalleryCard component={component} focusable={copy === 0} mediaActive={near && (visible.has(slot) || focused === slot)} />
-          </li>;
-        })}
-      </ul>)}
+    <div ref={track} className="marquee-track [--marquee-pitch:272px] sm:[--marquee-pitch:304px]" data-direction={row.direction} data-ready="" data-in-view={near ? "" : undefined}
+      style={{ "--marquee-duration": row.duration, width: `calc(var(--marquee-pitch) * ${count * 2})` } as React.CSSProperties}>
+      <ul className="relative" style={{ width: `calc(var(--marquee-pitch) * ${count * 2})`, height: "calc((var(--marquee-pitch) - 34px) * .75 + 18px)" }}>
+        {slots.map(slot => <li key={slot} data-marquee-slot={slot}
+          className="absolute top-0" style={{ left: `calc(var(--marquee-pitch) * ${slot})` }}>
+          <GalleryCard component={row.items[slot % count]}
+            focusable={focused === undefined ? slot === window.start + (window.start > 0 ? 1 : 0) : slot === focused}
+            mediaActive={near} />
+        </li>)}
+      </ul>
     </div>
   </div>;
 }

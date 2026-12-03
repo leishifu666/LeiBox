@@ -90,10 +90,6 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: FONT_BOOTSTRAP_SCRIPT }} />
-        <noscript>
-          {/* eslint-disable-next-line @next/next/no-css-tags -- Font fallback when the locale bootstrap cannot run. */}
-          <link rel="stylesheet" href="/fonts/misans.css" />
-        </noscript>
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <ThemeProvider>

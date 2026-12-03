@@ -53,7 +53,7 @@ test('errors and APIs are not cached and RSC never becomes a long-lived document
   assert.match(page.headers.get('cache-control'), /no-cache|max-age=0/);
   const rsc = await fetch(base + '/components.txt', { method: 'HEAD' });
   assert.match(rsc.headers.get('content-type'), /text\/x-component/);
-  assert.match(rsc.headers.get('cache-control'), /no-cache|max-age=0/);
+  assert.equal(rsc.headers.get('cache-control'), 'no-cache');
 });
 test('versioned runtime HTML, scripts and fonts are immutable and usable by opaque frames', async () => {
   const manifest = JSON.parse(await fs.readFile('public/site-motion-manifest.json', 'utf8'));

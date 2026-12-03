@@ -6,6 +6,7 @@ import {spawn} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {deploymentGitOptions} from './git-options.mjs';
+import {verifyPublicRelease} from './public-verification.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const args=process.argv.slice(2),dry=args.includes('--prepare-only'),checkOnly=args.includes('--check');
 if(args.length===1&&args[0]==='--help'){
@@ -72,7 +73,7 @@ try{
  await fs.symlink(path.join(root,'node_modules'),path.join(source,'node_modules'),process.platform==='win32'?'junction':'dir');
  const npm=process.env.npm_execpath;if(!npm)throw new Error('Use npm run deploy:server');
  await run(process.execPath,[npm,'run','build'],{cwd:source,env:{...process.env,NEXT_PUBLIC_SITE_URL:config.siteUrl}});
- await run(process.execPath,['--test','scripts/performance-budget.test.mjs','scripts/leibox-skill.test.mjs','scripts/collection-cli.test.mjs','scripts/deploy/test_server.mjs'],{cwd:source});
+ await run(process.execPath,['--test','scripts/performance-budget.test.mjs','scripts/leibox-skill.test.mjs','scripts/collection-cli.test.mjs','scripts/deploy/test_server.mjs','scripts/deploy/public-verification.test.mjs'],{cwd:source});
  await run(config.python||'python',['-m','unittest','discover','-s','scripts/deploy','-p','test_*.py']);
  await fs.writeFile(path.join(folder,'baseline.json'),baseline);
  // Read site files from the commit and use the publisher paired with the installed receiver.
@@ -86,6 +87,10 @@ try{
  const receipt=JSON.parse(output);if(receipt.commit!==commit)throw new Error('Server returned the wrong revision');
  if(receipt.archiveSha256!==sha256(await fs.readFile(path.join(folder,'release.tar.gz'))))throw new Error('Server received a different archive');
  await fs.writeFile(path.join(folder,'receipt.json'),JSON.stringify(receipt,null,2));
+ const readPublic=route=>async fresh=>{
+  const response=await publicGet(config.siteUrl,route,fresh);
+  return {status:response.status,hash:sha256(Buffer.from(await response.arrayBuffer()))};
+ };
  const previousPaths=new Set(current.files.map(item=>item.path));
  const newDetails=manifest.files
   .filter(item=>!previousPaths.has(item.path)&&detailPattern.test(item.path))
@@ -93,13 +98,15 @@ try{
  for(const route of new Set(['/components',catalogPath,...(config.verifyRoutes??[]),...newDetails])){
   const file=route.endsWith('.json')?'out'+route:'out'+route+'.html';
   const expected=manifest.files.find(item=>item.path===file);
-  if(!expected||await publicHash(config.siteUrl,route)!==expected.sha256)throw new Error(`Public payload differs: ${route}`);
+  if(!expected)throw new Error(`No release payload: ${route}`);
+  await verifyPublicRelease({route,expectedHash:expected.sha256,previousHash:current.files.find(item=>item.path===file)?.sha256,read:readPublic(route)});
+  const rscFile='out'+route+'.txt';
+  const rsc=manifest.files.find(item=>item.path===rscFile);
+  if(rsc)await verifyPublicRelease({route:route+'.txt',expectedHash:rsc.sha256,previousHash:current.files.find(item=>item.path===rscFile)?.sha256,read:readPublic(route+'.txt')});
  }
  const retiredDetails=manifest.retired.filter(item=>detailPattern.test(item.path)).map(item=>'/docs/animations/'+item.path.match(detailPattern)[1]);
  for(const route of retiredDetails){
-  const response=await publicGet(config.siteUrl,route);
-  if(![404,410].includes(response.status))throw new Error(`Retired page is still public: ${route} (${response.status})`);
-  await response.body?.cancel();
+  await verifyPublicRelease({route,retired:true,previousHash:current.files.find(item=>item.path==='out'+route+'.html')?.sha256,read:readPublic(route)});
  }
  console.log(JSON.stringify({...receipt,publicVerified:true,retiredDetails,receipt:path.join(folder,'receipt.json')},null,2));
 }catch(error){console.error(error.message);process.exitCode=1;}

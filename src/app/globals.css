@@ -19,7 +19,7 @@ html[data-locale="zh"] h1.hero-enter, html[lang="zh-CN"] h1.hero-enter {
   --color-foreground: var(--foreground);
   --font-sans: var(--font-site-sans);
   /* Put MiSans before generic fallbacks so Chinese in code also stays consistent. */
-  --font-mono: "GeistMono", "MiSans VF", monospace;
+  --font-mono: "GeistMono", var(--font-chinese), monospace;
   --font-heading: var(--font-site-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -60,7 +60,8 @@ html[data-locale="zh"] h1.hero-enter, html[lang="zh-CN"] h1.hero-enter {
 }
 
 :root {
-  --font-site-sans: var(--font-geist-sans), "MiSans VF", sans-serif;
+  --font-chinese: "MiSans VF", "MiSans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui;
+  --font-site-sans: var(--font-geist-sans), var(--font-chinese), sans-serif;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);

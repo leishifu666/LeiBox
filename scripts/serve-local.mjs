@@ -5,6 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Readable } from 'node:stream';
 import { isIP } from 'node:net';
+import { createGzip } from 'node:zlib';
+import { pipeline } from 'node:stream/promises';
 import { createContactHandler } from './contact-mail.mjs';
 
 // Local preview of the static Next export. No upstream form submissions.
@@ -13,10 +15,27 @@ const port = Number(process.env.PORT || 3000);
 // Enable only behind a local proxy that overwrites these forwarded headers.
 const trustProxy = process.env.TRUST_PROXY === 'true';
 const contact = createContactHandler();
+// Enable only after the edge key/bypass rules in docs/ROUTE-CACHE.md are applied.
+const routeCacheSeconds = Number(process.env.PUBLIC_ROUTE_CACHE_SECONDS || 0);
+if (!Number.isInteger(routeCacheSeconds) || routeCacheSeconds < 0 || routeCacheSeconds > 60) {
+ throw new Error('PUBLIC_ROUTE_CACHE_SECONDS must be an integer from 0 to 60');
+}
+const exportedRouteCacheSeconds = Number(process.env.EXPORTED_ROUTE_CACHE_SECONDS ?? 0);
+if (!Number.isInteger(exportedRouteCacheSeconds) || exportedRouteCacheSeconds < 0 || exportedRouteCacheSeconds > 60) {
+ throw new Error('EXPORTED_ROUTE_CACHE_SECONDS must be an integer from 0 to 60');
+}
+const representationHeaders = ['rsc', 'next-router-state-tree', 'next-router-prefetch', 'next-url'];
+const gzipAccepted = (header = '') => {
+ const encodings = header.toLowerCase().split(',').map(value => value.trim().split(';'));
+ const gzip = encodings.find(([name]) => name === 'gzip') || encodings.find(([name]) => name === '*');
+ return !!gzip && !gzip.slice(1).some(value => /^\s*q\s*=\s*0(?:\.0*)?\s*$/.test(value));
+};
 const mime = {'.html':'text/html; charset=utf-8','.txt':'text/x-component; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.avif':'image/avif','.ico':'image/x-icon','.woff':'font/woff','.woff2':'font/woff2','.mp4':'video/mp4','.webm':'video/webm','.glb':'model/gltf-binary','.wasm':'application/wasm'};
 const json=(res,status,body)=>{res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store'});res.end(JSON.stringify(body));};
 const server=http.createServer(async(req,res)=>{
  try{
+  // Every early error, unknown API and privacy response starts uncacheable.
+  res.setHeader('cache-control','no-store');
   const url=new URL(req.url,'http://localhost');
   if(url.pathname==='/api/contact'){
    const headers=new Headers();
@@ -47,24 +66,45 @@ const server=http.createServer(async(req,res)=>{
    // Exercise the original success state without storing or sending the email.
    return json(res,200,{ok:true,localPreview:true});
   }
+  if(url.pathname.startsWith('/api/'))return json(res,404,{error:'Not found.'});
   if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);return res.end();}
   let pathname;try{pathname=decodeURIComponent(url.pathname);}catch{res.writeHead(400);return res.end();}
+  if(pathname.split('/').some(part=>part.startsWith('.')&&part!=='.well-known')){res.writeHead(404);return res.end();}
   const resolved=path.resolve(root,'.'+pathname);
   if(resolved!==root&&!resolved.startsWith(root+path.sep)){res.writeHead(403);return res.end();}
   let candidates=[resolved];
   // Next 16 requests flat segment names; the exporter writes nested segments.
   const segment=path.basename(resolved).match(/^(__next\.[^.]+)\.(.+)\.txt$/);
   if(segment)candidates.unshift(path.join(path.dirname(resolved),segment[1],...segment[2].split('.'))+'.txt');
-  if(req.headers.rsc==='1'||url.searchParams.has('_rsc')) candidates=[...candidates,resolved+'.txt',path.join(resolved,'index.txt')];
+  if(req.headers.rsc==='1'||url.searchParams.has('_rsc')) candidates=[resolved+'.txt',path.join(resolved,'index.txt'),...candidates];
   candidates.push(resolved+'.html',path.join(resolved,'index.html'));
   let file,stat;for(const candidate of candidates){try{const s=await fsp.stat(candidate);if(s.isFile()){file=candidate;stat=s;break;}}catch{}}
   if(!file){file=path.join(root,'404.html');try{stat=await fsp.stat(file);}catch{res.writeHead(503,{'content-type':'text/plain; charset=utf-8'});return res.end('Run npm run build before npm start.');}res.statusCode=404;}
-  res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');
   const relative=path.relative(root,file).split(path.sep).join('/');
+  const txt = path.extname(file) === '.txt';
+  const exportedRsc = txt && (/^__next(?:\.|\/)/.test(path.basename(file)) || /(?:^|\/)__next\.[^/]+\//.test(relative) ||
+   await fsp.stat(file.slice(0,-4)+'.html').then(s=>s.isFile(),()=>false));
+  if(relative==='404.html'||relative==='404.txt')res.statusCode=404;
+  res.setHeader('content-type',txt&&!exportedRsc?'text/plain; charset=utf-8':mime[path.extname(file)]||'application/octet-stream');
   const runtime=/^assets\/motion\/(?:[\w-]+-)?[a-f0-9]{24}\.(?:html|js|css|woff2?)$/.test(relative);
   const immutable=runtime||relative.startsWith('_next/static/')||relative.startsWith('assets/optimized/')||relative.startsWith('fonts/misans/')||/^doc-assets\/[a-f0-9]{24}\.json$/.test(relative);
   const mutableStatic=/^(?:assets|landing|motion|fonts)\//.test(relative)||/\.(?:svg|ico|png|webmanifest)$/.test(relative);
-  res.setHeader('cache-control',res.statusCode===404?'no-store':immutable?'public,max-age=31536000,immutable':mutableStatic?'public,max-age=3600':'no-cache');
+  const route = (path.extname(file)==='.html'||exportedRsc) && !immutable && !mutableStatic;
+  const privateRequest = !!(req.headers.authorization || req.headers.cookie);
+  const explicitRsc = pathname.endsWith('.txt') && exportedRsc;
+  const explicitHtml = pathname.endsWith('.html') && path.extname(file)==='.html';
+  const explicitDocument = explicitRsc || explicitHtml;
+  const headerVariant = !explicitDocument && representationHeaders.some(name => req.headers[name] !== undefined);
+  // Explicit exported .txt files have their own URL. Header-selected representations
+  // and arbitrary queries stay uncacheable even when route caching is enabled.
+  const routeCacheable = route && !headerVariant && [...url.searchParams.keys()].every(key => key === '_rsc') &&
+   (!url.search || explicitRsc);
+  const cacheSeconds = explicitDocument ? exportedRouteCacheSeconds : routeCacheSeconds;
+  res.setHeader('vary', route && !explicitDocument ? 'Accept-Encoding, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url' : 'Accept-Encoding');
+  res.setHeader('cache-control',res.statusCode===404||(route&&(privateRequest||headerVariant||req.headers.range))?'no-store':
+   immutable?'public,max-age=31536000,immutable':mutableStatic?'public,max-age=3600':
+   routeCacheable&&cacheSeconds?`public,max-age=0,s-maxage=${cacheSeconds},must-revalidate`:
+   !route||routeCacheable?'no-cache':'no-store');
   if(runtime)res.setHeader('access-control-allow-origin','*');
   // Weak validators describe this file version, independently of proxy compression.
   const etag=`W/"${stat.size.toString(16)}-${stat.mtimeMs.toString(16)}"`;
@@ -80,7 +120,13 @@ const server=http.createServer(async(req,res)=>{
    if(start>end||start>=stat.size){res.writeHead(416,{'content-range':`bytes */${stat.size}`});return res.end();}
    res.writeHead(206,{'content-range':`bytes ${start}-${end}/${stat.size}`,'content-length':end-start+1});if(req.method==='HEAD')return res.end();return fs.createReadStream(file,{start,end}).pipe(res);
   }
-  res.setHeader('content-length',stat.size);if(req.method==='HEAD')return res.end();fs.createReadStream(file).pipe(res);
- }catch(error){if(!res.headersSent)res.writeHead(500);res.end('Local preview error.');console.error(error.message);}
+  const compressible = /^(?:text\/|application\/(?:javascript|json|xml)|image\/svg\+xml)/.test(res.getHeader('content-type'));
+  if(stat.size>=1024&&compressible&&gzipAccepted(req.headers['accept-encoding'])){
+   res.setHeader('content-encoding','gzip');
+   if(req.method==='HEAD')return res.end();
+   await pipeline(fs.createReadStream(file),createGzip(),res);return;
+  }
+  res.setHeader('content-length',stat.size);if(req.method==='HEAD')return res.end();await pipeline(fs.createReadStream(file),res);
+ }catch(error){if(!res.headersSent){res.setHeader('cache-control','no-store');res.removeHeader('content-length');res.removeHeader('content-encoding');res.writeHead(500);}res.end('Local preview error.');console.error(error.message);}
 });
 server.listen(port,'127.0.0.1',()=>console.log(`LeiBox local preview: http://127.0.0.1:${port}\nNewsletter is simulated locally. Contact sends only when server mail settings are configured.`));
