@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "LeiBox UI collection metadata",
-  "revision": "243e3d9c2218197a91f87c00369f13224360cf3dc13dd58bbcc2d17292ef0e74",
+  "revision": "993be4828d80a136008c5ceb334a297cd82727c872c69edb5d37d52b721cd082",
   "siteOrigin": "https://leibox.pantoria.cn",
   "links": {
     "searchIndex": "/ai/search-index.json",
@@ -93,6 +93,262 @@
         "notice": {
           "en": "Use the GitHub source and the LeiBox documentation to integrate this React / Next.js example.",
           "zh": "通过 GitHub 查看 React / Next.js 源码，结合 LeiBox 文档接入。"
+        }
+      }
+    },
+    {
+      "slug": "deadwax-vinyl-shelf",
+      "name": {
+        "en": "Deadwax Vinyl Shelf",
+        "zh": "黑胶唱片书架"
+      },
+      "description": {
+        "en": "Pull a vinyl sleeve from a textured record shelf, slide out the disc and switch to a horizontal pile with album-colored backgrounds.",
+        "zh": "从有纸张纹理的唱片架抽出立体封套，滑出黑胶唱片，并切换为横向堆叠，背景随专辑配色变化。"
+      },
+      "keywords": "黑胶 唱片 唱片架 书架 专辑 音乐 播放器 抽片 立体封套 堆叠 vinyl record shelf pile album music player deadwax filatov",
+      "docsPath": "/docs/animations/deadwax-vinyl-shelf",
+      "detailPath": "/ai/components/deadwax-vinyl-shelf.json",
+      "markdownPath": "/ai/components/deadwax-vinyl-shelf.md",
+      "previewPath": "/assets/components/deadwax-vinyl-shelf.png",
+      "discovery": {
+        "category": "media",
+        "useCases": [
+          "黑胶唱片收藏与音乐展示",
+          "抽出立体封套的专辑书架",
+          "interactive vinyl record shelf and album pile"
+        ],
+        "searchTerms": [
+          "黑胶",
+          "唱片",
+          "唱片架",
+          "书架",
+          "抽片",
+          "堆叠",
+          "音乐",
+          "专辑",
+          "vinyl",
+          "record",
+          "shelf",
+          "pile",
+          "album",
+          "deadwax",
+          "filatov"
+        ],
+        "visualTags": [
+          "skeuomorphic",
+          "css-3d",
+          "paper",
+          "vinyl",
+          "album",
+          "color-adaptive"
+        ],
+        "interactions": [
+          "click",
+          "drag",
+          "scroll",
+          "touch",
+          "keyboard",
+          "audio"
+        ],
+        "caveat": "六框架入口共享 React 场景，均需 React / React DOM。示例封面与可选 Spotify 播放依赖外部服务；支持自有封面与原生音频，不保证完整音乐播放时长。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Reusable React/CSS 3D sleeve scene with GSAP timing, adapted to LeiBox’s six framework lifecycle entries. Spotify is used only as an optional external audio embed.",
+        "designReference": "https://demo.filatov.design/deadwax/",
+        "designAuthor": "Filatov Design",
+        "license": "No license for the reference website or album artwork is implied. Demo artwork remains linked to Spotify; replace it with your own assets for production. Archivo and Martian Mono retain their SIL Open Font License notices."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "model-ring-lookbook",
+      "name": {
+        "en": "Model Ring Lookbook",
+        "zh": "模特环形轮播"
+      },
+      "description": {
+        "en": "Drag a perspective ring of model cutouts, morph it into a grid and open shoppable hotspots with a printing receipt.",
+        "zh": "拖动带透视景深的人物环形轮播，变形为九宫格，并展开商品热点与打印式小票选购。"
+      },
+      "keywords": "模特 人物 环形 轮播 拖拽 惯性 九宫格 穿搭 商品 热点 小票 购物袋 ring model lookbook carousel grid fashion offline filatov",
+      "docsPath": "/docs/animations/model-ring-lookbook",
+      "detailPath": "/ai/components/model-ring-lookbook.json",
+      "markdownPath": "/ai/components/model-ring-lookbook.md",
+      "previewPath": "/assets/components/model-ring-lookbook.png",
+      "discovery": {
+        "category": "media",
+        "useCases": [
+          "带景深的模特环形轮播",
+          "穿搭九宫格与商品热点",
+          "fashion lookbook with a printing receipt and local shopping bag"
+        ],
+        "searchTerms": [
+          "模特",
+          "人物",
+          "环形",
+          "轮播",
+          "拖拽",
+          "惯性",
+          "九宫格",
+          "穿搭",
+          "热点",
+          "小票",
+          "购物袋",
+          "model",
+          "ring",
+          "lookbook",
+          "carousel",
+          "grid",
+          "offline",
+          "filatov"
+        ],
+        "visualTags": [
+          "perspective",
+          "depth-of-field",
+          "cutout",
+          "fashion",
+          "receipt",
+          "minimal"
+        ],
+        "interactions": [
+          "drag",
+          "scroll",
+          "touch",
+          "keyboard",
+          "morph",
+          "hotspot",
+          "size-selection",
+          "local-cart"
+        ],
+        "caveat": "独立 DOM 核心，六框架无需额外动效依赖。示例人物为内置生成素材，商品缩略由 SVG 绘制，可替换自有图片；购物袋仅为本地状态，通过回调接入业务，不创建订单或支付。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent framework-free DOM/CSS component with six native lifecycle adapters, local cart state and host callbacks.",
+        "designReference": "https://filatov.design/customize?site=offline",
+        "designAuthor": "Filatov Design",
+        "license": "The reference website is a design reference and does not grant a source-code or media license. LeiBox independently rebuilt the interaction, generated its own embedded demo portraits, and drew product thumbnails as inline SVG. No reference photos, scripts or font files are redistributed."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "aurora-christmas-tree",
+      "name": {
+        "en": "Aurora Christmas Tree",
+        "zh": "冬夜极光粒子圣诞树"
+      },
+      "description": {
+        "en": "A particle Christmas tree unfolds beneath flowing auroras, with ice reflections, falling snow, fireworks and a handwritten Christmas greeting.",
+        "zh": "粒子圣诞树在极光下逐层点亮，冰面映出倒影，飘雪、烟花与手写祝福随后展开。"
+      },
+      "keywords": "圣诞树 圣诞 冬夜 极光 粒子 烟花 冰面 倒影 手写 星空 christmas tree aurora particles snow fireworks winter WebGL Three.js",
+      "docsPath": "/docs/animations/aurora-christmas-tree",
+      "detailPath": "/ai/components/aurora-christmas-tree.json",
+      "markdownPath": "/ai/components/aurora-christmas-tree.md",
+      "previewPath": "/assets/components/aurora-christmas-tree.png",
+      "discovery": {
+        "category": "background",
+        "useCases": [
+          "圣诞节庆三维场景",
+          "冬夜极光粒子圣诞树",
+          "interactive particle Christmas tree"
+        ],
+        "searchTerms": [
+          "圣诞",
+          "圣诞树",
+          "冬夜",
+          "极光",
+          "粒子",
+          "雪",
+          "烟花",
+          "christmas",
+          "tree",
+          "aurora",
+          "particles",
+          "winter"
+        ],
+        "visualTags": [
+          "3d",
+          "particles",
+          "aurora",
+          "bloom",
+          "reflection",
+          "dark"
+        ],
+        "interactions": [
+          "drag",
+          "scroll",
+          "touch",
+          "keyboard",
+          "pause",
+          "replay"
+        ],
+        "caveat": "需要 WebGL2；标准 15 万、极致 30 万树粒子，适合有独立 GPU 预算的节庆场景。原始 HTML 和原始提示词均可下载。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "User-supplied Three.js scene adapted to LeiBox's scoped native lifecycle with six framework entries. The supplied HTML and original prompt remain available separately.",
+        "designReference": null,
+        "designAuthor": "User-provided HTML",
+        "license": "Supplied HTML collected with the user's instruction. Upstream authorship and a separate redistribution license were not supplied. Three.js retains its MIT notice; Great Vibes outlines retain their SIL Open Font License notice."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
         }
       }
     },

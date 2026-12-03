@@ -60,6 +60,9 @@ import { buildLiquidCallCtaSource } from "./build-liquid-call-cta-source.mjs";
 import { buildHangingArtGallerySource } from "./build-hanging-art-gallery-source.mjs";
 import { buildAccountBurnSource } from "./build-account-burn-source.mjs";
 import { buildGenieMenuSource } from "./build-genie-menu-source.mjs";
+import { buildAuroraChristmasTreeSource } from "./build-aurora-christmas-tree-source.mjs";
+import { buildDeadwaxVinylShelfSource, deadwaxTypes } from "./build-deadwax-vinyl-shelf-source.mjs";
+import { buildModelRingLookbookSource, modelRingLookbookTypes } from "./build-model-ring-lookbook-source.mjs";
 
 const aiBrandCoverEngine = await (await import("./build-ai-brand-cover-cards-source.mjs")).buildAiBrandCoverCardsSource();
 const ROOT=process.cwd();
@@ -153,6 +156,12 @@ for(const entry of INTERACTION_COMPONENTS){
  let engine:string;
  if(scene){
   engine=scene.engine;
+ }else if(entry.slug === "deadwax-vinyl-shelf"){
+  engine=await buildDeadwaxVinylShelfSource();
+ }else if(entry.slug === "model-ring-lookbook"){
+  engine=await buildModelRingLookbookSource();
+ }else if(entry.slug === "aurora-christmas-tree"){
+  engine=await buildAuroraChristmasTreeSource(entry);
  }else if(entry.slug === "thinking-orb"){
   engine=thinkingOrbEngine;
  }else if(entry.slug === "upload-tile"){
@@ -283,13 +292,30 @@ for(const entry of INTERACTION_COMPONENTS){
    {id:`${name}Engine.d.ts`,label:`${name}Engine.d.ts`,fileName:`${name}Engine.d.ts`,source:`import type { MotionOptions, MotionController } from "./motion-runtime";\nexport type ${name}Options = MotionOptions${optionsExtra};\nexport function mount${name}(target: HTMLElement, options?: ${name}Options): ${scene||entry.slug==="liquid-glass-navigation"||entry.slug==="optical-glass-cards"||entry.slug==="perforated-stamp-cards"||entry.slug==="elemental-card-carousel"||entry.slug==="image-dust-disintegration"||entry.slug==="glass-ripple-onboarding"||entry.slug==="liquid-call-cta"||entry.slug==="hanging-art-gallery"||entry.slug==="account-burn"||entry.slug==="genie-menu"||entry.slug==="status-picker"||entry.slug==="distortion-waves"||entry.slug==="focus-switch"||entry.slug==="blister-dropdown"||entry.slug==="pixel-toggle"||entry.slug==="image-accordion"||entry.slug==="image-compare"||entry.slug==="card-swap"||entry.slug==="multi-cursor-builder"||entry.slug==="album-cover-tunnel"||entry.slug==="stacked-metadata"||entry.slug==="transfer-glow"||entry.slug==="shader-flood"||entry.slug==="ascii-sharks"||entry.slug==="ink-spread-carousel"||entry.slug==="particle-texture-trio"||entry.slug==="matcha-powder-reveal"||entry.slug==="folded-emoji-scroll"||entry.slug==="gradient-ring-cards"||deepAgent||(entry.slug==="brand-poster-cards"||entry.slug==="ai-brand-cover-cards")||entry.slug==="collection-layout-morph"||(entry.slug==="spider-music-player"||entry.slug==="fluid-tooltip")?`Omit<MotionController, "update"> & { update(options: ${name}Options): void }`:"MotionController"};\n`},
   ];
   if (entry.slug === "upload-tile") files[3].source += uploadTrayTypes;
+  if (entry.slug === "deadwax-vinyl-shelf") {
+    files[3].source = deadwaxTypes;
+    if (framework.id === "vanilla") files[0].source = files[0].source.replace('): MotionController {', '): ReturnType<typeof mountDeadwaxVinylShelf> {');
+  }
+  if (entry.slug === "model-ring-lookbook") {
+    files[3].source = modelRingLookbookTypes;
+    if (framework.id === "vanilla") files[0].source = files[0].source.replace("): MotionController {", "): ReturnType<typeof mountModelRingLookbook> {");
+  }
+  if (entry.slug === "aurora-christmas-tree") files[3].source = files[3].source
+    .replace(' = MotionOptions;', ' = MotionOptions & { paused?: boolean; quality?: "std" | "ultra"; code?: boolean; time?: number };')
+    .replace('): MotionController;', '): Omit<MotionController, "update"> & { update(options: AuroraChristmasTreeOptions): void };');
   const deps=[...new Set([...dependencies[framework.id],...(scene?.dependencies ?? []),...(entry.slug==="hanging-art-gallery"?["hanging-gallery-three@npm:three@0.128.0"]:(entry.slug==="album-cover-tunnel"||entry.slug==="matcha-powder-reveal")?["three@0.185.1"]:entry.slug==="gradient-ring-cards"?["three@0.185.1","gsap@3.12.7"]:deepAgent?["react","react-dom","gsap@3.12.7","deep-agent-base-ui@npm:@base-ui/react@1.8.0","deep-agent-lucide@npm:lucide-react@1.43.0","@fortawesome/fontawesome-svg-core@6.7.2","@fortawesome/free-solid-svg-icons@6.7.2","@fortawesome/react-fontawesome@0.2.6","@radix-ui/react-slider@1.4.7","react-circular-progressbar@2.2.0","clsx","tailwind-merge"]:native||entry.slug==="notes-text-color"||(entry.slug==="brand-poster-cards"||entry.slug==="ai-brand-cover-cards")||entry.slug==="collection-layout-morph"||(entry.slug==="spider-music-player"||entry.slug==="fluid-tooltip")?["gsap@3.12.7"]:[])])];
+  if (entry.slug === "aurora-christmas-tree") deps.push("three@0.185.1");
+  if (entry.slug === "deadwax-vinyl-shelf") {
+    for (const dependency of ["react","react-dom","gsap@3.12.7","lucide-react"]) if (!deps.includes(dependency)) deps.push(dependency);
+  }
   const install=deps.length?`npm install ${deps.join(" ")}`:"No runtime dependencies. Use TypeScript or a bundler to compile the entry file.";
   const example=usage(name,fileName,framework.id);
   const originalPrompt=entry.slug==="share-invite"?SHARE_INVITE_PROMPT:entry.slug==="otp-verification"?OTP_PROMPT:entry.prompt!;
   let prompt=`${originalPrompt}\n\n独立实现与六框架交付\n- 仅凭本文从零生成可运行的实现。尺寸、颜色、文案、图形和运动算法均以上述文字为准；所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。\n- 当前交付重点为 ${framework.label}，组件名称 ${name}。从零创建四个文件：${fileName}、${name}Engine.js、motion-runtime.ts、${name}Engine.d.ts；分别实现框架入口、完整交互核心、实例生命周期和类型声明。文件名是需要生成的产物，不假定接收者已经拥有任何文件。\n- 同时提供 React、Vue、Svelte、Solid、Preact、Vanilla 原生生命周期入口，共享框架无关核心。DOM 仅在挂载后访问，支持同页多实例；更新时保持状态，销毁时清理动画、计时器、观察器及监听器。不要用 iframe 代替组件实现。\n- 依赖安装说明：${install}。若使用依赖，只使用其公开API；组件的布局、样式、图形和算法必须在本次生成的文件中完整实现，不引用现成效果组件。\n- 实现 options.height 以调整场景高度，options.reducedMotion 覆盖系统偏好；减少动态效果仍保留完整交互状态。${entry.slug==="share-invite"?'options.locale 为 en 或 zh，默认 en。':entry.slug==="otp-verification"?'options.autoPlay 控制自动演示，options.onReplayComplete 在演示完成时回调。':''}\n- 给出每个文件的完整内容、安装和运行步骤、以下使用示例所需的全部实现。不得留省略号、待补素材或“自行补齐核心”的占位。\n- 验收：375 / 768 / 1440px 无横向溢出；鼠标、键盘及相关触屏状态可用；成功、错误、快速中断、复制成功与失败均有反馈；多实例互不干扰，卸载后停止所有任务。\n\n生成完成后的使用示例\n${example}`;
   if(entry.slug === "album-cover-tunnel")prompt=prompt.replace("所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。","使用Three.js实现完整三维场景；在制作阶段检索真实专辑封面并内嵌在本次产物，运行时不依赖远程素材。调用者可通过images参数替换封面。");
   if (deepAgent) prompt = prompt.replace("共享框架无关核心", "共享 Deep Agent 原版 React UI 核心");
+  if (entry.slug === "deadwax-vinyl-shelf") prompt = prompt.replace("共享框架无关核心", "共享 React 唱片交互核心").replace("所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。", "唱片、封套、纸张纹理和唱针用 CSS 与内嵌 SVG 绘制，字体内嵌；示例封面与可选 Spotify 播放器可加载外部专辑资源，也支持本地封面与音频。");
+  if (entry.slug === "model-ring-lookbook") prompt = prompt.replace("所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。", "界面用 CSS 和原生 DOM 绘制，人物与商品图片由 looks 数据传入；提供自包含的内嵌 SVG 占位数据，生产可替换自己的透明抠图和阴影，不依赖指定网址或固定资源。");
   if (entry.slug === "spider-music-player") prompt = prompt.replace("所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。", "蜘蛛、蛛网与图标用 CSS 和内嵌 SVG 完整绘制；按正文要求检索八张真实专辑封面并在本次产物内嵌，组件运行不加载远程素材。");
   if (/(?:https?:\/\/|www\.|codex:\/\/|[A-Z]:[\\/]|codex-clipboard-|参考(?:视频|截图|链接|文件)|原始?\s*HTML|用户提供|项目已嵌入|使用实现中实际|保留包内|ComponentDoc)/i.test(prompt)) {
     throw new Error(`${entry.slug}: recreation prompt must be self-contained`);

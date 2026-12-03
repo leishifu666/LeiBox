@@ -57,6 +57,9 @@ import { SAILING_TOC_PROMPT } from "./sailing-toc.mjs";
 import { GLASS_TAB_MENU_PROMPT } from "./glass-tab-menu.mjs";
 import { HAMMERHEAD_CHART_PROMPT } from "./hammerhead-chart.mjs";
 import { EFFORT_SLIDER_PROMPT, DEEP_AGENT_COMPOSER_PROMPT } from "./deep-agent.mjs";
+import { AURORA_CHRISTMAS_TREE_PROMPT } from "./aurora-christmas-tree.mjs";
+import { DEADWAX_ENTRY } from "./deadwax-vinyl-shelf.ts";
+import { MODEL_RING_LOOKBOOK_ENTRY } from "./model-ring-lookbook.ts";
 /** Interactive examples and their individual source references. */
 export interface MotionEntry {
   slug: string;
@@ -91,6 +94,22 @@ export interface MotionEntry {
 }
 
 export const INTERACTION_COMPONENTS: MotionEntry[] = [
+  DEADWAX_ENTRY,
+  MODEL_RING_LOOKBOOK_ENTRY,
+  {
+    slug: "aurora-christmas-tree", href: "/docs/animations/aurora-christmas-tree", name: "Aurora Christmas Tree", category: "3D interaction",
+    description: "A particle Christmas tree unfolds beneath flowing auroras, with ice reflections, falling snow, fireworks and a handwritten Christmas greeting.",
+    keywords: "圣诞树 圣诞 冬夜 极光 粒子 烟花 冰面 倒影 手写 星空 christmas tree aurora particles snow fireworks winter WebGL Three.js",
+    preview: "/assets/components/aurora-christmas-tree.png", sourceFile: "aurora-christmas-tree.html",
+    originalHtml: "/motion/aurora-christmas-tree-original.html", recreatedHtml: true,
+    canvasWidth: 1200, canvasHeight: 750, responsive: true, viewportPlayback: true, renderers: ["webgl"],
+    instructions: "Drag to orbit and scroll to zoom. Reveal the bottom-right controls to replay, pause, switch quality or show the code layer. Space pauses and R replays while the canvas is focused.",
+    prompt: AURORA_CHRISTMAS_TREE_PROMPT,
+    referenceAuthor: "User-provided HTML",
+    referenceNotes: "Supplied animation and complete recreation prompt collected at the user's request. Preserves the particle formation timeline, aurora shaders, ice reflections, decorations, snow, fireworks and outlined handwriting. The native adaptation scopes the scene to each instance, embeds font outlines, adds touch and keyboard controls, pauses offscreen rendering and releases GPU resources on unmount.",
+    referenceLicense: "Supplied HTML collected with the user's instruction. Upstream authorship and a separate redistribution license were not supplied. Three.js retains its MIT notice; Great Vibes outlines retain their SIL Open Font License notice.",
+    codeSource: "User-supplied Three.js scene adapted to LeiBox's scoped native lifecycle with six framework entries. The supplied HTML and original prompt remain available separately.",
+  },
   METABALL_MENU_ENTRY,
   UPLOAD_TILE_ENTRY,
   THINKING_ORB_ENTRY,

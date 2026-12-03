@@ -57,6 +57,8 @@ import { verifyLiquidCallCta } from './test-liquid-call-cta.mjs';
 import { verifyHangingArtGallery } from './test-hanging-art-gallery.mjs';
 import { verifyAccountBurn } from './test-account-burn.mjs';
 import { verifyGenieMenu } from './test-genie-menu.mjs';
+import { verifyDeadwaxVinylShelf } from './test-deadwax-vinyl-shelf.mjs';
+import { verifyModelRingLookbook } from './test-model-ring-lookbook.mjs';
 
 const ROOT=process.cwd(),SOURCE=path.join(ROOT,'public/motion-frameworks'),OUT=path.join(ROOT,'outputs/motion-six-frameworks');
 await fs.mkdir(OUT,{recursive:true});
@@ -116,6 +118,15 @@ try{
   const context=await browser.newContext({viewport:{width:1200,height:1000},permissions:['clipboard-read','clipboard-write'],hasTouch:item.slug==='liquid-glass-navigation'||item.slug==='window-shade-theme'||item.slug==='optical-glass-cards'||item.slug==='perforated-stamp-cards'||item.slug==='elemental-card-carousel'||item.slug==='image-dust-disintegration'||item.slug==='glass-ripple-onboarding'||item.slug==='liquid-call-cta'||item.slug==='hanging-art-gallery'||item.slug==='account-burn'||item.slug==='genie-menu'||item.slug==='status-picker'||item.slug==='multi-cursor-builder'||item.slug==='stacked-metadata'||item.slug==='transfer-glow'||item.slug==='shader-flood'||item.slug==='fluid-tooltip'||item.slug==='spider-music-player'||item.slug==='dot-matrix-trio'||item.slug==='notes-text-color'||item.slug==='selection-flower'||item.slug==='brand-poster-cards'});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   activePage=page;activeItem=item;page.setDefaultTimeout(10000);
+  if(item.slug==='aurora-christmas-tree')await page.addInitScript(()=>{
+   window.__auroraSamples=[];
+   const request=requestAnimationFrame.bind(window);
+   window.requestAnimationFrame=callback=>request(time=>{
+    callback(time-5000);
+    const surface=document.querySelector('[data-motion-surface]');
+    if(surface?.dataset.time!==undefined)window.__auroraSamples.push(Number(surface.dataset.time));
+   });
+  });
   if(['liquid-glass-navigation','window-shade-theme'].includes(item.slug))await page.addInitScript(nav=>{
    window.__testNav=nav;window.__glassContexts=[];
    const request=requestAnimationFrame.bind(window);window.requestAnimationFrame=callback=>request(time=>callback(time-5000));
@@ -234,7 +245,7 @@ try{
   await page.waitForFunction(()=>Boolean(window.__mount));await page.evaluate(()=>window.__mount());
   await page.locator('[data-motion-surface]').waitFor();await page.evaluate(()=>document.fonts.ready);
   if(process.env.MOTION_INSPECT){console.log(JSON.stringify(await page.locator('[data-motion-surface]').evaluate(n=>({rules:[...n.shadowRoot.querySelector('style').sheet.cssRules].filter(r=>r.cssText.includes('--bg-page')).map(r=>r.cssText),nodes:[...n.shadowRoot.querySelectorAll('.motion-body,.widget-container,#access-widget,#toggle-btn')].map(el=>({tag:el.className,rect:el.getBoundingClientRect().toJSON(),style:Object.fromEntries(['display','visibility','opacity','background-color','width','height','position','z-index','mask-image'].map(key=>[key,getComputedStyle(el).getPropertyValue(key)]))}))})),null,2));await page.screenshot({path:path.join(OUT,'inspection.png')});break;}
-  assert.equal(await page.locator('iframe').count(),0,'native mount must not use an iframe');
+  assert.equal(await page.locator(item.slug==='deadwax-vinyl-shelf'?'iframe:not([src^="https://open.spotify.com/embed/"])':'iframe').count(),0,'native mount must not use an iframe for the component scene');
   for(const width of [375,768,1440]){
    await page.setViewportSize({width,height:1000});
    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -264,6 +275,8 @@ try{
   if (item.slug === 'hanging-art-gallery') await verifyHangingArtGallery(page,item,OUT);
   if (item.slug === 'account-burn') await verifyAccountBurn(page,item,OUT);
   if (item.slug === 'genie-menu') await verifyGenieMenu(page, item, OUT);
+  if (item.slug === 'deadwax-vinyl-shelf') await verifyDeadwaxVinylShelf(page,item,OUT);
+  if (item.slug === 'model-ring-lookbook') await verifyModelRingLookbook(page,item,OUT);
   if (item.slug === 'knoll-morph-menu') {
    const toggle = page.locator('#menuToggle');
    const shell = page.locator('#morphShell');
@@ -734,7 +747,26 @@ try{
    await page.evaluate(()=>{window.__update({playing:false},'second');window.__update({playing:true});window.__builderDetached=[...document.querySelectorAll('[data-motion-surface]')].map(n=>n.shadowRoot.querySelector('canvas'));});
    await page.waitForTimeout(100);const frozen=await page.locator('#second .mc-scene').getAttribute('data-frame');await page.waitForTimeout(120);assert.equal(await page.locator('#second .mc-scene').getAttribute('data-frame'),frozen,'pause is instance-local');
   }
+  if(item.slug==='aurora-christmas-tree'){
+   const samples=await page.evaluate(()=>window.__auroraSamples);
+   assert(samples.length>0,'the real Aurora scene was rendered');
+   assert(samples.every(time=>time>=0),'older RAF timestamps must not rewind Aurora into a black opening');
+  }
+  if(item.slug==='model-ring-lookbook'){
+   await page.evaluate(()=>window.__update({brand:'Second only',active:3,autoplay:false,reducedMotion:true},'second'));
+   await expect(page.locator('#demo .ml-logo')).toHaveText('LEIBOX');
+   await expect(page.locator('#second .ml-logo')).toHaveText('Second only');
+   await expect(page.locator('#demo .ml-title')).toHaveText('Own look <safe>');
+   await expect(page.locator('#second .ml-title')).toHaveText('Signal Lost');
+   await page.evaluate(()=>{
+    window.__update({reducedMotion:false},'second');
+    const root=document.querySelector('#second [data-motion-surface]').shadowRoot;
+    root.querySelector('.ml-shop').click();
+    window.__lookbookAnimations=root.getAnimations();
+   });
+  }
   await page.evaluate(()=>window.__unmount('second'));await page.evaluate(()=>window.__unmount());assert.equal(await page.locator('[data-motion-surface]').count(),0);
+  if(item.slug==='model-ring-lookbook')assert(await page.evaluate(()=>window.__lookbookAnimations.every(a=>a.playState!=='running'&&a.playState!=='paused')),'unmount cancels interrupted lookbook animations');
   if(item.slug==='multi-cursor-builder'){
    assert.equal(await page.evaluate(()=>[...document.fonts].filter(f=>f.family.startsWith('LeiBoxBuilder')).length),0,'last unmount releases its font faces');
    assert(await page.evaluate(()=>window.__builderDetached.every(c=>c.width===0&&c.height===0)),'unmount releases canvas backing stores');
@@ -759,6 +791,10 @@ try{
   if(item.slug==='blue-fluted-glass')assert(await page.evaluate(()=>window.__bfgContexts.every(gl=>gl.isContextLost())),'unmount releases the blue fluid WebGL contexts');
   if(item.slug==='shader-flood')assert(await page.evaluate(()=>window.__floodContexts.every(gl=>gl.isContextLost())),'unmount releases both liquid grid contexts');
   if(item.slug==='album-cover-tunnel')assert(await page.evaluate(()=>window.__albumContexts.every(gl=>gl.isContextLost())),'unmount releases album tunnel GPU contexts');
+  if(item.slug==='deadwax-vinyl-shelf'){
+   assert.equal(await page.evaluate(()=>[...document.fonts].filter(face=>face.family==='DeadwaxArchivo'||face.family==='DeadwaxMono').length),0,'last record shelf releases font faces');
+   await page.waitForTimeout(2400);
+  }
   if(item.slug==='ink-spread-carousel')assert(await page.evaluate(()=>window.__inkGLContexts.every(gl=>gl.isContextLost())),'unmount releases all carousel WebGL contexts');
   await page.waitForTimeout(['ai-brand-cover-cards','gradient-ring-cards','share-invite','otp-verification','reasoning-effort-slider','deep-agent-composer','notes-text-color','brand-poster-cards','collection-layout-morph','spider-music-player','fluid-tooltip'].includes(item.slug)?2400:250);const before=await page.evaluate(()=>window.__motionFrames);await page.waitForTimeout(150);assert.equal(await page.evaluate(()=>window.__motionFrames),before,'animation callbacks stop after unmount');
   if(item.slug==='elastic-panel-resize'){

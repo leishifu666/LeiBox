@@ -11,6 +11,24 @@ export type Discovery = {
 };
 
 export const AI_DISCOVERY: Record<string, Discovery> = {
+  "model-ring-lookbook": {
+    category: "media", useCases: ["带景深的模特环形轮播", "穿搭九宫格与商品热点", "fashion lookbook with a printing receipt and local shopping bag"],
+    searchTerms: ["模特", "人物", "环形", "轮播", "拖拽", "惯性", "九宫格", "穿搭", "热点", "小票", "购物袋", "model", "ring", "lookbook", "carousel", "grid", "offline", "filatov"],
+    visualTags: ["perspective", "depth-of-field", "cutout", "fashion", "receipt", "minimal"], interactions: ["drag", "scroll", "touch", "keyboard", "morph", "hotspot", "size-selection", "local-cart"],
+    caveat: "独立 DOM 核心，六框架无需额外动效依赖。示例人物为内置生成素材，商品缩略由 SVG 绘制，可替换自有图片；购物袋仅为本地状态，通过回调接入业务，不创建订单或支付。",
+  },
+  "deadwax-vinyl-shelf": {
+    category: "media", useCases: ["黑胶唱片收藏与音乐展示", "抽出立体封套的专辑书架", "interactive vinyl record shelf and album pile"],
+    searchTerms: ["黑胶", "唱片", "唱片架", "书架", "抽片", "堆叠", "音乐", "专辑", "vinyl", "record", "shelf", "pile", "album", "deadwax", "filatov"],
+    visualTags: ["skeuomorphic", "css-3d", "paper", "vinyl", "album", "color-adaptive"], interactions: ["click", "drag", "scroll", "touch", "keyboard", "audio"],
+    caveat: "六框架入口共享 React 场景，均需 React / React DOM。示例封面与可选 Spotify 播放依赖外部服务；支持自有封面与原生音频，不保证完整音乐播放时长。",
+  },
+  "aurora-christmas-tree": {
+    category: "background", useCases: ["圣诞节庆三维场景", "冬夜极光粒子圣诞树", "interactive particle Christmas tree"],
+    searchTerms: ["圣诞", "圣诞树", "冬夜", "极光", "粒子", "雪", "烟花", "christmas", "tree", "aurora", "particles", "winter"],
+    visualTags: ["3d", "particles", "aurora", "bloom", "reflection", "dark"], interactions: ["drag", "scroll", "touch", "keyboard", "pause", "replay"],
+    caveat: "需要 WebGL2；标准 15 万、极致 30 万树粒子，适合有独立 GPU 预算的节庆场景。原始 HTML 和原始提示词均可下载。",
+  },
   ...librariesDevDiscovery,
   "liquid-glass-navigation": {
     "category": "navigation",

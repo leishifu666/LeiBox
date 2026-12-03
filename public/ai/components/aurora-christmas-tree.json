@@ -1,0 +1,179 @@
+{
+  "slug": "aurora-christmas-tree",
+  "name": {
+    "en": "Aurora Christmas Tree",
+    "zh": "冬夜极光粒子圣诞树"
+  },
+  "description": {
+    "en": "A particle Christmas tree unfolds beneath flowing auroras, with ice reflections, falling snow, fireworks and a handwritten Christmas greeting.",
+    "zh": "粒子圣诞树在极光下逐层点亮，冰面映出倒影，飘雪、烟花与手写祝福随后展开。"
+  },
+  "keywords": "圣诞树 圣诞 冬夜 极光 粒子 烟花 冰面 倒影 手写 星空 christmas tree aurora particles snow fireworks winter WebGL Three.js",
+  "docsPath": "/docs/animations/aurora-christmas-tree",
+  "detailPath": "/ai/components/aurora-christmas-tree.json",
+  "markdownPath": "/ai/components/aurora-christmas-tree.md",
+  "previewPath": "/assets/components/aurora-christmas-tree.png",
+  "discovery": {
+    "category": "background",
+    "useCases": [
+      "圣诞节庆三维场景",
+      "冬夜极光粒子圣诞树",
+      "interactive particle Christmas tree"
+    ],
+    "searchTerms": [
+      "圣诞",
+      "圣诞树",
+      "冬夜",
+      "极光",
+      "粒子",
+      "雪",
+      "烟花",
+      "christmas",
+      "tree",
+      "aurora",
+      "particles",
+      "winter"
+    ],
+    "visualTags": [
+      "3d",
+      "particles",
+      "aurora",
+      "bloom",
+      "reflection",
+      "dark"
+    ],
+    "interactions": [
+      "drag",
+      "scroll",
+      "touch",
+      "keyboard",
+      "pause",
+      "replay"
+    ],
+    "caveat": "需要 WebGL2；标准 15 万、极致 30 万树粒子，适合有独立 GPU 预算的节庆场景。原始 HTML 和原始提示词均可下载。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [
+    "webgl"
+  ],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "User-supplied Three.js scene adapted to LeiBox's scoped native lifecycle with six framework entries. The supplied HTML and original prompt remain available separately.",
+    "designReference": null,
+    "designAuthor": "User-provided HTML",
+    "license": "Supplied HTML collected with the user's instruction. Upstream authorship and a separate redistribution license were not supplied. Three.js retains its MIT notice; Great Vibes outlines retain their SIL Open Font License notice."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/aurora-christmas-tree/react.json",
+      "component": "AuroraChristmasTree",
+      "dependencies": [
+        "react",
+        "react-dom",
+        "three@0.185.1"
+      ],
+      "usage": "import { AuroraChristmasTree } from \"./AuroraChristmasTree\";\n\nexport default function App() {\n  return <AuroraChristmasTree />;\n}",
+      "files": [
+        "AuroraChristmasTree.tsx",
+        "AuroraChristmasTreeEngine.js",
+        "motion-runtime.ts",
+        "AuroraChristmasTreeEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/aurora-christmas-tree/vue.json",
+      "component": "AuroraChristmasTree",
+      "dependencies": [
+        "vue",
+        "three@0.185.1"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport AuroraChristmasTree from \"./AuroraChristmasTree.vue\";\n</script>\n<template><AuroraChristmasTree /></template>",
+      "files": [
+        "AuroraChristmasTree.vue",
+        "AuroraChristmasTreeEngine.js",
+        "motion-runtime.ts",
+        "AuroraChristmasTreeEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/aurora-christmas-tree/svelte.json",
+      "component": "AuroraChristmasTree",
+      "dependencies": [
+        "svelte",
+        "three@0.185.1"
+      ],
+      "usage": "<script lang=\"ts\">\nimport AuroraChristmasTree from \"./AuroraChristmasTree.svelte\";\n</script>\n<AuroraChristmasTree />",
+      "files": [
+        "AuroraChristmasTree.svelte",
+        "AuroraChristmasTreeEngine.js",
+        "motion-runtime.ts",
+        "AuroraChristmasTreeEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/aurora-christmas-tree/solid.json",
+      "component": "AuroraChristmasTree",
+      "dependencies": [
+        "solid-js",
+        "three@0.185.1"
+      ],
+      "usage": "import { AuroraChristmasTree } from \"./AuroraChristmasTree.solid\";\n\nexport default function App() {\n  return <AuroraChristmasTree />;\n}",
+      "files": [
+        "AuroraChristmasTree.solid.tsx",
+        "AuroraChristmasTreeEngine.js",
+        "motion-runtime.ts",
+        "AuroraChristmasTreeEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/aurora-christmas-tree/preact.json",
+      "component": "AuroraChristmasTree",
+      "dependencies": [
+        "preact",
+        "three@0.185.1"
+      ],
+      "usage": "import { AuroraChristmasTree } from \"./AuroraChristmasTree.preact\";\n\nexport default function App() {\n  return <AuroraChristmasTree />;\n}",
+      "files": [
+        "AuroraChristmasTree.preact.tsx",
+        "AuroraChristmasTreeEngine.js",
+        "motion-runtime.ts",
+        "AuroraChristmasTreeEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/aurora-christmas-tree/vanilla.json",
+      "component": "AuroraChristmasTree",
+      "dependencies": [
+        "three@0.185.1"
+      ],
+      "usage": "import { mount } from \"./AuroraChristmasTree\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "AuroraChristmasTree.ts",
+        "AuroraChristmasTreeEngine.js",
+        "motion-runtime.ts",
+        "AuroraChristmasTreeEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Drag to orbit and scroll to zoom. Reveal the bottom-right controls to replay, pause, switch quality or show the code layer. Space pauses and R replays while the canvas is focused.",
+    "zh": "拖动旋转，滚轮缩放。右下角可重播、暂停、切换画质和代码层。聚焦画布后，空格暂停，R 重播。"
+  }
+}

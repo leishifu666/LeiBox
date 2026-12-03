@@ -6,6 +6,9 @@ import { SITE_URL } from "@/lib/site-url";
 export const dynamic = "force-static";
 
 const ROUTES: { path: string; priority: number }[] = [
+  { path: "/docs/animations/deadwax-vinyl-shelf", priority: 0.8 },
+  { path: "/docs/animations/model-ring-lookbook", priority: 0.8 },
+  { path: "/docs/animations/aurora-christmas-tree", priority: 0.8 },
   { path: "/docs/components/orbit-not-found", priority: 0.8 },
   { path: "/docs/animations/status-picker", priority: 0.8 },
   { path: "/docs/animations/genie-menu", priority: 0.8 },

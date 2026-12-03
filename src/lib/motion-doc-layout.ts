@@ -9,6 +9,9 @@ export type MotionDocLayout = {
 };
 
 const fullWidthDemos = new Set([
+  "deadwax-vinyl-shelf",
+  "model-ring-lookbook",
+  "aurora-christmas-tree",
   "multi-cursor-builder", "stacked-metadata", "shader-flood",
   "ascii-sharks", "reasoning-effort-slider", "deep-agent-composer", "retro-computer-cord", "knoll-morph-menu", "status-picker", "genie-menu", "account-burn", "hanging-art-gallery", "liquid-call-cta", "liquid-glass-navigation", "window-shade-theme", "optical-glass-cards", "perforated-stamp-cards", "elemental-card-carousel", "image-dust-disintegration", "glass-ripple-onboarding",
 ]);

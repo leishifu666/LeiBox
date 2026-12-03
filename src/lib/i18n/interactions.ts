@@ -2,8 +2,15 @@ import { librariesDevTranslations } from "../../data/libraries-dev.ts";
 import { thinkingOrbTranslations } from "../../data/thinking-orb.ts";
 import { uploadTileTranslations } from "../../data/upload-tile.ts";
 import { metaballMenuTranslations } from "../../data/metaball-menu.ts";
+import { deadwaxTranslations } from "../../data/deadwax-vinyl-shelf.ts";
+import { modelRingLookbookTranslations } from "../../data/model-ring-lookbook.ts";
 
 export const interactionTranslations: Record<string, string> = {
+  ...deadwaxTranslations,
+  ...modelRingLookbookTranslations,
+  "Aurora Christmas Tree": "冬夜极光粒子圣诞树",
+  "A particle Christmas tree unfolds beneath flowing auroras, with ice reflections, falling snow, fireworks and a handwritten Christmas greeting.": "粒子圣诞树在极光下逐层点亮，冰面映出倒影，飘雪、烟花与手写祝福随后展开。",
+  "Drag to orbit and scroll to zoom. Reveal the bottom-right controls to replay, pause, switch quality or show the code layer. Space pauses and R replays while the canvas is focused.": "拖动旋转，滚轮缩放。右下角可重播、暂停、切换画质和代码层。聚焦画布后，空格暂停，R 重播。",
   ...librariesDevTranslations,
   ...thinkingOrbTranslations,
   ...uploadTileTranslations,

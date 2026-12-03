@@ -108,8 +108,8 @@ export function MotionPreview({ slug, name, width, height, responsive = false, p
               if (poster && !library) setLoadedKey(key);
             }}
             title={t(name)}
-            sandbox={slug === "spider-music-player" ? "allow-scripts allow-popups allow-popups-to-escape-sandbox" : "allow-scripts"}
-            allow="clipboard-write"
+            sandbox={slug === "spider-music-player" || slug === "deadwax-vinyl-shelf" ? "allow-scripts allow-popups allow-popups-to-escape-sandbox" : "allow-scripts"}
+            allow={slug === "deadwax-vinyl-shelf" ? "autoplay; clipboard-write; encrypted-media; fullscreen" : "clipboard-write"}
             style={{ width: responsive ? "100%" : Math.max(width, available), height, border: 0, display: "block", transform: `scale(${scale})`, transformOrigin: "top left" }}
           />
         ) : (started || !viewportPlayback) && (

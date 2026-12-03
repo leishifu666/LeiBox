@@ -1,0 +1,196 @@
+{
+  "slug": "deadwax-vinyl-shelf",
+  "name": {
+    "en": "Deadwax Vinyl Shelf",
+    "zh": "黑胶唱片书架"
+  },
+  "description": {
+    "en": "Pull a vinyl sleeve from a textured record shelf, slide out the disc and switch to a horizontal pile with album-colored backgrounds.",
+    "zh": "从有纸张纹理的唱片架抽出立体封套，滑出黑胶唱片，并切换为横向堆叠，背景随专辑配色变化。"
+  },
+  "keywords": "黑胶 唱片 唱片架 书架 专辑 音乐 播放器 抽片 立体封套 堆叠 vinyl record shelf pile album music player deadwax filatov",
+  "docsPath": "/docs/animations/deadwax-vinyl-shelf",
+  "detailPath": "/ai/components/deadwax-vinyl-shelf.json",
+  "markdownPath": "/ai/components/deadwax-vinyl-shelf.md",
+  "previewPath": "/assets/components/deadwax-vinyl-shelf.png",
+  "discovery": {
+    "category": "media",
+    "useCases": [
+      "黑胶唱片收藏与音乐展示",
+      "抽出立体封套的专辑书架",
+      "interactive vinyl record shelf and album pile"
+    ],
+    "searchTerms": [
+      "黑胶",
+      "唱片",
+      "唱片架",
+      "书架",
+      "抽片",
+      "堆叠",
+      "音乐",
+      "专辑",
+      "vinyl",
+      "record",
+      "shelf",
+      "pile",
+      "album",
+      "deadwax",
+      "filatov"
+    ],
+    "visualTags": [
+      "skeuomorphic",
+      "css-3d",
+      "paper",
+      "vinyl",
+      "album",
+      "color-adaptive"
+    ],
+    "interactions": [
+      "click",
+      "drag",
+      "scroll",
+      "touch",
+      "keyboard",
+      "audio"
+    ],
+    "caveat": "六框架入口共享 React 场景，均需 React / React DOM。示例封面与可选 Spotify 播放依赖外部服务；支持自有封面与原生音频，不保证完整音乐播放时长。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Reusable React/CSS 3D sleeve scene with GSAP timing, adapted to LeiBox’s six framework lifecycle entries. Spotify is used only as an optional external audio embed.",
+    "designReference": "https://demo.filatov.design/deadwax/",
+    "designAuthor": "Filatov Design",
+    "license": "No license for the reference website or album artwork is implied. Demo artwork remains linked to Spotify; replace it with your own assets for production. Archivo and Martian Mono retain their SIL Open Font License notices."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/deadwax-vinyl-shelf/react.json",
+      "component": "DeadwaxVinylShelf",
+      "dependencies": [
+        "react",
+        "react-dom",
+        "gsap@3.12.7",
+        "lucide-react"
+      ],
+      "usage": "import { DeadwaxVinylShelf } from \"./DeadwaxVinylShelf\";\n\nexport default function App() {\n  return <DeadwaxVinylShelf />;\n}",
+      "files": [
+        "DeadwaxVinylShelf.tsx",
+        "DeadwaxVinylShelfEngine.js",
+        "motion-runtime.ts",
+        "DeadwaxVinylShelfEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/deadwax-vinyl-shelf/vue.json",
+      "component": "DeadwaxVinylShelf",
+      "dependencies": [
+        "vue",
+        "react",
+        "react-dom",
+        "gsap@3.12.7",
+        "lucide-react"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport DeadwaxVinylShelf from \"./DeadwaxVinylShelf.vue\";\n</script>\n<template><DeadwaxVinylShelf /></template>",
+      "files": [
+        "DeadwaxVinylShelf.vue",
+        "DeadwaxVinylShelfEngine.js",
+        "motion-runtime.ts",
+        "DeadwaxVinylShelfEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/deadwax-vinyl-shelf/svelte.json",
+      "component": "DeadwaxVinylShelf",
+      "dependencies": [
+        "svelte",
+        "react",
+        "react-dom",
+        "gsap@3.12.7",
+        "lucide-react"
+      ],
+      "usage": "<script lang=\"ts\">\nimport DeadwaxVinylShelf from \"./DeadwaxVinylShelf.svelte\";\n</script>\n<DeadwaxVinylShelf />",
+      "files": [
+        "DeadwaxVinylShelf.svelte",
+        "DeadwaxVinylShelfEngine.js",
+        "motion-runtime.ts",
+        "DeadwaxVinylShelfEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/deadwax-vinyl-shelf/solid.json",
+      "component": "DeadwaxVinylShelf",
+      "dependencies": [
+        "solid-js",
+        "react",
+        "react-dom",
+        "gsap@3.12.7",
+        "lucide-react"
+      ],
+      "usage": "import { DeadwaxVinylShelf } from \"./DeadwaxVinylShelf.solid\";\n\nexport default function App() {\n  return <DeadwaxVinylShelf />;\n}",
+      "files": [
+        "DeadwaxVinylShelf.solid.tsx",
+        "DeadwaxVinylShelfEngine.js",
+        "motion-runtime.ts",
+        "DeadwaxVinylShelfEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/deadwax-vinyl-shelf/preact.json",
+      "component": "DeadwaxVinylShelf",
+      "dependencies": [
+        "preact",
+        "react",
+        "react-dom",
+        "gsap@3.12.7",
+        "lucide-react"
+      ],
+      "usage": "import { DeadwaxVinylShelf } from \"./DeadwaxVinylShelf.preact\";\n\nexport default function App() {\n  return <DeadwaxVinylShelf />;\n}",
+      "files": [
+        "DeadwaxVinylShelf.preact.tsx",
+        "DeadwaxVinylShelfEngine.js",
+        "motion-runtime.ts",
+        "DeadwaxVinylShelfEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/deadwax-vinyl-shelf/vanilla.json",
+      "component": "DeadwaxVinylShelf",
+      "dependencies": [
+        "react",
+        "react-dom",
+        "gsap@3.12.7",
+        "lucide-react"
+      ],
+      "usage": "import { mount } from \"./DeadwaxVinylShelf\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "DeadwaxVinylShelf.ts",
+        "DeadwaxVinylShelfEngine.js",
+        "motion-runtime.ts",
+        "DeadwaxVinylShelfEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Scroll or drag the record spines to browse. Click a spine to pull out an album, use Shelf / Pile to change views, and click the record to play. Arrow keys select, Space plays and V changes the desktop view.",
+    "zh": "滚轮或拖动书脊浏览，点击书脊抽出专辑；Shelf / Pile 切换布局，点击唱片播放。方向键选片，空格播放，V 切换桌面视图。"
+  }
+}

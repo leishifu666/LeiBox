@@ -27,6 +27,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Unmodified upstream font parser, used only by the Aurora source generator.
+    "src/lib/AuroraChristmasTree/opentype.mjs",
     ".open-next/**",
     ".wrangler/**",
   ]),

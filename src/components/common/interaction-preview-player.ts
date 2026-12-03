@@ -7,6 +7,20 @@ const PLAYER = String.raw`
   const repeat = (fn, interval) => { fn(); window.setInterval(fn, interval); };
   const start = () => {
     document.documentElement.setAttribute('translate', 'no');
+    if (slug === 'model-ring-lookbook') {
+      const begin=()=>{
+        const root=document.querySelector('[data-motion-surface]')?.shadowRoot;
+        const scene=root?.querySelector('.ml-scene');
+        if(scene?.dataset.ready!=='true'){later(begin,80);return;}
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          parent.postMessage({type:'leibox-preview-ready',slug},'*');
+          later(()=>repeat(()=>{
+            const stage=root.querySelector('.ml-stage');
+            stage.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
+          },2300),600);
+        }));
+      };begin();return;
+    }
     if (slug === 'liquid-glass-navigation' || slug === 'window-shade-theme') {
       const isNav=slug==='liquid-glass-navigation',root=document.getElementById(isNav?'glassNavigation':'shadeTheme');
       const begin=()=>{
@@ -677,6 +691,7 @@ export function interactionPreviewCss(slug: string) {
 }
 
 export function interactionPreviewDocument(source: string, slug: string) {
+  if (slug === 'model-ring-lookbook') source = source.replace(/<html\b/i, '<html data-leibox-motion-preview');
   const library = source.includes("data-leibox-library");
   if (library || slug === "liquid-glass-navigation" || slug === "window-shade-theme" || slug === "optical-glass-cards" || slug === "perforated-stamp-cards" || slug === "elemental-card-carousel" || slug === "image-dust-disintegration" || slug === "retro-computer-cord" || slug === "distortion-waves" || slug === "pixel-toggle" || slug === "image-accordion" || slug === "image-compare" || slug === "card-swap" || slug === "multi-cursor-builder" || slug === "album-cover-tunnel" || slug === "stacked-metadata" || slug === "transfer-glow" || slug === "matcha-powder-reveal" || slug === "shader-flood") source = source.replace(/<html\b/i, "<html data-leibox-motion-preview");
   const script = library ? "" : slug === "focus-switch" ? `

@@ -9,7 +9,7 @@ export const COMPONENT_CATEGORIES = [
   },
   {
     id: "galleries", label: "Galleries and Carousels",
-    components: ["elemental-card-carousel", "hanging-art-gallery", "image-accordion", "image-compare", "card-swap", "album-cover-tunnel", "ink-spread-carousel", "gradient-ring-cards"],
+    components: ["deadwax-vinyl-shelf", "model-ring-lookbook", "elemental-card-carousel", "hanging-art-gallery", "image-accordion", "image-compare", "card-swap", "album-cover-tunnel", "ink-spread-carousel", "gradient-ring-cards"],
   },
   {
     id: "cards", label: "Cards",
@@ -37,7 +37,7 @@ export const COMPONENT_CATEGORIES = [
   },
   {
     id: "backgrounds", label: "Backgrounds and Objects",
-    components: ["ascii-sharks", "particle-texture-trio", "matcha-powder-reveal", "dot-matrix-trio", "blue-fluted-glass", "cosmic-panels", "ascii-object", "glass-object", "glyph-rain", "particle-object", "particle-scroll", "liquid-object"],
+    components: ["aurora-christmas-tree", "ascii-sharks", "particle-texture-trio", "matcha-powder-reveal", "dot-matrix-trio", "blue-fluted-glass", "cosmic-panels", "ascii-object", "glass-object", "glyph-rain", "particle-object", "particle-scroll", "liquid-object"],
   },
   { id: "other", label: "Other Components", components: [] },
 ] as const;

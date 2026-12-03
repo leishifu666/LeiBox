@@ -15,6 +15,8 @@ import { METABALL_MENU_API } from "@/data/metaball-menu";
 import { interactionTranslations } from "@/lib/i18n/interactions";
 import { motionDocLayout } from "@/lib/motion-doc-layout";
 import { DEEP_AGENT_API, DEEP_AGENT_COMPOSER_API } from "@/data/deep-agent.mjs";
+import { DEADWAX_API } from "@/data/deadwax-vinyl-shelf";
+import { MODEL_RING_LOOKBOOK_API } from "@/data/model-ring-lookbook";
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return INTERACTION_COMPONENTS.filter(entry=>entry.sourceFile&&entry.href.startsWith("/docs/animations/")).map(({slug})=>({slug})); }
@@ -50,12 +52,15 @@ export default async function MotionPage({params}:Props){
       </MotionDemoSection>}
       afterCode={<>{doc.afterCode}<div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
         <a href={entry.originalHtml??"/motion/"+slug+".html"} download={entry.sourceFile} className="inline-flex items-center gap-1.5 rounded py-1 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"><Download aria-hidden className="size-3.5"/><T>{entry.originalHtml?"Download original HTML":entry.recreatedHtml?"Download standalone HTML":"Download original HTML"}</T></a>
+        {slug === "aurora-christmas-tree" && <><a href="/motion/aurora-christmas-tree.html" download="aurora-christmas-tree-standalone.html" className="inline-flex items-center gap-1.5 rounded py-1 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"><Download aria-hidden className="size-3.5"/><T>Download standalone HTML</T></a><a href="/motion/aurora-christmas-tree-prompt.txt" download="aurora-christmas-tree-prompt.txt" className="inline-flex items-center gap-1.5 rounded py-1 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"><Download aria-hidden className="size-3.5"/>原始提示词</a></>}
         {slug === "multi-cursor-builder" ? <a href="/motion/multi-cursor-builder.html" download="多光标页面搭建-独立演示.html" className="inline-flex items-center gap-1.5 rounded py-1 underline underline-offset-4"><Download aria-hidden className="size-3.5"/><T>Download standalone HTML</T></a> : null}
         {slug === "deep-agent-composer" || slug === "reasoning-effort-slider" ? <a href="/motion/deep-agent-original-source.txt" download="DeepAgent-原版源码.txt" className="inline-flex items-center gap-1.5 rounded py-1 underline underline-offset-4"><Download aria-hidden className="size-3.5"/><T>Download original Deep Agent source</T></a> : null}
         {entry.suppliedSource?<a href={entry.suppliedSource} download={slug === "card-swap" ? "CardSwap.tsx" : "GlassFolder.tsx"} className="inline-flex items-center gap-1.5 rounded py-1 underline underline-offset-4"><Download aria-hidden className="size-3.5"/><T>Download supplied React source</T></a>:null}
         {entry.original?<span><T>Original by LeiShiFu</T></span>:entry.referenceSourceUrl?null:entry.referenceUrl?<a className="rounded py-1 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2" href={entry.referenceAuthorUrl??entry.referenceUrl} target="_blank" rel="noreferrer"><T>Author</T> · {entry.referenceAuthor}</a>:entry.referenceAuthor&&!entry.communitySubmission?<span><T>Reference</T> · <T>{entry.referenceAuthor}</T></span>:null}
       </div></>}
       apiReference={[
+        ...(slug === "deadwax-vinyl-shelf" ? DEADWAX_API.map(({key,type,en,defaultValue}) => ({name:`options.${key}`,type,description:en,defaultValue})) : []),
+        ...(slug === "model-ring-lookbook" ? MODEL_RING_LOOKBOOK_API.map(({key,type,en,defaultValue}) => ({name:`options.${key}`,type,description:en,defaultValue})) : []),
         ...(slug === "liquid-glass-navigation" ? [
           {"name":"options.menu","type":"\"product\" | \"resources\" | \"company\" | null","defaultValue":"\"product\"","description":"Open menu group. External updates do not emit onMenuChange."},
           {"name":"options.paused","type":"boolean","defaultValue":"false","description":"Pause landscape motion, ripples and menu springs."},

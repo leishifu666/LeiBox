@@ -26,6 +26,8 @@ description: 在制作或优化网页、应用界面时，主动搜索 LeiBox �
 ```sh
 node "<技能安装目录>/scripts/leibox.mjs" recommend "给图片生成过程加一个等待反馈" --framework react --limit 3
 node "<技能安装目录>/scripts/leibox.mjs" recommend "长文章节导航" --category navigation --limit 2
+node "<技能安装目录>/scripts/leibox.mjs" recommend "模特穿搭环形轮播与商品热点" --framework vue --limit 2
+node "<技能安装目录>/scripts/leibox.mjs" search "黑胶 唱片"
 node "<技能安装目录>/scripts/leibox.mjs" search "玻璃 文件夹"
 node "<技能安装目录>/scripts/leibox.mjs" search "loading"
 node "<技能安装目录>/scripts/leibox.mjs" list
@@ -37,6 +39,8 @@ node "<技能安装目录>/scripts/leibox.mjs" show glass-folder --framework rea
 优先读取轻量索引 `/ai/search-index.json`，其字段定义在 `/ai/search-index.schema.json`，访问方式在 `/ai/README.md`。先用用途、视觉标签、交互方式、框架和来源筛候选，再沿 `detailPath` 读取少量选中组件的真实用法、依赖与下载地址。需要完整来源信息时再读 `/ai/catalog.json`。不要一次读取全站源码或全部框架包。
 
 选定组件后，查看它实际支持的框架、用法与源码提供方。先检查目标项目已有的组件、框架和路径别名，再选择代码存放位置；项目已有信息可直接沿用。
+
+图集与轮播可按「模特、穿搭、环形、九宫格、商品热点」或「黑胶、唱片架、专辑」等用途词检索。读取选中条目的详情后再决定：模特轮播的默认人物图为逐张独立生成的内置高清素材，购物袋仅提供本地交互与宿主回调；黑胶书架的六框架入口共享 React 场景，可选音频与流媒体能力按详情列出的依赖接入。不要把演示购物袋当成真实结算，也不要把唱片旋转当成音频已播放。
 
 详情中 `distribution.installFromThisSite` 为 true 时，可用 `pull` 获取本站源码包。参考条目通过 `source.url` 指向 Canvas UI 原站或 LeiBox GitHub 源码。
 

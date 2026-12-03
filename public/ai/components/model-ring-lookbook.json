@@ -1,0 +1,178 @@
+{
+  "slug": "model-ring-lookbook",
+  "name": {
+    "en": "Model Ring Lookbook",
+    "zh": "模特环形轮播"
+  },
+  "description": {
+    "en": "Drag a perspective ring of model cutouts, morph it into a grid and open shoppable hotspots with a printing receipt.",
+    "zh": "拖动带透视景深的人物环形轮播，变形为九宫格，并展开商品热点与打印式小票选购。"
+  },
+  "keywords": "模特 人物 环形 轮播 拖拽 惯性 九宫格 穿搭 商品 热点 小票 购物袋 ring model lookbook carousel grid fashion offline filatov",
+  "docsPath": "/docs/animations/model-ring-lookbook",
+  "detailPath": "/ai/components/model-ring-lookbook.json",
+  "markdownPath": "/ai/components/model-ring-lookbook.md",
+  "previewPath": "/assets/components/model-ring-lookbook.png",
+  "discovery": {
+    "category": "media",
+    "useCases": [
+      "带景深的模特环形轮播",
+      "穿搭九宫格与商品热点",
+      "fashion lookbook with a printing receipt and local shopping bag"
+    ],
+    "searchTerms": [
+      "模特",
+      "人物",
+      "环形",
+      "轮播",
+      "拖拽",
+      "惯性",
+      "九宫格",
+      "穿搭",
+      "热点",
+      "小票",
+      "购物袋",
+      "model",
+      "ring",
+      "lookbook",
+      "carousel",
+      "grid",
+      "offline",
+      "filatov"
+    ],
+    "visualTags": [
+      "perspective",
+      "depth-of-field",
+      "cutout",
+      "fashion",
+      "receipt",
+      "minimal"
+    ],
+    "interactions": [
+      "drag",
+      "scroll",
+      "touch",
+      "keyboard",
+      "morph",
+      "hotspot",
+      "size-selection",
+      "local-cart"
+    ],
+    "caveat": "独立 DOM 核心，六框架无需额外动效依赖。示例人物为内置生成素材，商品缩略由 SVG 绘制，可替换自有图片；购物袋仅为本地状态，通过回调接入业务，不创建订单或支付。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent framework-free DOM/CSS component with six native lifecycle adapters, local cart state and host callbacks.",
+    "designReference": "https://filatov.design/customize?site=offline",
+    "designAuthor": "Filatov Design",
+    "license": "The reference website is a design reference and does not grant a source-code or media license. LeiBox independently rebuilt the interaction, generated its own embedded demo portraits, and drew product thumbnails as inline SVG. No reference photos, scripts or font files are redistributed."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/model-ring-lookbook/react.json",
+      "component": "ModelRingLookbook",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { ModelRingLookbook } from \"./ModelRingLookbook\";\n\nexport default function App() {\n  return <ModelRingLookbook />;\n}",
+      "files": [
+        "ModelRingLookbook.tsx",
+        "ModelRingLookbookEngine.js",
+        "motion-runtime.ts",
+        "ModelRingLookbookEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/model-ring-lookbook/vue.json",
+      "component": "ModelRingLookbook",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport ModelRingLookbook from \"./ModelRingLookbook.vue\";\n</script>\n<template><ModelRingLookbook /></template>",
+      "files": [
+        "ModelRingLookbook.vue",
+        "ModelRingLookbookEngine.js",
+        "motion-runtime.ts",
+        "ModelRingLookbookEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/model-ring-lookbook/svelte.json",
+      "component": "ModelRingLookbook",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport ModelRingLookbook from \"./ModelRingLookbook.svelte\";\n</script>\n<ModelRingLookbook />",
+      "files": [
+        "ModelRingLookbook.svelte",
+        "ModelRingLookbookEngine.js",
+        "motion-runtime.ts",
+        "ModelRingLookbookEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/model-ring-lookbook/solid.json",
+      "component": "ModelRingLookbook",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { ModelRingLookbook } from \"./ModelRingLookbook.solid\";\n\nexport default function App() {\n  return <ModelRingLookbook />;\n}",
+      "files": [
+        "ModelRingLookbook.solid.tsx",
+        "ModelRingLookbookEngine.js",
+        "motion-runtime.ts",
+        "ModelRingLookbookEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/model-ring-lookbook/preact.json",
+      "component": "ModelRingLookbook",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { ModelRingLookbook } from \"./ModelRingLookbook.preact\";\n\nexport default function App() {\n  return <ModelRingLookbook />;\n}",
+      "files": [
+        "ModelRingLookbook.preact.tsx",
+        "ModelRingLookbookEngine.js",
+        "motion-runtime.ts",
+        "ModelRingLookbookEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/model-ring-lookbook/vanilla.json",
+      "component": "ModelRingLookbook",
+      "dependencies": [],
+      "usage": "import { mount } from \"./ModelRingLookbook\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "ModelRingLookbook.ts",
+        "ModelRingLookbookEngine.js",
+        "motion-runtime.ts",
+        "ModelRingLookbookEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Drag horizontally or use arrow keys to turn the ring. Ring / Grid changes the layout; Index jumps to a look. Click the front model or + to explore product hotspots, choose sizes and add pieces to the local bag.",
+    "zh": "横向拖动或用方向键转动；Ring / Grid 切换布局，Index 跳到指定款。点击前方人物或加号打开商品热点，选择尺码后加入本地购物袋。"
+  }
+}

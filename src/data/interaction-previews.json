@@ -1,5 +1,47 @@
 [
   {
+    "slug": "deadwax-vinyl-shelf",
+    "href": "/docs/animations/deadwax-vinyl-shelf",
+    "name": "Deadwax Vinyl Shelf",
+    "category": "Gallery interaction",
+    "description": "Pull a vinyl sleeve from a textured record shelf, slide out the disc and switch to a horizontal pile with album-colored backgrounds.",
+    "keywords": "黑胶 唱片 唱片架 书架 专辑 音乐 播放器 抽片 立体封套 堆叠 vinyl record shelf pile album music player deadwax filatov",
+    "preview": "/assets/components/deadwax-vinyl-shelf.png",
+    "sourceFile": "deadwax-vinyl-shelf.html",
+    "canvasWidth": 1440,
+    "canvasHeight": 900,
+    "responsive": true,
+    "viewportPlayback": true
+  },
+  {
+    "slug": "model-ring-lookbook",
+    "href": "/docs/animations/model-ring-lookbook",
+    "name": "Model Ring Lookbook",
+    "category": "Gallery interaction",
+    "description": "Drag a perspective ring of model cutouts, morph it into a grid and open shoppable hotspots with a printing receipt.",
+    "keywords": "模特 人物 环形 轮播 拖拽 惯性 九宫格 穿搭 商品 热点 小票 购物袋 ring model lookbook carousel grid fashion offline filatov",
+    "preview": "/assets/components/model-ring-lookbook.png",
+    "sourceFile": "model-ring-lookbook.html",
+    "canvasWidth": 1440,
+    "canvasHeight": 900,
+    "responsive": true,
+    "viewportPlayback": true
+  },
+  {
+    "slug": "aurora-christmas-tree",
+    "href": "/docs/animations/aurora-christmas-tree",
+    "name": "Aurora Christmas Tree",
+    "category": "3D interaction",
+    "description": "A particle Christmas tree unfolds beneath flowing auroras, with ice reflections, falling snow, fireworks and a handwritten Christmas greeting.",
+    "keywords": "圣诞树 圣诞 冬夜 极光 粒子 烟花 冰面 倒影 手写 星空 christmas tree aurora particles snow fireworks winter WebGL Three.js",
+    "preview": "/assets/components/aurora-christmas-tree.png",
+    "sourceFile": "aurora-christmas-tree.html",
+    "canvasWidth": 1200,
+    "canvasHeight": 750,
+    "responsive": true,
+    "viewportPlayback": true
+  },
+  {
     "slug": "metaball-menu",
     "href": "/docs/animations/metaball-menu",
     "name": "SVG Metaball Menu",

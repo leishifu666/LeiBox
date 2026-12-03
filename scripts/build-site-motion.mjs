@@ -34,6 +34,8 @@ export async function buildSiteMotion({ root = process.cwd(), slugs } = {}) {
   }
   async function compile(source, slug, variant) {
     const resources = new Set();
+    const deferredResources = new Set();
+    let modelPortrait = 0;
     let html = source;
     if (slug === 'blister-dropdown') {
       // Ship the original Tailwind utilities without a blocking Play CDN script.
@@ -59,6 +61,17 @@ export async function buildSiteMotion({ root = process.cwd(), slugs } = {}) {
         const font = await asset(bytes, extension);
         resources.add(font); html = html.split(url).join(font);
       } else if (/^image\/(?:png|jpeg|webp)$/.test(mime)) {
+        if (slug === 'model-ring-lookbook' && mime === 'image/webp') {
+          const metadata = await sharp(bytes).metadata();
+          if (metadata.height >= 1400) {
+            const portrait = await asset(bytes, 'webp');
+            // Only the selected model requests the full portrait at mount.
+            // Other models keep their small individual previews until selected.
+            (modelPortrait++ === 0 ? resources : deferredResources).add(portrait);
+            html = html.split(url).join(portrait);
+            continue;
+          }
+        }
         if (slug === 'blister-dropdown' && mime === 'image/png') {
           // Its canvas only renders particles. Reuse each original PNG across the
           // stationary pockets and flying capsule without resampling any pixels.
@@ -105,18 +118,18 @@ export async function buildSiteMotion({ root = process.cwd(), slugs } = {}) {
       html = html.replace(match[0], `<script${match[1]} src="${url}"></script>`);
     }
     const url = await asset(html, 'html', `${slug}${variant ? '-preview' : ''}-`);
-    return { url, resources: [...resources], gzipBytes: lengths.get(url), totalGzipBytes: lengths.get(url) + [...resources].reduce((sum, ref) => sum + lengths.get(ref), 0) };
+    return { url, resources: [...resources], deferredResources: [...deferredResources], gzipBytes: lengths.get(url), totalGzipBytes: lengths.get(url) + [...resources].reduce((sum, ref) => sum + lengths.get(ref), 0) };
   }
   for (const slug of slugs) {
     if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`Invalid motion slug: ${slug}`);
     const original = await fs.readFile(path.join(root, 'public/motion', `${slug}.html`), 'utf8');
     // The existing album scene already supports progressive texture upgrades.
     // Both website surfaces can share it; the full-resolution offline file remains.
-    const siteSource = slug === 'album-cover-tunnel'
-      ? await fs.readFile(path.join(root, 'public/motion/album-cover-tunnel-preview.html'), 'utf8') : original;
+    const siteSource = slug === 'album-cover-tunnel' || slug === 'model-ring-lookbook'
+      ? await fs.readFile(path.join(root, 'public/motion', `${slug}-preview.html`), 'utf8') : original;
     const document = await compile(siteSource, slug, false);
-    const deferred = [...new Set([...siteSource.matchAll(/\/assets\/optimized\/album-cover-tunnel-textures-[a-f0-9]{12}\.js/g)].map(match => match[0]))];
-    const deferredBytes = (await Promise.all(deferred.map(async url => gzipSync(await fs.readFile(path.join(root, 'public', url))).length))).reduce((sum, size) => sum + size, 0);
+    const deferred = [...new Set([...document.deferredResources, ...[...siteSource.matchAll(/\/assets\/optimized\/album-cover-tunnel-textures-[a-f0-9]{12}\.js/g)].map(match => match[0])])];
+    const deferredBytes = (await Promise.all(deferred.map(async url => lengths.get(url) ?? gzipSync(await fs.readFile(path.join(root, 'public', url))).length))).reduce((sum, size) => sum + size, 0);
     output.components[slug] = { documentUrl: document.url, previewUrl: document.url, originalGzipBytes: gzipSync(original).length, documentGzipBytes: document.gzipBytes, initialGzipBytes: document.totalGzipBytes, totalGzipBytes: document.totalGzipBytes + deferredBytes, deferredResources: deferred, resources: document.resources };
   }
   output.chineseFontStylesheet = await asset(await fs.readFile(path.join(root, 'public/fonts/misans.css')), 'css');
@@ -129,7 +142,7 @@ export async function buildSiteMotion({ root = process.cwd(), slugs } = {}) {
   // A new export must not republish obsolete build files indefinitely. Remote
   // retirement remains subject to the deployment grace period and rollback set.
   for (const entry of await fs.readdir(folder, { withFileTypes: true })) {
-    if (entry.isFile() && /^(?:[a-z0-9-]+-)?[a-f0-9]{24}\.(?:html|js|css|woff2?|png)$/.test(entry.name) && !lengths.has('/assets/motion/' + entry.name)) {
+    if (entry.isFile() && /^(?:[a-z0-9-]+-)?[a-f0-9]{24}\.(?:html|js|css|woff2?|png|webp)$/.test(entry.name) && !lengths.has('/assets/motion/' + entry.name)) {
       await fs.unlink(path.join(folder, entry.name));
     }
   }
