@@ -1,4 +1,5 @@
 import { GLASS_NAVIGATION_PROMPT } from "./liquid-glass-navigation.mjs";
+import { BELIEF_CARD_DECK_ENTRY } from "./belief-card-deck.mjs";
 import { WINDOW_SHADE_THEME_PROMPT } from "./window-shade-theme.mjs";
 import { DISTORTION_WAVES_PROMPT } from "./distortion-waves.mjs";
 import { librariesDevEntries } from "./libraries-dev.ts";
@@ -60,6 +61,7 @@ import { EFFORT_SLIDER_PROMPT, DEEP_AGENT_COMPOSER_PROMPT } from "./deep-agent.m
 import { AURORA_CHRISTMAS_TREE_PROMPT } from "./aurora-christmas-tree.mjs";
 import { DEADWAX_ENTRY } from "./deadwax-vinyl-shelf.ts";
 import { MODEL_RING_LOOKBOOK_ENTRY } from "./model-ring-lookbook.ts";
+import { DOT_STATUS_ENTRY } from "./dot-status.ts";
 /** Interactive examples and their individual source references. */
 export interface MotionEntry {
   slug: string;
@@ -94,6 +96,8 @@ export interface MotionEntry {
 }
 
 export const INTERACTION_COMPONENTS: MotionEntry[] = [
+  BELIEF_CARD_DECK_ENTRY,
+  DOT_STATUS_ENTRY,
   DEADWAX_ENTRY,
   MODEL_RING_LOOKBOOK_ENTRY,
   {

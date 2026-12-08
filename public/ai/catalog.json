@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "LeiBox UI collection metadata",
-  "revision": "993be4828d80a136008c5ceb334a297cd82727c872c69edb5d37d52b721cd082",
+  "revision": "a61b4d28ac8c11ed41d7089415899c442f108e19e238c72d7a77864c7988e27f",
   "siteOrigin": "https://leibox.pantoria.cn",
   "links": {
     "searchIndex": "/ai/search-index.json",
@@ -93,6 +93,177 @@
         "notice": {
           "en": "Use the GitHub source and the LeiBox documentation to integrate this React / Next.js example.",
           "zh": "通过 GitHub 查看 React / Next.js 源码，结合 LeiBox 文档接入。"
+        }
+      }
+    },
+    {
+      "slug": "belief-card-deck",
+      "name": {
+        "en": "Brand Belief Card Deck",
+        "zh": "品牌信念卡牌"
+      },
+      "description": {
+        "en": "Pixel inkblots breathe across a circular deck. Pick a card to flip it into a question while the surrounding cards fall out of focus.",
+        "zh": "像素墨迹在弧形卡组中缓慢变形。选中一张，卡牌翻至中央显示问题，周围卡牌同步虚化。"
+      },
+      "keywords": "品牌 信念 问题 卡牌 扇形 弧形 翻牌 像素 墨迹 景深 brand belief question cards pixel inkblot arc flip deck Riyvir",
+      "docsPath": "/docs/animations/belief-card-deck",
+      "detailPath": "/ai/components/belief-card-deck.json",
+      "markdownPath": "/ai/components/belief-card-deck.md",
+      "previewPath": "/assets/components/belief-card-deck.png",
+      "discovery": {
+        "category": "cards",
+        "useCases": [
+          "品牌工作坊的提问卡牌",
+          "弧形翻牌与像素艺术展示",
+          "interactive brand question deck with pixel inkblots"
+        ],
+        "searchTerms": [
+          "品牌",
+          "信念",
+          "工作坊",
+          "提问",
+          "卡牌",
+          "扇形",
+          "弧形",
+          "翻牌",
+          "像素",
+          "墨迹",
+          "brand",
+          "belief",
+          "question",
+          "deck",
+          "pixel",
+          "inkblot",
+          "Riyvir"
+        ],
+        "visualTags": [
+          "pixel-art",
+          "paper",
+          "arc",
+          "depth-of-field",
+          "css-3d",
+          "light"
+        ],
+        "interactions": [
+          "click",
+          "drag",
+          "horizontal-wheel",
+          "touch",
+          "keyboard",
+          "flip",
+          "pause",
+          "seek"
+        ],
+        "caveat": "原生 DOM 与 Canvas2D 重建，六框架无额外动效依赖。按公开视频复现可见运动，像素图案由程序独立绘制；没有取得原站源码或 shader。问题可替换，支持中文、减动效、离屏停播及实例清理。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Original scoped DOM and Canvas recreation, integrated with LeiBox's shared lifecycle and six framework adapters.",
+        "designReference": "https://x.com/Riyvir/status/2126768135512748128/video/1",
+        "designAuthor": "River Marchand · @Riyvir",
+        "license": "Retain source notices and design-reference attribution; no blanket license is assigned by the catalog."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "dot-status",
+      "name": {
+        "en": "Dot Working Indicator",
+        "zh": "Dot 工作状态"
+      },
+      "description": {
+        "en": "A breathing three-dot capsule stretches to reveal animated emoji, with soft blurred transitions and a 14.4-second loop.",
+        "zh": "三点胶囊随呼吸伸缩，依次显示动态 emoji，通过柔和模糊完成切换，14.4秒循环播放。"
+      },
+      "keywords": "Dot 状态 工作 思考 加载 胶囊 三点 表情 地球 火箭 月相 飞碟 外星人 挥手 emoji loading thinking indicator pill status samir",
+      "docsPath": "/docs/animations/dot-status",
+      "detailPath": "/ai/components/dot-status.json",
+      "markdownPath": "/ai/components/dot-status.md",
+      "previewPath": "/assets/components/dot-status.png",
+      "discovery": {
+        "category": "feedback",
+        "useCases": [
+          "AI 工作状态的动态表情提示",
+          "三点思考与加载胶囊",
+          "animated emoji working indicator"
+        ],
+        "searchTerms": [
+          "Dot",
+          "状态",
+          "思考",
+          "工作",
+          "加载",
+          "胶囊",
+          "三点",
+          "表情",
+          "emoji",
+          "thinking",
+          "loading",
+          "indicator",
+          "pill",
+          "samir"
+        ],
+        "visualTags": [
+          "minimal",
+          "emoji",
+          "blur",
+          "breathing",
+          "pill",
+          "light"
+        ],
+        "interactions": [
+          "click",
+          "touch",
+          "keyboard",
+          "pause",
+          "replay",
+          "seek"
+        ],
+        "caveat": "DOM 绘制胶囊与圆点，六框架无额外动效依赖。emoji 图集来自指定视觉参考，未另获素材许可，不标为 MIT；仅演示状态，不执行 AI 任务。支持定位、暂停、减动效和离屏停播。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Scoped DOM/CSS runtime with measured motion curves, transparent emoji atlases and six native framework adapters.",
+        "designReference": "https://x.com/_samirism/status/2127501855140061519/video/1",
+        "designAuthor": "Samir",
+        "license": "The visual reference did not provide a separate emoji artwork license. Emoji crops retain their original rights and are not represented as MIT assets. The DOM implementation was written for LeiBox."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
         }
       }
     },

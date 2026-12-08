@@ -1,5 +1,32 @@
 [
   {
+    "slug": "belief-card-deck",
+    "href": "/docs/animations/belief-card-deck",
+    "name": "Brand Belief Card Deck",
+    "category": "Card interaction",
+    "description": "Pixel inkblots breathe across a circular deck. Pick a card to flip it into a question while the surrounding cards fall out of focus.",
+    "keywords": "品牌 信念 问题 卡牌 扇形 弧形 翻牌 像素 墨迹 景深 brand belief question cards pixel inkblot arc flip deck Riyvir",
+    "preview": "/assets/components/belief-card-deck.png",
+    "sourceFile": "belief-card-deck.html",
+    "canvasWidth": 1200,
+    "canvasHeight": 675,
+    "responsive": true
+  },
+  {
+    "slug": "dot-status",
+    "href": "/docs/animations/dot-status",
+    "name": "Dot Working Indicator",
+    "category": "Status indicator",
+    "description": "A breathing three-dot capsule stretches to reveal animated emoji, with soft blurred transitions and a 14.4-second loop.",
+    "keywords": "Dot 状态 工作 思考 加载 胶囊 三点 表情 地球 火箭 月相 飞碟 外星人 挥手 emoji loading thinking indicator pill status samir",
+    "preview": "/assets/components/dot-status.png",
+    "sourceFile": "dot-status.html",
+    "canvasWidth": 1200,
+    "canvasHeight": 720,
+    "responsive": true,
+    "viewportPlayback": true
+  },
+  {
     "slug": "deadwax-vinyl-shelf",
     "href": "/docs/animations/deadwax-vinyl-shelf",
     "name": "Deadwax Vinyl Shelf",

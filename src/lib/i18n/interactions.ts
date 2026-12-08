@@ -1,11 +1,15 @@
 import { librariesDevTranslations } from "../../data/libraries-dev.ts";
+import { beliefCardDeckTranslations } from "../../data/belief-card-deck.mjs";
 import { thinkingOrbTranslations } from "../../data/thinking-orb.ts";
 import { uploadTileTranslations } from "../../data/upload-tile.ts";
 import { metaballMenuTranslations } from "../../data/metaball-menu.ts";
 import { deadwaxTranslations } from "../../data/deadwax-vinyl-shelf.ts";
 import { modelRingLookbookTranslations } from "../../data/model-ring-lookbook.ts";
+import { dotStatusTranslations } from "../../data/dot-status.ts";
 
 export const interactionTranslations: Record<string, string> = {
+  ...beliefCardDeckTranslations,
+  ...dotStatusTranslations,
   ...deadwaxTranslations,
   ...modelRingLookbookTranslations,
   "Aurora Christmas Tree": "冬夜极光粒子圣诞树",

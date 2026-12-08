@@ -11,6 +11,19 @@ export type Discovery = {
 };
 
 export const AI_DISCOVERY: Record<string, Discovery> = {
+  "belief-card-deck": {
+    category: "cards", useCases: ["品牌工作坊的提问卡牌", "弧形翻牌与像素艺术展示", "interactive brand question deck with pixel inkblots"],
+    searchTerms: ["品牌", "信念", "工作坊", "提问", "卡牌", "扇形", "弧形", "翻牌", "像素", "墨迹", "brand", "belief", "question", "deck", "pixel", "inkblot", "Riyvir"],
+    visualTags: ["pixel-art", "paper", "arc", "depth-of-field", "css-3d", "light"],
+    interactions: ["click", "drag", "horizontal-wheel", "touch", "keyboard", "flip", "pause", "seek"],
+    caveat: "原生 DOM 与 Canvas2D 重建，六框架无额外动效依赖。按公开视频复现可见运动，像素图案由程序独立绘制；没有取得原站源码或 shader。问题可替换，支持中文、减动效、离屏停播及实例清理。",
+  },
+  "dot-status": {
+    category: "feedback", useCases: ["AI 工作状态的动态表情提示", "三点思考与加载胶囊", "animated emoji working indicator"],
+    searchTerms: ["Dot", "状态", "思考", "工作", "加载", "胶囊", "三点", "表情", "emoji", "thinking", "loading", "indicator", "pill", "samir"],
+    visualTags: ["minimal", "emoji", "blur", "breathing", "pill", "light"], interactions: ["click", "touch", "keyboard", "pause", "replay", "seek"],
+    caveat: "DOM 绘制胶囊与圆点，六框架无额外动效依赖。emoji 图集来自指定视觉参考，未另获素材许可，不标为 MIT；仅演示状态，不执行 AI 任务。支持定位、暂停、减动效和离屏停播。",
+  },
   "model-ring-lookbook": {
     category: "media", useCases: ["带景深的模特环形轮播", "穿搭九宫格与商品热点", "fashion lookbook with a printing receipt and local shopping bag"],
     searchTerms: ["模特", "人物", "环形", "轮播", "拖拽", "惯性", "九宫格", "穿搭", "热点", "小票", "购物袋", "model", "ring", "lookbook", "carousel", "grid", "offline", "filatov"],

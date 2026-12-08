@@ -1,9 +1,18 @@
 {
   "chineseFontStylesheet": "/assets/motion/277409f80fe93bffdd9f8d5b.css",
   "components": {
+    "belief-card-deck": {
+      "documentUrl": "/assets/motion/belief-card-deck-320370d41355b3314b695716.html",
+      "previewUrl": "/assets/motion/belief-card-deck-320370d41355b3314b695716.html"
+    },
+    "dot-status": {
+      "documentUrl": "/assets/motion/dot-status-1e311ec89172b81b050fdec2.html",
+      "previewUrl": "/assets/motion/dot-status-1e311ec89172b81b050fdec2.html",
+      "viewportPlayback": true
+    },
     "deadwax-vinyl-shelf": {
-      "documentUrl": "/assets/motion/deadwax-vinyl-shelf-7569a253478806b28828873b.html",
-      "previewUrl": "/assets/motion/deadwax-vinyl-shelf-7569a253478806b28828873b.html",
+      "documentUrl": "/assets/motion/deadwax-vinyl-shelf-6a08d98bfdf54ca9b03944a5.html",
+      "previewUrl": "/assets/motion/deadwax-vinyl-shelf-6a08d98bfdf54ca9b03944a5.html",
       "viewportPlayback": true
     },
     "model-ring-lookbook": {

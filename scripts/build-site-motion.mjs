@@ -61,6 +61,13 @@ export async function buildSiteMotion({ root = process.cwd(), slugs } = {}) {
         const font = await asset(bytes, extension);
         resources.add(font); html = html.split(url).join(font);
       } else if (/^image\/(?:png|jpeg|webp)$/.test(mime)) {
+        if (slug === 'dot-status' && mime === 'image/webp') {
+          // The 4x sprite atlas renders 60px cells. Serve 2x cells on the website
+          // while retaining full-resolution artwork in the offline packages.
+          const encoded = await sharp(bytes).resize({ width: 480, withoutEnlargement: true }).webp({ quality: 88, alphaQuality: 100, effort: 4 }).toBuffer();
+          html = html.split(url).join('data:image/webp;base64,' + encoded.toString('base64'));
+          continue;
+        }
         if (slug === 'model-ring-lookbook' && mime === 'image/webp') {
           const metadata = await sharp(bytes).metadata();
           if (metadata.height >= 1400) {

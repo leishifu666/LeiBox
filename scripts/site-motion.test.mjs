@@ -5,6 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
+import { fileURLToPath } from 'node:url';
 
 test('website documents use immutable external scripts and byte-identical shared fonts; offline HTML is untouched', async () => {
   const { buildSiteMotion } = await import('./build-site-motion.mjs');
@@ -49,5 +50,31 @@ test('website documents use immutable external scripts and byte-identical shared
     await buildSiteMotion({ root, slugs: ['example'] });
     await assert.rejects(fs.access(path.join(root, 'public/assets/motion', obsolete)), { code: 'ENOENT' });
     assert.equal(await fs.readFile(path.join(root, 'public/assets/motion/manual.txt'), 'utf8'), 'keep');
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});
+
+test('Dot website sprites fit the delivery budget and retain transparent retina artwork and offline originals', async () => {
+  const { buildSiteMotion } = await import('./build-site-motion.mjs');
+  const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const source = await fs.readFile(path.join(project, 'public/motion/dot-status.html'), 'utf8');
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'leibox-dot-delivery-'));
+  try {
+    await fs.mkdir(path.join(root, 'public/motion'), { recursive: true });
+    await fs.mkdir(path.join(root, 'public/fonts'), { recursive: true });
+    await fs.writeFile(path.join(root, 'public/motion/dot-status.html'), source);
+    await fs.copyFile(path.join(project, 'public/fonts/misans.css'), path.join(root, 'public/fonts/misans.css'));
+    const result = await buildSiteMotion({ root, slugs: ['dot-status'] });
+    const item = result.components['dot-status'];
+    assert(item.initialGzipBytes < 1_000_000, 'The complete initial delivery must fit 1 MB gzip');
+    const scripts = await Promise.all(item.resources.filter(url => url.endsWith('.js')).map(url => fs.readFile(path.join(root, 'public', url), 'utf8')));
+    const sprites = [...scripts.join('\n').matchAll(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g)];
+    assert.equal(sprites.length, 8, 'Every emoji atlas remains available');
+    for (const [, data] of sprites) {
+      const metadata = await sharp(Buffer.from(data, 'base64')).metadata();
+      assert.equal(metadata.width, 480);
+      assert.equal(metadata.height, 1680);
+      assert(metadata.hasAlpha, 'Emoji edges stay transparent');
+    }
+    assert.equal(await fs.readFile(path.join(root, 'public/motion/dot-status.html'), 'utf8'), source);
   } finally { await fs.rm(root, { recursive: true, force: true }); }
 });

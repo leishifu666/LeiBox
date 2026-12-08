@@ -17,6 +17,8 @@ import { motionDocLayout } from "@/lib/motion-doc-layout";
 import { DEEP_AGENT_API, DEEP_AGENT_COMPOSER_API } from "@/data/deep-agent.mjs";
 import { DEADWAX_API } from "@/data/deadwax-vinyl-shelf";
 import { MODEL_RING_LOOKBOOK_API } from "@/data/model-ring-lookbook";
+import { DOT_STATUS_API } from "@/data/dot-status";
+import { BELIEF_CARD_DECK_API } from "@/data/belief-card-deck.mjs";
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return INTERACTION_COMPONENTS.filter(entry=>entry.sourceFile&&entry.href.startsWith("/docs/animations/")).map(({slug})=>({slug})); }
@@ -59,6 +61,8 @@ export default async function MotionPage({params}:Props){
         {entry.original?<span><T>Original by LeiShiFu</T></span>:entry.referenceSourceUrl?null:entry.referenceUrl?<a className="rounded py-1 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2" href={entry.referenceAuthorUrl??entry.referenceUrl} target="_blank" rel="noreferrer"><T>Author</T> · {entry.referenceAuthor}</a>:entry.referenceAuthor&&!entry.communitySubmission?<span><T>Reference</T> · <T>{entry.referenceAuthor}</T></span>:null}
       </div></>}
       apiReference={[
+        ...(slug === "belief-card-deck" ? BELIEF_CARD_DECK_API.map(({key,type,en,defaultValue}) => ({name:`options.${key}`,type,description:en,defaultValue})) : []),
+        ...(slug === "dot-status" ? DOT_STATUS_API.map(({key,type,en,defaultValue}) => ({name:key.startsWith('controller.') ? key : `options.${key}`,type,description:en,defaultValue})) : []),
         ...(slug === "deadwax-vinyl-shelf" ? DEADWAX_API.map(({key,type,en,defaultValue}) => ({name:`options.${key}`,type,description:en,defaultValue})) : []),
         ...(slug === "model-ring-lookbook" ? MODEL_RING_LOOKBOOK_API.map(({key,type,en,defaultValue}) => ({name:`options.${key}`,type,description:en,defaultValue})) : []),
         ...(slug === "liquid-glass-navigation" ? [

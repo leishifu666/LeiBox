@@ -13,7 +13,7 @@ export const COMPONENT_CATEGORIES = [
   },
   {
     id: "cards", label: "Cards",
-    components: ["optical-glass-cards", "perforated-stamp-cards", "image-dust-disintegration", "glass-ripple-onboarding", "stacked-metadata", "shader-flood", "ai-brand-cover-cards", "collection-layout-morph", "brand-poster-cards", "hammerhead-chart", "glass-folder", "gradient-cover-wall", "brand-line-cards"],
+    components: ["belief-card-deck", "optical-glass-cards", "perforated-stamp-cards", "image-dust-disintegration", "glass-ripple-onboarding", "stacked-metadata", "shader-flood", "ai-brand-cover-cards", "collection-layout-morph", "brand-poster-cards", "hammerhead-chart", "glass-folder", "gradient-cover-wall", "brand-line-cards"],
   },
   {
     id: "text", label: "Text Effects",
@@ -21,7 +21,7 @@ export const COMPONENT_CATEGORIES = [
   },
   {
     id: "feedback", label: "Feedback and Status",
-    components: ["thinking-orb", "thinking-orbs", "voice-glow", "bot-avatars", "transfer-glow", "fluid-tooltip", "thinking-particles", "ai-generating"],
+    components: ["dot-status", "thinking-orb", "thinking-orbs", "voice-glow", "bot-avatars", "transfer-glow", "fluid-tooltip", "thinking-particles", "ai-generating"],
   },
   {
     id: "editing", label: "Dragging and Editing",

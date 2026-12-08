@@ -9,6 +9,7 @@ export type MotionDocLayout = {
 };
 
 const fullWidthDemos = new Set([
+  "belief-card-deck",
   "deadwax-vinyl-shelf",
   "model-ring-lookbook",
   "aurora-christmas-tree",

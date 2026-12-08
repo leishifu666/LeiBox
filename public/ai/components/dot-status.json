@@ -1,0 +1,172 @@
+{
+  "slug": "dot-status",
+  "name": {
+    "en": "Dot Working Indicator",
+    "zh": "Dot 工作状态"
+  },
+  "description": {
+    "en": "A breathing three-dot capsule stretches to reveal animated emoji, with soft blurred transitions and a 14.4-second loop.",
+    "zh": "三点胶囊随呼吸伸缩，依次显示动态 emoji，通过柔和模糊完成切换，14.4秒循环播放。"
+  },
+  "keywords": "Dot 状态 工作 思考 加载 胶囊 三点 表情 地球 火箭 月相 飞碟 外星人 挥手 emoji loading thinking indicator pill status samir",
+  "docsPath": "/docs/animations/dot-status",
+  "detailPath": "/ai/components/dot-status.json",
+  "markdownPath": "/ai/components/dot-status.md",
+  "previewPath": "/assets/components/dot-status.png",
+  "discovery": {
+    "category": "feedback",
+    "useCases": [
+      "AI 工作状态的动态表情提示",
+      "三点思考与加载胶囊",
+      "animated emoji working indicator"
+    ],
+    "searchTerms": [
+      "Dot",
+      "状态",
+      "思考",
+      "工作",
+      "加载",
+      "胶囊",
+      "三点",
+      "表情",
+      "emoji",
+      "thinking",
+      "loading",
+      "indicator",
+      "pill",
+      "samir"
+    ],
+    "visualTags": [
+      "minimal",
+      "emoji",
+      "blur",
+      "breathing",
+      "pill",
+      "light"
+    ],
+    "interactions": [
+      "click",
+      "touch",
+      "keyboard",
+      "pause",
+      "replay",
+      "seek"
+    ],
+    "caveat": "DOM 绘制胶囊与圆点，六框架无额外动效依赖。emoji 图集来自指定视觉参考，未另获素材许可，不标为 MIT；仅演示状态，不执行 AI 任务。支持定位、暂停、减动效和离屏停播。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Scoped DOM/CSS runtime with measured motion curves, transparent emoji atlases and six native framework adapters.",
+    "designReference": "https://x.com/_samirism/status/2127501855140061519/video/1",
+    "designAuthor": "Samir",
+    "license": "The visual reference did not provide a separate emoji artwork license. Emoji crops retain their original rights and are not represented as MIT assets. The DOM implementation was written for LeiBox."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/dot-status/react.json",
+      "component": "DotStatus",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { DotStatus } from \"./DotStatus\";\n\nexport default function App() {\n  return <DotStatus />;\n}",
+      "files": [
+        "DotStatus.tsx",
+        "DotStatusEngine.js",
+        "motion-runtime.ts",
+        "DotStatusEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/dot-status/vue.json",
+      "component": "DotStatus",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport DotStatus from \"./DotStatus.vue\";\n</script>\n<template><DotStatus /></template>",
+      "files": [
+        "DotStatus.vue",
+        "DotStatusEngine.js",
+        "motion-runtime.ts",
+        "DotStatusEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/dot-status/svelte.json",
+      "component": "DotStatus",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport DotStatus from \"./DotStatus.svelte\";\n</script>\n<DotStatus />",
+      "files": [
+        "DotStatus.svelte",
+        "DotStatusEngine.js",
+        "motion-runtime.ts",
+        "DotStatusEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/dot-status/solid.json",
+      "component": "DotStatus",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { DotStatus } from \"./DotStatus.solid\";\n\nexport default function App() {\n  return <DotStatus />;\n}",
+      "files": [
+        "DotStatus.solid.tsx",
+        "DotStatusEngine.js",
+        "motion-runtime.ts",
+        "DotStatusEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/dot-status/preact.json",
+      "component": "DotStatus",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { DotStatus } from \"./DotStatus.preact\";\n\nexport default function App() {\n  return <DotStatus />;\n}",
+      "files": [
+        "DotStatus.preact.tsx",
+        "DotStatusEngine.js",
+        "motion-runtime.ts",
+        "DotStatusEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/dot-status/vanilla.json",
+      "component": "DotStatus",
+      "dependencies": [],
+      "usage": "import { mount } from \"./DotStatus\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "DotStatus.ts",
+        "DotStatusEngine.js",
+        "motion-runtime.ts",
+        "DotStatusEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Click the capsule or press Space to pause and resume. Arrow keys change emoji; Home or R replays the sequence.",
+    "zh": "点击胶囊或按空格暂停、继续；左右方向键切换 emoji，Home 或 R 从头重播。"
+  }
+}

@@ -7,7 +7,7 @@
 - [Task search index](https://leibox.pantoria.cn/ai/search-index.json): Compact use cases, bilingual intent terms, categories, visual tags, interactions, caveats, supported frameworks and detail links. Read this first.
 - [Index schema](https://leibox.pantoria.cn/ai/search-index.schema.json): Versioned field contract for agents and indexers.
 - [Agent guide](https://leibox.pantoria.cn/ai/README.md): Recommendation workflow, filters, source retrieval and static endpoint behavior.
-- [Catalog JSON](https://leibox.pantoria.cn/ai/catalog.json): All 85 entries, stable slugs, bilingual descriptions, frameworks, renderers, and provenance.
+- [Catalog JSON](https://leibox.pantoria.cn/ai/catalog.json): All 87 entries, stable slugs, bilingual descriptions, frameworks, renderers, and provenance.
 - [Component list](https://leibox.pantoria.cn/components): Human-facing previews.
 - [Documentation](https://leibox.pantoria.cn/docs): Usage and browser capabilities.
 - [AI integration guide](https://leibox.pantoria.cn/docs/mcp): Skill installation, search and source downloads.
@@ -18,6 +18,8 @@ Paths beginning with / are relative to the origin serving this file. When only a
 ## Components
 
 - [Orbit 404 Page / 组件环游 404](https://leibox.pantoria.cn/ai/components/orbit-not-found.md): A 404 page that turns component previews into an orbit. Hover or focus a card to pause it, and open the component from the ring.
+- [Brand Belief Card Deck / 品牌信念卡牌](https://leibox.pantoria.cn/ai/components/belief-card-deck.md): Pixel inkblots breathe across a circular deck. Pick a card to flip it into a question while the surrounding cards fall out of focus.
+- [Dot Working Indicator / Dot 工作状态](https://leibox.pantoria.cn/ai/components/dot-status.md): A breathing three-dot capsule stretches to reveal animated emoji, with soft blurred transitions and a 14.4-second loop.
 - [Deadwax Vinyl Shelf / 黑胶唱片书架](https://leibox.pantoria.cn/ai/components/deadwax-vinyl-shelf.md): Pull a vinyl sleeve from a textured record shelf, slide out the disc and switch to a horizontal pile with album-colored backgrounds.
 - [Model Ring Lookbook / 模特环形轮播](https://leibox.pantoria.cn/ai/components/model-ring-lookbook.md): Drag a perspective ring of model cutouts, morph it into a grid and open shoppable hotspots with a printing receipt.
 - [Aurora Christmas Tree / 冬夜极光粒子圣诞树](https://leibox.pantoria.cn/ai/components/aurora-christmas-tree.md): A particle Christmas tree unfolds beneath flowing auroras, with ice reflections, falling snow, fireworks and a handwritten Christmas greeting.

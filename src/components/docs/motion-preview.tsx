@@ -30,7 +30,7 @@ export function MotionPreview({ slug, name, width, height, responsive = false, p
     return isolatedPreviewDocument(html, new URL(url, window.location.href).href);
   }, [html, slug, url]);
   const library = html.includes("data-leibox-library");
-  const explicitReady = library || slug === "deadwax-vinyl-shelf";
+  const explicitReady = library || slug === "deadwax-vinyl-shelf" || slug === "dot-status";
   const failed = started && content.key === key && content.failed;
   useEffect(() => {
     if (!started) return;
@@ -81,6 +81,7 @@ export function MotionPreview({ slug, name, width, height, responsive = false, p
     };
   }, [viewportPlayback]);
   const scale = responsive ? 1 : Math.min(1, available / width);
+  const previewHeight = slug === "dot-status" ? Math.min(height, available) : height;
   useEffect(() => sendMotionRenderSize(iframe.current, slug), [available, version, slug]);
   useEffect(() => {
     if (library) iframe.current?.contentWindow?.postMessage({ type: "leibox-library-locale", locale }, "*");
@@ -97,7 +98,7 @@ export function MotionPreview({ slug, name, width, height, responsive = false, p
   }, [explicitReady, poster, slug, key]);
   return (
     <div>
-      <MotionDemoFrame width={width} height={height} responsive={responsive} viewportRef={ref} borderless={viewportPlayback}>
+      <MotionDemoFrame width={width} height={previewHeight} responsive={responsive} viewportRef={ref} borderless={viewportPlayback}>
         {poster && (!started || loadedKey !== key) && !failed && (
           // Use the card's image sizes to reuse its decoded cover through the handoff.
           // eslint-disable-next-line @next/next/no-img-element
@@ -118,7 +119,7 @@ export function MotionPreview({ slug, name, width, height, responsive = false, p
             // data: keeps this document opaque; allow-same-origin preserves Spotify's own child origin.
             sandbox={isolatedDocument ? "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" : slug === "spider-music-player" ? "allow-scripts allow-popups allow-popups-to-escape-sandbox" : "allow-scripts"}
             allow={slug === "deadwax-vinyl-shelf" ? "autoplay; clipboard-write; encrypted-media; fullscreen" : "clipboard-write"}
-            style={{ width: responsive ? "100%" : Math.max(width, available), height, border: 0, display: "block", transform: `scale(${scale})`, transformOrigin: "top left" }}
+            style={{ width: responsive ? "100%" : Math.max(width, available), height: previewHeight, border: 0, display: "block", transform: `scale(${scale})`, transformOrigin: "top left" }}
           />
         ) : (started || !viewportPlayback) && (
           <p role="status" className={poster && !failed ? "sr-only" : "grid h-full place-items-center text-sm text-muted-foreground"}>

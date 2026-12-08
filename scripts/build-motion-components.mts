@@ -1,4 +1,5 @@
 import { buildWindowShadeThemeSource } from "./build-window-shade-theme-source.mjs";
+import { buildBeliefCardDeckSource, beliefCardDeckTypes } from "./build-belief-card-deck-source.mjs";
 import { buildLiquidGlassNavigationSource } from "./build-liquid-glass-navigation-source.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -63,6 +64,7 @@ import { buildGenieMenuSource } from "./build-genie-menu-source.mjs";
 import { buildAuroraChristmasTreeSource } from "./build-aurora-christmas-tree-source.mjs";
 import { buildDeadwaxVinylShelfSource, deadwaxTypes } from "./build-deadwax-vinyl-shelf-source.mjs";
 import { buildModelRingLookbookSource, modelRingLookbookTypes } from "./build-model-ring-lookbook-source.mjs";
+import { buildDotStatusSource, dotStatusTypes } from "./build-dot-status-source.mjs";
 
 const aiBrandCoverEngine = await (await import("./build-ai-brand-cover-cards-source.mjs")).buildAiBrandCoverCardsSource();
 const ROOT=process.cwd();
@@ -154,10 +156,14 @@ for(const entry of INTERACTION_COMPONENTS){
  const library = librariesDev[entry.slug];
  const scene = entry.slug === "metaball-menu" ? metaballMenu : library;
  let engine:string;
- if(scene){
+ if(entry.slug === "belief-card-deck"){
+  engine=await buildBeliefCardDeckSource();
+ }else if(scene){
   engine=scene.engine;
  }else if(entry.slug === "deadwax-vinyl-shelf"){
   engine=await buildDeadwaxVinylShelfSource();
+ }else if(entry.slug === "dot-status"){
+  engine=await buildDotStatusSource(entry);
  }else if(entry.slug === "model-ring-lookbook"){
   engine=await buildModelRingLookbookSource();
  }else if(entry.slug === "aurora-christmas-tree"){
@@ -291,6 +297,10 @@ for(const entry of INTERACTION_COMPONENTS){
    {id:"motion-runtime.ts",label:"motion-runtime.ts",fileName:"motion-runtime.ts",source:runtime},
    {id:`${name}Engine.d.ts`,label:`${name}Engine.d.ts`,fileName:`${name}Engine.d.ts`,source:`import type { MotionOptions, MotionController } from "./motion-runtime";\nexport type ${name}Options = MotionOptions${optionsExtra};\nexport function mount${name}(target: HTMLElement, options?: ${name}Options): ${scene||entry.slug==="liquid-glass-navigation"||entry.slug==="optical-glass-cards"||entry.slug==="perforated-stamp-cards"||entry.slug==="elemental-card-carousel"||entry.slug==="image-dust-disintegration"||entry.slug==="glass-ripple-onboarding"||entry.slug==="liquid-call-cta"||entry.slug==="hanging-art-gallery"||entry.slug==="account-burn"||entry.slug==="genie-menu"||entry.slug==="status-picker"||entry.slug==="distortion-waves"||entry.slug==="focus-switch"||entry.slug==="blister-dropdown"||entry.slug==="pixel-toggle"||entry.slug==="image-accordion"||entry.slug==="image-compare"||entry.slug==="card-swap"||entry.slug==="multi-cursor-builder"||entry.slug==="album-cover-tunnel"||entry.slug==="stacked-metadata"||entry.slug==="transfer-glow"||entry.slug==="shader-flood"||entry.slug==="ascii-sharks"||entry.slug==="ink-spread-carousel"||entry.slug==="particle-texture-trio"||entry.slug==="matcha-powder-reveal"||entry.slug==="folded-emoji-scroll"||entry.slug==="gradient-ring-cards"||deepAgent||(entry.slug==="brand-poster-cards"||entry.slug==="ai-brand-cover-cards")||entry.slug==="collection-layout-morph"||(entry.slug==="spider-music-player"||entry.slug==="fluid-tooltip")?`Omit<MotionController, "update"> & { update(options: ${name}Options): void }`:"MotionController"};\n`},
   ];
+  if (entry.slug === "belief-card-deck") {
+    files[3].source = beliefCardDeckTypes;
+    if (framework.id === "vanilla") files[0].source = files[0].source.replace("): MotionController {", "): ReturnType<typeof mountBeliefCardDeck> {");
+  }
   if (entry.slug === "upload-tile") files[3].source += uploadTrayTypes;
   if (entry.slug === "deadwax-vinyl-shelf") {
     files[3].source = deadwaxTypes;
@@ -299,6 +309,10 @@ for(const entry of INTERACTION_COMPONENTS){
   if (entry.slug === "model-ring-lookbook") {
     files[3].source = modelRingLookbookTypes;
     if (framework.id === "vanilla") files[0].source = files[0].source.replace("): MotionController {", "): ReturnType<typeof mountModelRingLookbook> {");
+  }
+  if (entry.slug === "dot-status") {
+    files[3].source = dotStatusTypes;
+    if (framework.id === "vanilla") files[0].source = files[0].source.replace("): MotionController {", "): ReturnType<typeof mountDotStatus> {");
   }
   if (entry.slug === "aurora-christmas-tree") files[3].source = files[3].source
     .replace(' = MotionOptions;', ' = MotionOptions & { paused?: boolean; quality?: "std" | "ultra"; code?: boolean; time?: number };')
@@ -316,6 +330,7 @@ for(const entry of INTERACTION_COMPONENTS){
   if (deepAgent) prompt = prompt.replace("共享框架无关核心", "共享 Deep Agent 原版 React UI 核心");
   if (entry.slug === "deadwax-vinyl-shelf") prompt = prompt.replace("共享框架无关核心", "共享 React 唱片交互核心").replace("所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。", "唱片、封套、纸张纹理和唱针用 CSS 与内嵌 SVG 绘制，字体内嵌；示例封面与可选 Spotify 播放器可加载外部专辑资源，也支持本地封面与音频。");
   if (entry.slug === "model-ring-lookbook") prompt = prompt.replace("所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。", "界面用 CSS 和原生 DOM 绘制，人物与商品图片由 looks 数据传入；提供自包含的内嵌 SVG 占位数据，生产可替换自己的透明抠图和阴影，不依赖指定网址或固定资源。");
+  if (entry.slug === "dot-status") prompt = prompt.replace("所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。", "胶囊与圆点用原生 DOM 和 CSS 绘制，emoji 使用明确来源与许可的透明图集并内嵌；运行时不加载远程素材，不把整段视频或场景截图当作组件。");
   if (entry.slug === "spider-music-player") prompt = prompt.replace("所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。", "蜘蛛、蛛网与图标用 CSS 和内嵌 SVG 完整绘制；按正文要求检索八张真实专辑封面并在本次产物内嵌，组件运行不加载远程素材。");
   if (/(?:https?:\/\/|www\.|codex:\/\/|[A-Z]:[\\/]|codex-clipboard-|参考(?:视频|截图|链接|文件)|原始?\s*HTML|用户提供|项目已嵌入|使用实现中实际|保留包内|ComponentDoc)/i.test(prompt)) {
     throw new Error(`${entry.slug}: recreation prompt must be self-contained`);
