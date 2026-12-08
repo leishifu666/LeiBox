@@ -44,6 +44,7 @@ import { verifyPixelToggle } from './test-pixel-toggle.mjs';
 import { verifyImageAccordion } from './test-image-accordion.mjs';
 import { verifyImageCompare } from './test-image-compare.mjs';
 import { verifyCardSwap } from './test-card-swap.mjs';
+import { verifyGlassBadgeUpgrade } from './test-glass-badge-upgrade.mjs';
 import { verifyBeliefCardDeck } from './test-belief-card-deck.mjs';
 import { verifyStackedMetadata } from './test-stacked-metadata.mjs';
 import { verifyMultiCursorBuilder } from './test-multi-cursor-builder.mjs';
@@ -116,7 +117,7 @@ const browser=await chromium.launch({channel:'chrome',headless:true});
 let activePage,activeItem;
 try{
  for(const item of selected){
-  const context=await browser.newContext({viewport:{width:1200,height:1000},permissions:['clipboard-read','clipboard-write'],hasTouch:item.slug==='belief-card-deck'||item.slug==='liquid-glass-navigation'||item.slug==='window-shade-theme'||item.slug==='optical-glass-cards'||item.slug==='perforated-stamp-cards'||item.slug==='elemental-card-carousel'||item.slug==='image-dust-disintegration'||item.slug==='glass-ripple-onboarding'||item.slug==='liquid-call-cta'||item.slug==='hanging-art-gallery'||item.slug==='account-burn'||item.slug==='genie-menu'||item.slug==='status-picker'||item.slug==='multi-cursor-builder'||item.slug==='stacked-metadata'||item.slug==='transfer-glow'||item.slug==='shader-flood'||item.slug==='fluid-tooltip'||item.slug==='spider-music-player'||item.slug==='dot-matrix-trio'||item.slug==='notes-text-color'||item.slug==='selection-flower'||item.slug==='brand-poster-cards'});
+  const context=await browser.newContext({viewport:{width:1200,height:1000},permissions:['clipboard-read','clipboard-write'],hasTouch:item.slug==='glass-badge-upgrade'||item.slug==='belief-card-deck'||item.slug==='liquid-glass-navigation'||item.slug==='window-shade-theme'||item.slug==='optical-glass-cards'||item.slug==='perforated-stamp-cards'||item.slug==='elemental-card-carousel'||item.slug==='image-dust-disintegration'||item.slug==='glass-ripple-onboarding'||item.slug==='liquid-call-cta'||item.slug==='hanging-art-gallery'||item.slug==='account-burn'||item.slug==='genie-menu'||item.slug==='status-picker'||item.slug==='multi-cursor-builder'||item.slug==='stacked-metadata'||item.slug==='transfer-glow'||item.slug==='shader-flood'||item.slug==='fluid-tooltip'||item.slug==='spider-music-player'||item.slug==='dot-matrix-trio'||item.slug==='notes-text-color'||item.slug==='selection-flower'||item.slug==='brand-poster-cards'});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   activePage=page;activeItem=item;page.setDefaultTimeout(10000);
   if(item.slug==='aurora-christmas-tree')await page.addInitScript(()=>{
@@ -351,6 +352,7 @@ try{
   if(item.slug==='pixel-toggle')await verifyPixelToggle(page);
   if(item.slug==='image-accordion')await verifyImageAccordion(page);
   if(item.slug==='image-compare')await verifyImageCompare(page);
+  if(item.slug==='glass-badge-upgrade')await verifyGlassBadgeUpgrade(page,item);
   if(item.slug==='belief-card-deck')await verifyBeliefCardDeck(page,item);
   if(item.slug==='card-swap')await verifyCardSwap(page,item);
   if(item.slug==='stacked-metadata')await verifyStackedMetadata(page,item,ROOT,OUT);

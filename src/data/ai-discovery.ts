@@ -11,6 +11,12 @@ export type Discovery = {
 };
 
 export const AI_DISCOVERY: Record<string, Discovery> = {
+  "glass-badge-upgrade": {
+    category: "cards", useCases: ["会员订阅升级提示", "带翻转珠光徽章的弹窗", "subscription upgrade dialog with floating glass badges"],
+    searchTerms: ["玻璃", "徽章", "升级", "弹窗", "会员", "订阅", "珠光", "翻转", "景深", "Pro", "upgrade", "modal", "dialog", "badge", "glass", "Jib", "jbedln"],
+    visualTags: ["3d", "glass", "pearlescent", "depth-of-field", "spring", "light"], interactions: ["hover", "focus", "click", "touch", "keyboard", "flip", "dismiss", "replay", "pause"],
+    caveat: "六框架共享 Three.js r128 场景，复用已安装的版本别名。支持文案、开合回调、多实例、减动效和 GPU 释放；升级操作由 onUpgrade 接入，不内置支付。按视频画面与用户提供的 Gemini HTML 改编，未取得原站 shader。",
+  },
   "belief-card-deck": {
     category: "cards", useCases: ["品牌工作坊的提问卡牌", "弧形翻牌与像素艺术展示", "interactive brand question deck with pixel inkblots"],
     searchTerms: ["品牌", "信念", "工作坊", "提问", "卡牌", "扇形", "弧形", "翻牌", "像素", "墨迹", "brand", "belief", "question", "deck", "pixel", "inkblot", "Riyvir"],

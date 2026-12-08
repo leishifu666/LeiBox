@@ -1,5 +1,19 @@
 [
   {
+    "slug": "glass-badge-upgrade",
+    "href": "/docs/animations/glass-badge-upgrade",
+    "name": "Glass Badge Upgrade Dialog",
+    "category": "Dialog interaction",
+    "description": "Five pearlescent 3D badges float above an upgrade dialog. Hover the action to flip the hero badge and sweep blue-pink light across the button.",
+    "keywords": "玻璃 徽章 升级 弹窗 会员 订阅 珠光 翻转 景深 对话框 Pro upgrade modal dialog badge glass pearl iridescent three shader Jib jbedln",
+    "preview": "/assets/components/glass-badge-upgrade.png",
+    "sourceFile": "keep_writing_with_pro.html",
+    "canvasWidth": 640,
+    "canvasHeight": 640,
+    "responsive": true,
+    "viewportPlayback": true
+  },
+  {
     "slug": "belief-card-deck",
     "href": "/docs/animations/belief-card-deck",
     "name": "Brand Belief Card Deck",

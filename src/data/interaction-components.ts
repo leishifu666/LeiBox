@@ -1,3 +1,4 @@
+import { GLASS_BADGE_UPGRADE_ENTRY } from "./glass-badge-upgrade.ts";
 import { GLASS_NAVIGATION_PROMPT } from "./liquid-glass-navigation.mjs";
 import { BELIEF_CARD_DECK_ENTRY } from "./belief-card-deck.mjs";
 import { WINDOW_SHADE_THEME_PROMPT } from "./window-shade-theme.mjs";
@@ -96,6 +97,7 @@ export interface MotionEntry {
 }
 
 export const INTERACTION_COMPONENTS: MotionEntry[] = [
+  GLASS_BADGE_UPGRADE_ENTRY,
   BELIEF_CARD_DECK_ENTRY,
   DOT_STATUS_ENTRY,
   DEADWAX_ENTRY,

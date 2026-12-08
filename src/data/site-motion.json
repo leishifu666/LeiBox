@@ -1,6 +1,11 @@
 {
   "chineseFontStylesheet": "/assets/motion/277409f80fe93bffdd9f8d5b.css",
   "components": {
+    "glass-badge-upgrade": {
+      "documentUrl": "/assets/motion/glass-badge-upgrade-e25593f36e142c12ccfce1cf.html",
+      "previewUrl": "/assets/motion/glass-badge-upgrade-e25593f36e142c12ccfce1cf.html",
+      "viewportPlayback": true
+    },
     "belief-card-deck": {
       "documentUrl": "/assets/motion/belief-card-deck-320370d41355b3314b695716.html",
       "previewUrl": "/assets/motion/belief-card-deck-320370d41355b3314b695716.html"

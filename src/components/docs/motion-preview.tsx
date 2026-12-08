@@ -30,7 +30,7 @@ export function MotionPreview({ slug, name, width, height, responsive = false, p
     return isolatedPreviewDocument(html, new URL(url, window.location.href).href);
   }, [html, slug, url]);
   const library = html.includes("data-leibox-library");
-  const explicitReady = library || slug === "deadwax-vinyl-shelf" || slug === "dot-status";
+  const explicitReady = slug === "glass-badge-upgrade" || library || slug === "deadwax-vinyl-shelf" || slug === "dot-status";
   const failed = started && content.key === key && content.failed;
   useEffect(() => {
     if (!started) return;
@@ -102,7 +102,7 @@ export function MotionPreview({ slug, name, width, height, responsive = false, p
         {poster && (!started || loadedKey !== key) && !failed && (
           // Use the card's image sizes to reuse its decoded cover through the handoff.
           // eslint-disable-next-line @next/next/no-img-element
-          <img {...optimizedImage(poster)} alt="" data-component-demo-poster className="pointer-events-none absolute inset-0 z-10 size-full object-cover" />
+          <img {...optimizedImage(poster)} alt="" data-component-demo-poster className="pointer-events-none absolute inset-0 z-10 size-full object-cover" style={slug === "glass-badge-upgrade" ? { objectFit: "contain", background: "#f4f4f4" } : undefined} />
         )}
         {html ? (
           <iframe

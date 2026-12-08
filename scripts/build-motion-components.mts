@@ -1,3 +1,4 @@
+import { buildGlassBadgeUpgradeSource, glassBadgeUpgradeTypes } from "./build-glass-badge-upgrade-source.mjs";
 import { buildWindowShadeThemeSource } from "./build-window-shade-theme-source.mjs";
 import { buildBeliefCardDeckSource, beliefCardDeckTypes } from "./build-belief-card-deck-source.mjs";
 import { buildLiquidGlassNavigationSource } from "./build-liquid-glass-navigation-source.mjs";
@@ -156,7 +157,9 @@ for(const entry of INTERACTION_COMPONENTS){
  const library = librariesDev[entry.slug];
  const scene = entry.slug === "metaball-menu" ? metaballMenu : library;
  let engine:string;
- if(entry.slug === "belief-card-deck"){
+ if(entry.slug === "glass-badge-upgrade"){
+  engine=await buildGlassBadgeUpgradeSource();
+ }else if(entry.slug === "belief-card-deck"){
   engine=await buildBeliefCardDeckSource();
  }else if(scene){
   engine=scene.engine;
@@ -297,6 +300,10 @@ for(const entry of INTERACTION_COMPONENTS){
    {id:"motion-runtime.ts",label:"motion-runtime.ts",fileName:"motion-runtime.ts",source:runtime},
    {id:`${name}Engine.d.ts`,label:`${name}Engine.d.ts`,fileName:`${name}Engine.d.ts`,source:`import type { MotionOptions, MotionController } from "./motion-runtime";\nexport type ${name}Options = MotionOptions${optionsExtra};\nexport function mount${name}(target: HTMLElement, options?: ${name}Options): ${scene||entry.slug==="liquid-glass-navigation"||entry.slug==="optical-glass-cards"||entry.slug==="perforated-stamp-cards"||entry.slug==="elemental-card-carousel"||entry.slug==="image-dust-disintegration"||entry.slug==="glass-ripple-onboarding"||entry.slug==="liquid-call-cta"||entry.slug==="hanging-art-gallery"||entry.slug==="account-burn"||entry.slug==="genie-menu"||entry.slug==="status-picker"||entry.slug==="distortion-waves"||entry.slug==="focus-switch"||entry.slug==="blister-dropdown"||entry.slug==="pixel-toggle"||entry.slug==="image-accordion"||entry.slug==="image-compare"||entry.slug==="card-swap"||entry.slug==="multi-cursor-builder"||entry.slug==="album-cover-tunnel"||entry.slug==="stacked-metadata"||entry.slug==="transfer-glow"||entry.slug==="shader-flood"||entry.slug==="ascii-sharks"||entry.slug==="ink-spread-carousel"||entry.slug==="particle-texture-trio"||entry.slug==="matcha-powder-reveal"||entry.slug==="folded-emoji-scroll"||entry.slug==="gradient-ring-cards"||deepAgent||(entry.slug==="brand-poster-cards"||entry.slug==="ai-brand-cover-cards")||entry.slug==="collection-layout-morph"||(entry.slug==="spider-music-player"||entry.slug==="fluid-tooltip")?`Omit<MotionController, "update"> & { update(options: ${name}Options): void }`:"MotionController"};\n`},
   ];
+  if (entry.slug === "glass-badge-upgrade") {
+    files[3].source = glassBadgeUpgradeTypes;
+    if (framework.id === "vanilla") files[0].source = files[0].source.replace("): MotionController {", "): ReturnType<typeof mountGlassBadgeUpgrade> {");
+  }
   if (entry.slug === "belief-card-deck") {
     files[3].source = beliefCardDeckTypes;
     if (framework.id === "vanilla") files[0].source = files[0].source.replace("): MotionController {", "): ReturnType<typeof mountBeliefCardDeck> {");
@@ -317,7 +324,7 @@ for(const entry of INTERACTION_COMPONENTS){
   if (entry.slug === "aurora-christmas-tree") files[3].source = files[3].source
     .replace(' = MotionOptions;', ' = MotionOptions & { paused?: boolean; quality?: "std" | "ultra"; code?: boolean; time?: number };')
     .replace('): MotionController;', '): Omit<MotionController, "update"> & { update(options: AuroraChristmasTreeOptions): void };');
-  const deps=[...new Set([...dependencies[framework.id],...(scene?.dependencies ?? []),...(entry.slug==="hanging-art-gallery"?["hanging-gallery-three@npm:three@0.128.0"]:(entry.slug==="album-cover-tunnel"||entry.slug==="matcha-powder-reveal")?["three@0.185.1"]:entry.slug==="gradient-ring-cards"?["three@0.185.1","gsap@3.12.7"]:deepAgent?["react","react-dom","gsap@3.12.7","deep-agent-base-ui@npm:@base-ui/react@1.8.0","deep-agent-lucide@npm:lucide-react@1.43.0","@fortawesome/fontawesome-svg-core@6.7.2","@fortawesome/free-solid-svg-icons@6.7.2","@fortawesome/react-fontawesome@0.2.6","@radix-ui/react-slider@1.4.7","react-circular-progressbar@2.2.0","clsx","tailwind-merge"]:native||entry.slug==="notes-text-color"||(entry.slug==="brand-poster-cards"||entry.slug==="ai-brand-cover-cards")||entry.slug==="collection-layout-morph"||(entry.slug==="spider-music-player"||entry.slug==="fluid-tooltip")?["gsap@3.12.7"]:[])])];
+  const deps=[...new Set([...dependencies[framework.id],...(scene?.dependencies ?? []),...((entry.slug==="hanging-art-gallery"||entry.slug==="glass-badge-upgrade")?["hanging-gallery-three@npm:three@0.128.0"]:(entry.slug==="album-cover-tunnel"||entry.slug==="matcha-powder-reveal")?["three@0.185.1"]:entry.slug==="gradient-ring-cards"?["three@0.185.1","gsap@3.12.7"]:deepAgent?["react","react-dom","gsap@3.12.7","deep-agent-base-ui@npm:@base-ui/react@1.8.0","deep-agent-lucide@npm:lucide-react@1.43.0","@fortawesome/fontawesome-svg-core@6.7.2","@fortawesome/free-solid-svg-icons@6.7.2","@fortawesome/react-fontawesome@0.2.6","@radix-ui/react-slider@1.4.7","react-circular-progressbar@2.2.0","clsx","tailwind-merge"]:native||entry.slug==="notes-text-color"||(entry.slug==="brand-poster-cards"||entry.slug==="ai-brand-cover-cards")||entry.slug==="collection-layout-morph"||(entry.slug==="spider-music-player"||entry.slug==="fluid-tooltip")?["gsap@3.12.7"]:[])])];
   if (entry.slug === "aurora-christmas-tree") deps.push("three@0.185.1");
   if (entry.slug === "deadwax-vinyl-shelf") {
     for (const dependency of ["react","react-dom","gsap@3.12.7","lucide-react"]) if (!deps.includes(dependency)) deps.push(dependency);

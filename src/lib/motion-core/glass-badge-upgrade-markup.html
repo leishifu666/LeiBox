@@ -1,0 +1,22 @@
+<main class="stage">
+    <section class="modal-card" id="modalCard" role="dialog" aria-labelledby="modalTitle" aria-describedby="modalDescription" tabindex="-1" inert>
+      <div class="hero-wrap" id="heroWrap" aria-hidden="true">
+        <div class="hero-fallback"><div class="fallback-seal"></div></div>
+        <canvas id="hero-canvas"></canvas>
+      </div>
+      <div class="modal-body">
+        <h1 class="modal-title" id="modalTitle">Keep writing with Pro</h1>
+        <p class="modal-subtitle" id="modalDescription">Your free trial is over. Your 40 sessions<br />stay yours to read and export anytime.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="upgradeBtn">
+            <span class="btn-primary-shader" id="upgradeShader"></span>
+            <span class="btn-primary-label" id="upgradeLabel">Upgrade to Pro</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="notNowBtn">Not now</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="sr-only" id="previewStatus" role="status"></p>
+    <button type="button" class="replay-btn" id="replayBtn" hidden>Replay modal</button>
+  </main>

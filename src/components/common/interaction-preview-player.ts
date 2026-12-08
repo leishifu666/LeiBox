@@ -7,6 +7,20 @@ const PLAYER = String.raw`
   const repeat = (fn, interval) => { fn(); window.setInterval(fn, interval); };
   const start = () => {
     document.documentElement.setAttribute('translate', 'no');
+    if (slug === 'glass-badge-upgrade') {
+      const begin=()=>{
+        const root=document.querySelector('[data-motion-surface]')?.shadowRoot;
+        const button=root?.getElementById('upgradeBtn');
+        if(!button||document.body.dataset.motionReady!=='true'){later(begin,50);return;}
+        parent.postMessage({type:'leibox-preview-ready',slug},'*');
+        const pulse=()=>{
+          const r=button.getBoundingClientRect();
+          button.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse',clientX:r.left+r.width*.36,clientY:r.top+r.height*.5}));
+          later(()=>button.dispatchEvent(new PointerEvent('pointerleave',{pointerType:'mouse'})),1100);
+        };
+        later(()=>repeat(pulse,2600),1000);
+      };begin();return;
+    }
     if (slug === 'model-ring-lookbook') {
       const begin=()=>{
         const root=document.querySelector('[data-motion-surface]')?.shadowRoot;

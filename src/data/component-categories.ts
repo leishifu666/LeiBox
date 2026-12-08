@@ -13,7 +13,7 @@ export const COMPONENT_CATEGORIES = [
   },
   {
     id: "cards", label: "Cards",
-    components: ["belief-card-deck", "optical-glass-cards", "perforated-stamp-cards", "image-dust-disintegration", "glass-ripple-onboarding", "stacked-metadata", "shader-flood", "ai-brand-cover-cards", "collection-layout-morph", "brand-poster-cards", "hammerhead-chart", "glass-folder", "gradient-cover-wall", "brand-line-cards"],
+    components: ["glass-badge-upgrade", "belief-card-deck", "optical-glass-cards", "perforated-stamp-cards", "image-dust-disintegration", "glass-ripple-onboarding", "stacked-metadata", "shader-flood", "ai-brand-cover-cards", "collection-layout-morph", "brand-poster-cards", "hammerhead-chart", "glass-folder", "gradient-cover-wall", "brand-line-cards"],
   },
   {
     id: "text", label: "Text Effects",

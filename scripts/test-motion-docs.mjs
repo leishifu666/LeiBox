@@ -1,4 +1,5 @@
 import {verifyGlassNavigationShadePreviews} from './test-glass-navigation-shade.mjs';
+import { verifyGlassBadgeUpgradePreviews } from './test-glass-badge-upgrade.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -153,6 +154,7 @@ try{
  if(slugs.includes('hanging-art-gallery'))await verifyHangingArtGalleryPreviews(page,base);
  if(slugs.includes('account-burn'))await verifyAccountBurnPreviews(page,base);
  if(slugs.includes('genie-menu'))await verifyGenieMenuPreviews(page,base);
+ if(slugs.includes('glass-badge-upgrade'))await verifyGlassBadgeUpgradePreviews(page,base);
  assert.deepEqual(errors,[]);
  await fs.writeFile(path.join(out,filters.length?'partial-results.json':'results.json'),JSON.stringify({checks,previewHover:true,pageErrors:errors},null,2));
 }catch(error){await page.screenshot({path:path.join(out,'failure.png')});await fs.writeFile(path.join(out,'failure.json'),JSON.stringify({slug:active,error:String(error),pageErrors:errors},null,2));throw error;}finally{await browser.close();}

@@ -1,0 +1,185 @@
+{
+  "slug": "glass-badge-upgrade",
+  "name": {
+    "en": "Glass Badge Upgrade Dialog",
+    "zh": "玻璃徽章升级弹窗"
+  },
+  "description": {
+    "en": "Five pearlescent 3D badges float above an upgrade dialog. Hover the action to flip the hero badge and sweep blue-pink light across the button.",
+    "zh": "五枚珠光立体徽章悬浮于升级弹窗上方，悬停按钮时主徽章翻转，蓝粉光带随指针移动。"
+  },
+  "keywords": "玻璃 徽章 升级 弹窗 会员 订阅 珠光 翻转 景深 对话框 Pro upgrade modal dialog badge glass pearl iridescent three shader Jib jbedln",
+  "docsPath": "/docs/animations/glass-badge-upgrade",
+  "detailPath": "/ai/components/glass-badge-upgrade.json",
+  "markdownPath": "/ai/components/glass-badge-upgrade.md",
+  "previewPath": "/assets/components/glass-badge-upgrade.png",
+  "discovery": {
+    "category": "cards",
+    "useCases": [
+      "会员订阅升级提示",
+      "带翻转珠光徽章的弹窗",
+      "subscription upgrade dialog with floating glass badges"
+    ],
+    "searchTerms": [
+      "玻璃",
+      "徽章",
+      "升级",
+      "弹窗",
+      "会员",
+      "订阅",
+      "珠光",
+      "翻转",
+      "景深",
+      "Pro",
+      "upgrade",
+      "modal",
+      "dialog",
+      "badge",
+      "glass",
+      "Jib",
+      "jbedln"
+    ],
+    "visualTags": [
+      "3d",
+      "glass",
+      "pearlescent",
+      "depth-of-field",
+      "spring",
+      "light"
+    ],
+    "interactions": [
+      "hover",
+      "focus",
+      "click",
+      "touch",
+      "keyboard",
+      "flip",
+      "dismiss",
+      "replay",
+      "pause"
+    ],
+    "caveat": "六框架共享 Three.js r128 场景，复用已安装的版本别名。支持文案、开合回调、多实例、减动效和 GPU 释放；升级操作由 onUpgrade 接入，不内置支付。按视频画面与用户提供的 Gemini HTML 改编，未取得原站 shader。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "User-supplied Gemini recreation, refined for LeiBox with a scoped Three.js scene, accessible controls and six native framework adapters.",
+    "designReference": "https://x.com/jbedln/status/2129860651417833592/video/1",
+    "designAuthor": "Jib · @jbedln",
+    "license": "User-supplied Gemini recreation adapted at the user’s request. The visual reference did not include a separate design license. Three.js retains its MIT notice; the adaptation is not represented as the original author’s source."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/glass-badge-upgrade/react.json",
+      "component": "GlassBadgeUpgrade",
+      "dependencies": [
+        "react",
+        "react-dom",
+        "hanging-gallery-three@npm:three@0.128.0"
+      ],
+      "usage": "import { GlassBadgeUpgrade } from \"./GlassBadgeUpgrade\";\n\nexport default function App() {\n  return <GlassBadgeUpgrade />;\n}",
+      "files": [
+        "GlassBadgeUpgrade.tsx",
+        "GlassBadgeUpgradeEngine.js",
+        "motion-runtime.ts",
+        "GlassBadgeUpgradeEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/glass-badge-upgrade/vue.json",
+      "component": "GlassBadgeUpgrade",
+      "dependencies": [
+        "vue",
+        "hanging-gallery-three@npm:three@0.128.0"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport GlassBadgeUpgrade from \"./GlassBadgeUpgrade.vue\";\n</script>\n<template><GlassBadgeUpgrade /></template>",
+      "files": [
+        "GlassBadgeUpgrade.vue",
+        "GlassBadgeUpgradeEngine.js",
+        "motion-runtime.ts",
+        "GlassBadgeUpgradeEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/glass-badge-upgrade/svelte.json",
+      "component": "GlassBadgeUpgrade",
+      "dependencies": [
+        "svelte",
+        "hanging-gallery-three@npm:three@0.128.0"
+      ],
+      "usage": "<script lang=\"ts\">\nimport GlassBadgeUpgrade from \"./GlassBadgeUpgrade.svelte\";\n</script>\n<GlassBadgeUpgrade />",
+      "files": [
+        "GlassBadgeUpgrade.svelte",
+        "GlassBadgeUpgradeEngine.js",
+        "motion-runtime.ts",
+        "GlassBadgeUpgradeEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/glass-badge-upgrade/solid.json",
+      "component": "GlassBadgeUpgrade",
+      "dependencies": [
+        "solid-js",
+        "hanging-gallery-three@npm:three@0.128.0"
+      ],
+      "usage": "import { GlassBadgeUpgrade } from \"./GlassBadgeUpgrade.solid\";\n\nexport default function App() {\n  return <GlassBadgeUpgrade />;\n}",
+      "files": [
+        "GlassBadgeUpgrade.solid.tsx",
+        "GlassBadgeUpgradeEngine.js",
+        "motion-runtime.ts",
+        "GlassBadgeUpgradeEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/glass-badge-upgrade/preact.json",
+      "component": "GlassBadgeUpgrade",
+      "dependencies": [
+        "preact",
+        "hanging-gallery-three@npm:three@0.128.0"
+      ],
+      "usage": "import { GlassBadgeUpgrade } from \"./GlassBadgeUpgrade.preact\";\n\nexport default function App() {\n  return <GlassBadgeUpgrade />;\n}",
+      "files": [
+        "GlassBadgeUpgrade.preact.tsx",
+        "GlassBadgeUpgradeEngine.js",
+        "motion-runtime.ts",
+        "GlassBadgeUpgradeEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/glass-badge-upgrade/vanilla.json",
+      "component": "GlassBadgeUpgrade",
+      "dependencies": [
+        "hanging-gallery-three@npm:three@0.128.0"
+      ],
+      "usage": "import { mount } from \"./GlassBadgeUpgrade\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "GlassBadgeUpgrade.ts",
+        "GlassBadgeUpgradeEngine.js",
+        "motion-runtime.ts",
+        "GlassBadgeUpgradeEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Hover or focus Upgrade to Pro to flip the badge. Not now or Escape closes the dialog; Replay modal brings it back.",
+    "zh": "悬停或聚焦“Upgrade to Pro”触发徽章翻转；点击“Not now”或按 Esc 关闭，再点击重播按钮重新打开。"
+  }
+}
