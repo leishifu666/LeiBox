@@ -9,6 +9,8 @@ import { SiteNativePreview, hasSiteNativePreview, type SitePreviewSlug } from ".
 import { motionDocuments } from "@/lib/motion-document";
 import { useLanguage } from "./language-provider";
 import { siteMotionUrl, usesViewportMotionPlayback } from "@/lib/site-motion";
+import { useTheme } from "next-themes";
+import { isLiquidGlass } from "@/data/liquid-glass-ids";
 
 const ShareInvite = dynamic(() => import("@/lib/ShareInvite/ShareInvite").then(module => module.ShareInvite), { ssr: false });
 const OtpVerification = dynamic(() => import("@/lib/OtpVerification/OtpVerification").then(module => module.OtpVerification), { ssr: false });
@@ -58,6 +60,10 @@ function PreviewScene({ slug, native, siteSlug, html, width, height, scale }: {
   const [painted, setPainted] = useState(false);
   const iframe = useRef<HTMLIFrameElement>(null);
   const { locale } = useLanguage();
+  const { resolvedTheme } = useTheme();
+  useEffect(() => {
+    if (isLiquidGlass(slug)) iframe.current?.contentWindow?.postMessage({type:"leibox-liquid-glass-theme",theme:resolvedTheme},"*");
+  }, [slug, resolvedTheme, html]);
   const library = html.includes("data-leibox-library");
   const waitsForDraw = slug === "glass-badge-upgrade" || slug === "dot-status" || slug === "model-ring-lookbook" || library || slug === "liquid-glass-navigation" || slug === "window-shade-theme" || slug === "optical-glass-cards" || slug === "perforated-stamp-cards" || slug === "elemental-card-carousel" || slug === "image-dust-disintegration" || slug === "glass-ripple-onboarding" || slug === "liquid-call-cta" || slug === "hanging-art-gallery" || slug === "account-burn" || slug === "genie-menu" || slug === "status-picker" || slug === "retro-computer-cord" || slug === "distortion-waves" || slug === "focus-switch" || slug === "blister-dropdown" || slug === "pixel-toggle" || slug === "image-accordion" || slug === "image-compare" || slug === "card-swap" || slug === "multi-cursor-builder" || slug === "album-cover-tunnel" || slug === "stacked-metadata" || slug === "transfer-glow" || slug === "shader-flood" || slug === "ascii-sharks" || slug === "ink-spread-carousel" || slug === "particle-texture-trio" || slug === "matcha-powder-reveal" || slug === "ai-brand-cover-cards" || slug === "gradient-ring-cards" || slug === "folded-emoji-scroll" || slug === "collection-layout-morph" || slug === "brand-poster-cards" || slug === "dot-matrix-trio" || slug === "inline-text-morph" || slug === "selection-flower" || slug === "notes-text-color" || slug === "galaxy-effort-slider" || slug === "glass-folder" || slug === "cosmic-panels" || slug === "sailing-toc" || slug === "crumpled-paper" || slug === "glass-tab-menu" || slug === "hammerhead-chart" || slug === "blue-fluted-glass" || slug === "staggered-radial-menu" || slug === "soft-action-wheel" || slug === "bounding-box-resize";
   const frames = useRef<number[]>([]);
@@ -82,7 +88,7 @@ function PreviewScene({ slug, native, siteSlug, html, width, height, scale }: {
   return (
     <div data-scene-ready={painted} className={`absolute top-1/2 left-1/2 transition-opacity duration-150 ${usesViewportMotionPlayback(slug) ? "bg-white" : "bg-[#f4f4f4]"}`} style={{ width, height, opacity: painted ? 1 : 0, transform: `translate(-50%, -50%) scale(${scale})`, transformOrigin: "center" }}>
       {siteSlug ? <SiteNativePreview slug={siteSlug} height={height} onReady={reveal} /> : native ? <NativePreview slug={slug} onReady={reveal} /> : (
-        <iframe ref={iframe} srcDoc={html} title={`${slug} animated preview`} sandbox="allow-scripts" tabIndex={-1} width={width} height={height} onLoad={() => { sendMotionRenderSize(iframe.current, slug); if (library) iframe.current?.contentWindow?.postMessage({ type: "leibox-library-locale", locale }, "*"); if (!waitsForDraw) reveal(); }} className="block border-0" />
+        <iframe ref={iframe} srcDoc={html} title={`${slug} animated preview`} sandbox="allow-scripts" tabIndex={-1} width={width} height={height} onLoad={() => { sendMotionRenderSize(iframe.current, slug); if (isLiquidGlass(slug)) iframe.current?.contentWindow?.postMessage({type:"leibox-liquid-glass-theme",theme:resolvedTheme},"*"); if (library) iframe.current?.contentWindow?.postMessage({ type: "leibox-library-locale", locale }, "*"); if (!waitsForDraw) reveal(); }} className="block border-0" />
       )}
     </div>
   );

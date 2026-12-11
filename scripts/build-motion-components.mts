@@ -8,6 +8,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Share, X, Mail, ChevronsUpDown, Link, Send, LoaderCircle, Check, LockKeyhole } from "lucide-react";
 import { INTERACTION_COMPONENTS } from "../src/data/interaction-components.ts";
+import { isLiquidGlass } from "../src/data/liquid-glass.ts";
+import { buildLiquidGlass } from "./build-liquid-glass.mjs";
 import { LIBRARIES_DEV, libraryDemoApi } from "../src/data/libraries-dev.ts";
 import { THINKING_ORB_API, THINKING_ORB_ENTRY } from "../src/data/thinking-orb.ts";
 import { UPLOAD_TILE_API, UPLOAD_TILE_ENTRY } from "../src/data/upload-tile.ts";
@@ -151,6 +153,7 @@ function language(file:string){return file.endsWith(".vue")?"vue":file.endsWith(
 const matrix=[];
 const librariesDev = await buildLibrariesDevSources(LIBRARIES_DEV);
 for(const entry of INTERACTION_COMPONENTS){
+ if(isLiquidGlass(entry.slug)) continue;
  const name=entry.slug==="upload-tile"?"UploadTray":names[entry.slug]??entry.slug.split("-").map(s=>s[0].toUpperCase()+s.slice(1)).join("");
  const deepAgent = entry.slug === "reasoning-effort-slider" || entry.slug === "deep-agent-composer";
  const native=entry.slug==="share-invite"||entry.slug==="otp-verification";
@@ -361,5 +364,6 @@ for(const entry of INTERACTION_COMPONENTS){
  await fs.writeFile(path.join(OUT,entry.slug,"packages.json"),JSON.stringify(packages));
  console.log(`${entry.slug}: ${packages.map(p=>p.label).join(', ')}`);
 }
+matrix.push(...await buildLiquidGlass());
 await fs.writeFile(path.join(OUT,"manifest.json"),JSON.stringify({schemaVersion:1,frameworks:MOTION_FRAMEWORKS,items:matrix},null,2));
 console.log(`Built ${matrix.length} native framework packages. Original HTML and React demos were preserved.`);

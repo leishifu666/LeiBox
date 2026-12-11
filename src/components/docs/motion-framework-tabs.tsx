@@ -9,6 +9,7 @@ import { MotionPackageDownloadButton } from "@/components/docs/motion-package-do
 import { usePreference } from "@/hooks/use-preference";
 import { DeferredCode } from "./deferred-code";
 import type { MotionPackageRef as MotionPackage } from "@/lib/doc-asset-types";
+import { isLiquidGlass } from "@/data/liquid-glass-ids";
 
 function usePackage(packages: MotionPackage[]) {
   const [framework, setFramework] = usePreference("framework", "react", packages.map(pack => pack.framework));
@@ -19,7 +20,7 @@ export function MotionInstallTabs({ packages }: { packages: MotionPackage[] }) {
   return <div>
     <div className="mb-3"><ChoiceSelect label="Framework" options={packages.map(pack => ({ id: pack.framework, label: pack.label }))} value={active.framework} onValueChange={setFramework} /></div>
     <CodeBlock source={active.install} />
-    <p className="mt-3 text-[13px] leading-6 text-muted-foreground"><T>Keep the four package files together. Styles and fonts are included; your framework build tool compiles the entry file.</T></p>
+    <p className="mt-3 text-[13px] leading-6 text-muted-foreground"><T>{isLiquidGlass(active.slug) ? 'React 19 · Tailwind CSS v4 · @/ alias. Keep the original MIT license with the source files.' : 'Keep the four package files together. Styles and fonts are included; your framework build tool compiles the entry file.'}</T></p>
   </div>;
 }
 export function MotionCodeTabs({ packages }: { packages: MotionPackage[] }) {
@@ -45,7 +46,7 @@ export function MotionUsage({ packages }: { packages: MotionPackage[] }) {
   return <section className="mt-8" aria-label="Usage">
     <h2 id="usage" className="scroll-mt-24 text-lg font-semibold tracking-[-0.01em]"><T>Usage</T></h2>
     <div className="mt-3"><CodeBlock source={active.usage} fileName={active.framework === "vue" ? "App.vue" : active.framework === "svelte" ? "App.svelte" : active.framework === "vanilla" ? "app.ts" : "App.tsx"} /></div>
-    <p className="mt-3 text-[13px] leading-6 text-muted-foreground"><T>{active.slug === "deep-agent-composer" || active.slug === "reasoning-effort-slider" ? "These adapters mount the original Deep Agent React components. React and React DOM are required in every framework." : "The shared native core handles the interaction. Each framework mounts, updates, and destroys its own instance."}</T></p>
+    <p className="mt-3 text-[13px] leading-6 text-muted-foreground"><T>{isLiquidGlass(active.slug) ? 'Original Liquid Glass UI source. Customise through props and class names; preserve shader constants and springs.' : active.slug === "deep-agent-composer" || active.slug === "reasoning-effort-slider" ? "These adapters mount the original Deep Agent React components. React and React DOM are required in every framework." : "The shared native core handles the interaction. Each framework mounts, updates, and destroys its own instance."}</T></p>
   </section>;
 }
 export function MotionPrompt({ packages }: { packages: MotionPackage[] }) {

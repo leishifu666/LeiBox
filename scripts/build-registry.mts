@@ -5,11 +5,13 @@ import { getMotionPackages } from "../src/lib/motion-packages.ts";
 import { LEIBOX_HERO_COMPONENT, LEIBOX_HERO_REGISTRY_NAME } from "../src/lib/leibox-install.ts";
 import { INTERACTION_COMPONENTS } from "../src/data/interaction-components.ts";
 import { PUBLIC_SITE_URL } from "../src/lib/site-url.ts";
+import { buildLiquidGlassRegistry } from "./build-liquid-glass.mjs";
 
 const OUT_DIR = path.join(process.cwd(), "public/r");
 
 fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_DIR, { recursive: true });
+const liquidGlassItems = await buildLiquidGlassRegistry(OUT_DIR);
 
 
 // Serve the homepage's own implementation instead of relabeling upstream code.
@@ -38,7 +40,7 @@ const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "leibox",
   homepage: PUBLIC_SITE_URL,
-  items: [leiboxItem].map((item) => ({
+  items: [leiboxItem, ...liquidGlassItems].map((item) => ({
     name: item.name,
     type: item.type,
     title: item.title,

@@ -2,6 +2,12 @@
 
 本文件记录项目已采用的界面约定。品牌与 Logo 依据见 [BRAND.md](BRAND.md)，颜色和字体令牌以 [globals.css](src/app/globals.css) 为准。
 
+## 昼夜主题切换
+
+主题按钮与 D 快捷键共用 Liquid Glass UI 原版扫屏引擎。先朝按钮位置收拢 620ms，再以彩色光带从顶部扫向底部，揭示新主题。沿用原站 440ms 冲击、220ms 释放、2700ms 扫屏参数和两套余弦配色：切深色为橙红紫靛，切浅色为青蓝靛。按钮沿用原站 32px 圆形控件和太阳/月亮图标。
+
+`use-theme-toggle.ts` 接入已有 next-themes 与本地主题记忆，`src/lib/liquid-glass/theme-turn.ts` 保存原站参数，原引擎位于 `src/components/liquid-glass/`。减少动态效果或缺少必要浏览器能力时立即切换；所有引擎源码保留 MIT 许可证与原作者署名。
+
 ## 左侧分类栏
 
 桌面侧栏宽 240px，距屏幕左侧、顶部和底部均为 16px，使用 16px 圆角、细边框与半透明背景。视口宽度达到 1024px 时显示固定侧栏，较窄屏幕通过顶部按钮打开导航面板。

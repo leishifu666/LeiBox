@@ -1,0 +1,126 @@
+{
+  "slug": "liquid-glass-theme-toggle",
+  "name": {
+    "en": "Glass Theme Toggle",
+    "zh": "昼夜光带切换"
+  },
+  "description": {
+    "en": "The original coloured band reveals the next light or dark theme.",
+    "zh": "页面向按钮轻微收拢，彩色光带扫过后切换白天与黑夜"
+  },
+  "keywords": "液态玻璃 折射 弹簧 透明 theme-toggle liquid glass WebGL UI SDK bilalgursen MIT",
+  "docsPath": "/docs/animations/liquid-glass-theme-toggle",
+  "detailPath": "/ai/components/liquid-glass-theme-toggle.json",
+  "markdownPath": "/ai/components/liquid-glass-theme-toggle.md",
+  "previewPath": "/assets/components/liquid-glass-theme-toggle.png",
+  "discovery": {
+    "category": "layout",
+    "useCases": [
+      "昼夜光带切换",
+      "The original coloured band reveals the next light or dark theme."
+    ],
+    "searchTerms": [
+      "theme-toggle",
+      "Glass Theme Toggle",
+      "昼夜光带切换",
+      "Liquid Glass UI",
+      "液态玻璃"
+    ],
+    "visualTags": [
+      "glass",
+      "refraction",
+      "WebGL2"
+    ],
+    "interactions": [
+      "theme-toggle",
+      "spring"
+    ],
+    "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+  },
+  "frameworks": [
+    "react"
+  ],
+  "renderers": [
+    "webgl"
+  ],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "LeiBox theme adapter · original Liquid Glass UI band engine and palettes, MIT",
+    "designReference": "https://liquidglass.onemorethink.dev/docs/sweep",
+    "designAuthor": "Bilal Abdullah Gürşen",
+    "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+    "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/liquid-glass-theme-toggle/react.json",
+      "component": "GlassThemeToggle",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons",
+        "@number-flow/react"
+      ],
+      "usage": "import { useSyncExternalStore } from 'react'\nimport { flushSync } from 'react-dom'\nimport { GlassThemeToggle } from '@/components/liquid-glass/glass-theme-toggle'\n\nconst subscribe = (notify: () => void) => {\n  const observer = new MutationObserver(notify)\n  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] })\n  return () => observer.disconnect()\n}\nconst read = () => document.documentElement.classList.contains('dark') || document.documentElement.dataset.theme === 'dark'\n\n// A plain React example. A theme provider can supply theme and onThemeChange instead.\nexport default function Demo() {\n  const dark = useSyncExternalStore(subscribe, read, () => false)\n  return <div className=\"flex flex-col items-center gap-8 text-center\">\n    <div>\n      <p className=\"text-3xl font-semibold tracking-tight\">{dark ? 'Night falls.' : 'Let the light in.'}</p>\n      <p className=\"mt-2 text-sm text-neutral-500 dark:text-neutral-400\">A new theme, behind a wave of colour.</p>\n    </div>\n    <GlassThemeToggle theme={dark ? 'dark' : 'light'} className=\"size-14 border border-current/10 [&_svg]:size-6\"\n      onThemeChange={next => flushSync(() => {\n        const root = document.documentElement\n        root.classList.toggle('dark', next === 'dark')\n        root.dataset.theme = next\n        root.style.colorScheme = next\n      })} />\n  </div>\n}\n",
+      "files": [
+        "examples/glass-theme-toggle-basic.tsx",
+        "components/liquid-glass/index.ts",
+        "components/liquid-glass/glass-button.tsx",
+        "components/liquid-glass/engine.ts",
+        "components/liquid-glass/glass-layer.tsx",
+        "components/liquid-glass/dom-snapshot.ts",
+        "components/liquid-glass/glass-action-button.tsx",
+        "components/liquid-glass/glass-sweep.ts",
+        "components/liquid-glass/glass-gather.ts",
+        "components/liquid-glass/glass-wave-model.ts",
+        "components/liquid-glass/glass-wave-renderer.ts",
+        "components/liquid-glass/glass-tabs.tsx",
+        "components/liquid-glass/glass-lens.tsx",
+        "components/liquid-glass/glass-badge.tsx",
+        "components/liquid-glass/glass-slide-to-confirm.tsx",
+        "components/liquid-glass/glass-card.tsx",
+        "components/liquid-glass/glass-button-group.tsx",
+        "components/liquid-glass/glass-popup.tsx",
+        "components/liquid-glass/controls/RangeSlider.tsx",
+        "components/liquid-glass/controls/glass/draw.ts",
+        "components/liquid-glass/controls/glass/physics.ts",
+        "components/liquid-glass/controls/glass/useGlassCanvas.ts",
+        "components/liquid-glass/controls/glass/runtime.ts",
+        "components/liquid-glass/controls/glass/tokens.ts",
+        "components/liquid-glass/controls/Icon.tsx",
+        "components/liquid-glass/controls/shared.ts",
+        "components/liquid-glass/controls/Switch.tsx",
+        "components/liquid-glass/controls/Checkbox.tsx",
+        "components/liquid-glass/glass-select.tsx",
+        "components/liquid-glass/glass-dropdown-menu.tsx",
+        "components/liquid-glass/glass-popover.tsx",
+        "components/liquid-glass/glass-menu.tsx",
+        "components/liquid-glass/glass-search.tsx",
+        "components/liquid-glass/glass-input.tsx",
+        "components/liquid-glass/glass-dialog.tsx",
+        "components/liquid-glass/glass-accordion.tsx",
+        "components/liquid-glass/glass-toast.tsx",
+        "components/liquid-glass/glass-date-reel.tsx",
+        "components/liquid-glass/glass-theme-toggle.tsx",
+        "lib/liquid-glass/theme-turn.ts",
+        "components/liquid-glass/LICENSE",
+        "README.md"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Try the original interactive demo. Choose an example or toggle its theme in the full preview.",
+    "zh": "直接操作原版演示；在完整预览中可切换示例与明暗主题"
+  }
+}

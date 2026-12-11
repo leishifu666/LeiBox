@@ -9,11 +9,24 @@ import { sendMotionRenderSize } from "@/lib/motion-render-size";
 import { optimizedImage } from "@/lib/optimized-image";
 import { siteMotionUrl, usesViewportMotionPlayback } from "@/lib/site-motion";
 import { isolatedPreviewDocument } from "@/lib/isolated-preview-document";
+import { useTheme } from "next-themes";
+import { isLiquidGlass } from "@/data/liquid-glass-ids";
+import dynamic from "next/dynamic";
 
-export function MotionPreview({ slug, name, width, height, responsive = false, poster }: {
+const NativeGlassPreview = dynamic(() => import("./liquid-glass-native-preview"), { ssr: false });
+
+type MotionPreviewProps = {
   slug: string; name: string; width: number; height: number; responsive?: boolean; poster?: string;
-}) {
+};
+
+export function MotionPreview(props: MotionPreviewProps) {
+  if (props.slug === "liquid-glass-menu" || props.slug === "liquid-glass-toast" || props.slug === "liquid-glass-theme-toggle") return <NativeGlassPreview key={props.slug} slug={props.slug} />;
+  return <IframeMotionPreview {...props} />;
+}
+
+function IframeMotionPreview({ slug, name, width, height, responsive = false, poster }: MotionPreviewProps) {
   const { t, locale } = useLanguage();
+  const { resolvedTheme } = useTheme();
   const ref = useRef<HTMLDivElement>(null);
   const iframe = useRef<HTMLIFrameElement>(null);
   const viewportPlayback = usesViewportMotionPlayback(slug);
@@ -30,6 +43,9 @@ export function MotionPreview({ slug, name, width, height, responsive = false, p
     return isolatedPreviewDocument(html, new URL(url, window.location.href).href);
   }, [html, slug, url]);
   const library = html.includes("data-leibox-library");
+  useEffect(() => {
+    if (isLiquidGlass(slug)) iframe.current?.contentWindow?.postMessage({type:"leibox-liquid-glass-theme",theme:resolvedTheme},"*");
+  }, [slug, resolvedTheme, html, version]);
   const explicitReady = slug === "glass-badge-upgrade" || library || slug === "deadwax-vinyl-shelf" || slug === "dot-status";
   const failed = started && content.key === key && content.failed;
   useEffect(() => {
@@ -112,6 +128,7 @@ export function MotionPreview({ slug, name, width, height, responsive = false, p
             srcDoc={isolatedDocument ? undefined : html}
             onLoad={() => {
               sendMotionRenderSize(iframe.current, slug);
+              if (isLiquidGlass(slug)) iframe.current?.contentWindow?.postMessage({type:"leibox-liquid-glass-theme",theme:resolvedTheme},"*");
               if (library) iframe.current?.contentWindow?.postMessage({ type: "leibox-library-locale", locale }, "*");
               if (poster && !explicitReady) setLoadedKey(key);
             }}

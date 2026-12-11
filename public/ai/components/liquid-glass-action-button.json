@@ -1,0 +1,127 @@
+{
+  "slug": "liquid-glass-action-button",
+  "name": {
+    "en": "Glass Action Button",
+    "zh": "玻璃操作按钮"
+  },
+  "description": {
+    "en": "An arrow droplet melts into the button through loading and success.",
+    "zh": "箭头液滴融入按钮，衔接加载、完成与页面转场"
+  },
+  "keywords": "液态玻璃 折射 弹簧 透明 action-button liquid glass WebGL UI SDK bilalgursen MIT",
+  "docsPath": "/docs/animations/liquid-glass-action-button",
+  "detailPath": "/ai/components/liquid-glass-action-button.json",
+  "markdownPath": "/ai/components/liquid-glass-action-button.md",
+  "previewPath": "/assets/components/liquid-glass-action-button.png",
+  "discovery": {
+    "category": "input",
+    "useCases": [
+      "玻璃操作按钮",
+      "An arrow droplet melts into the button through loading and success."
+    ],
+    "searchTerms": [
+      "action-button",
+      "Glass Action Button",
+      "玻璃操作按钮",
+      "Liquid Glass UI",
+      "液态玻璃"
+    ],
+    "visualTags": [
+      "glass",
+      "refraction",
+      "WebGL2"
+    ],
+    "interactions": [
+      "action-button",
+      "spring"
+    ],
+    "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+  },
+  "frameworks": [
+    "react"
+  ],
+  "renderers": [
+    "webgl"
+  ],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+    "designReference": "https://liquidglass.onemorethink.dev/docs/action-button",
+    "designAuthor": "Bilal Abdullah Gürşen",
+    "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+    "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/liquid-glass-action-button/react.json",
+      "component": "GlassActionButton",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons",
+        "@number-flow/react"
+      ],
+      "usage": "import { HugeiconsIcon } from '@hugeicons/react'\nimport { RotateCcwIcon } from '@hugeicons/core-free-icons'\nimport { useState } from 'react'\n\nimport { GlassActionButton } from '@/components/liquid-glass'\n\nconst wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))\n\n// The wave in blue: deep, vivid, light and pale, as `colors` reads them.\nconst BLUE = ['#0b3fb8', '#0a6cff', '#5aa9ff', '#d6e9ff']\n\n// Press it: the arrow droplet melts into the button and stays merged.\n// \"Start over\" changes `resetKey`: the droplet splits off again and the label morphs back.\n// Each new label comes in letter by letter.\n// `sweep` is for the one action that changes the whole screen: the page leans in towards the\n// button while the deploy runs, and on the success the wave opens as a ring from the button\n// (`from: 'center'`) with the kit's own settings, only its colours turned blue (`colors`).\n// Give it `change` too to turn the page behind the wave; leave `sweep` out for an ordinary action.\nexport default function Demo() {\n  const [run, setRun] = useState(0)\n  return (\n    <div className=\"flex flex-col items-center gap-6\">\n      <GlassActionButton\n        resetKey={run}\n        size=\"lg\"\n        material=\"tinted\"\n        className=\"bg-[#0a6cff] text-white\"\n        pendingLabel=\"Deploying\"\n        successLabel=\"Deployed\"\n        onAction={() => wait(1400)}\n        sweep={{ from: 'center', colors: BLUE }}\n      >\n        Deploy to production\n      </GlassActionButton>\n      <button\n        type=\"button\"\n        onClick={() => setRun((n) => n + 1)}\n        className=\"flex cursor-pointer items-center gap-1.5 text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white\"\n      >\n        <HugeiconsIcon icon={RotateCcwIcon} className=\"size-3.5\" />\n        Start over\n      </button>\n    </div>\n  )\n}\n",
+      "files": [
+        "examples/glass-action-button-basic.tsx",
+        "components/liquid-glass/index.ts",
+        "components/liquid-glass/glass-button.tsx",
+        "components/liquid-glass/engine.ts",
+        "components/liquid-glass/glass-layer.tsx",
+        "components/liquid-glass/dom-snapshot.ts",
+        "components/liquid-glass/glass-action-button.tsx",
+        "components/liquid-glass/glass-sweep.ts",
+        "components/liquid-glass/glass-gather.ts",
+        "components/liquid-glass/glass-wave-model.ts",
+        "components/liquid-glass/glass-wave-renderer.ts",
+        "components/liquid-glass/glass-tabs.tsx",
+        "components/liquid-glass/glass-lens.tsx",
+        "components/liquid-glass/glass-badge.tsx",
+        "components/liquid-glass/glass-slide-to-confirm.tsx",
+        "components/liquid-glass/glass-card.tsx",
+        "components/liquid-glass/glass-button-group.tsx",
+        "components/liquid-glass/glass-popup.tsx",
+        "components/liquid-glass/controls/RangeSlider.tsx",
+        "components/liquid-glass/controls/glass/draw.ts",
+        "components/liquid-glass/controls/glass/physics.ts",
+        "components/liquid-glass/controls/glass/useGlassCanvas.ts",
+        "components/liquid-glass/controls/glass/runtime.ts",
+        "components/liquid-glass/controls/glass/tokens.ts",
+        "components/liquid-glass/controls/Icon.tsx",
+        "components/liquid-glass/controls/shared.ts",
+        "components/liquid-glass/controls/Switch.tsx",
+        "components/liquid-glass/controls/Checkbox.tsx",
+        "components/liquid-glass/glass-select.tsx",
+        "components/liquid-glass/glass-dropdown-menu.tsx",
+        "components/liquid-glass/glass-popover.tsx",
+        "components/liquid-glass/glass-menu.tsx",
+        "components/liquid-glass/glass-search.tsx",
+        "components/liquid-glass/glass-input.tsx",
+        "components/liquid-glass/glass-dialog.tsx",
+        "components/liquid-glass/glass-accordion.tsx",
+        "components/liquid-glass/glass-toast.tsx",
+        "components/liquid-glass/glass-date-reel.tsx",
+        "components/liquid-glass/glass-theme-toggle.tsx",
+        "lib/liquid-glass/theme-turn.ts",
+        "components/liquid-glass/LICENSE",
+        "examples/glass-action-button-reset.tsx",
+        "README.md"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Try the original interactive demo. Choose an example or toggle its theme in the full preview.",
+    "zh": "直接操作原版演示；在完整预览中可切换示例与明暗主题"
+  }
+}

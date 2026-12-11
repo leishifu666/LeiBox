@@ -1,4 +1,5 @@
 import { librariesDevDiscovery } from "./libraries-dev.ts";
+import { LIQUID_GLASS_COMPONENTS } from "./liquid-glass.ts";
 
 /** Task-oriented search metadata. Frameworks, packages and provenance come from the live collection. */
 export type Discovery = {
@@ -11,6 +12,12 @@ export type Discovery = {
 };
 
 export const AI_DISCOVERY: Record<string, Discovery> = {
+  ...Object.fromEntries(LIQUID_GLASS_COMPONENTS.map(([id,name,zh,category,description]) => [`liquid-glass-${id}`, {
+    category: category === 'controls' ? 'input' : category === 'transitions' ? 'layout' : category,
+    useCases: [zh, description], searchTerms: [id,name,zh,'Liquid Glass UI','液态玻璃'],
+    visualTags: ['glass','refraction','WebGL2'], interactions: [id,'spring'],
+    caveat: '原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证',
+  }])),
   "glass-badge-upgrade": {
     category: "cards", useCases: ["会员订阅升级提示", "带翻转珠光徽章的弹窗", "subscription upgrade dialog with floating glass badges"],
     searchTerms: ["玻璃", "徽章", "升级", "弹窗", "会员", "订阅", "珠光", "翻转", "景深", "Pro", "upgrade", "modal", "dialog", "badge", "glass", "Jib", "jbedln"],

@@ -150,7 +150,8 @@ test('all generated framework bundles preserve the real files, dependencies and 
       packages++;
     }
   }
-  assert.equal(packages, catalog.items.filter((entry) => entry.source.kind === 'project-source').length * 6);
+  // Upstream collections may support React alone; verify the advertised packages.
+  assert.equal(packages, catalog.items.filter((entry) => entry.source.kind === 'project-source').reduce((sum, entry) => sum + entry.frameworks.length, 0));
 });
 
 test('pull downloads every required file and repeated pulls reuse identical content', async () => {

@@ -1,3 +1,4 @@
+import { liquidGlassTranslations } from "../../data/liquid-glass.ts";
 import { glassBadgeUpgradeTranslations } from "../../data/glass-badge-upgrade.ts";
 import { librariesDevTranslations } from "../../data/libraries-dev.ts";
 import { beliefCardDeckTranslations } from "../../data/belief-card-deck.mjs";
@@ -9,6 +10,7 @@ import { modelRingLookbookTranslations } from "../../data/model-ring-lookbook.ts
 import { dotStatusTranslations } from "../../data/dot-status.ts";
 
 export const interactionTranslations: Record<string, string> = {
+  ...liquidGlassTranslations,
   ...glassBadgeUpgradeTranslations,
   ...beliefCardDeckTranslations,
   ...dotStatusTranslations,

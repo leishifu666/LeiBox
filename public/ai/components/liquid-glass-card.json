@@ -1,0 +1,127 @@
+{
+  "slug": "liquid-glass-card",
+  "name": {
+    "en": "Glass Card",
+    "zh": "折射玻璃卡片"
+  },
+  "description": {
+    "en": "A pane of glass holds content and refracts the backdrop at its rim.",
+    "zh": "玻璃卡片承载内容，边缘折射后方场景"
+  },
+  "keywords": "液态玻璃 折射 弹簧 透明 card liquid glass WebGL UI SDK bilalgursen MIT",
+  "docsPath": "/docs/animations/liquid-glass-card",
+  "detailPath": "/ai/components/liquid-glass-card.json",
+  "markdownPath": "/ai/components/liquid-glass-card.md",
+  "previewPath": "/assets/components/liquid-glass-card.png",
+  "discovery": {
+    "category": "cards",
+    "useCases": [
+      "折射玻璃卡片",
+      "A pane of glass holds content and refracts the backdrop at its rim."
+    ],
+    "searchTerms": [
+      "card",
+      "Glass Card",
+      "折射玻璃卡片",
+      "Liquid Glass UI",
+      "液态玻璃"
+    ],
+    "visualTags": [
+      "glass",
+      "refraction",
+      "WebGL2"
+    ],
+    "interactions": [
+      "card",
+      "spring"
+    ],
+    "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+  },
+  "frameworks": [
+    "react"
+  ],
+  "renderers": [
+    "webgl"
+  ],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+    "designReference": "https://liquidglass.onemorethink.dev/docs/card",
+    "designAuthor": "Bilal Abdullah Gürşen",
+    "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+    "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/liquid-glass-card/react.json",
+      "component": "GlassCard",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons",
+        "@number-flow/react"
+      ],
+      "usage": "import { HugeiconsIcon } from '@hugeicons/react'\nimport { CloudIcon, NavigationIcon } from '@hugeicons/core-free-icons'\nimport { useEffect, useState, type CSSProperties } from 'react'\n\nimport { GlassCard } from '@/components/liquid-glass'\n\n// Two rows of colour slide behind two cards, and the rims bend them as they pass. The rows\n// move, so the cards are `live`: they repaint what is behind them every frame.\nconst colours = ['#0a84ff', '#ff6b3d', '#30d158', '#ff375f', '#ffd60a', '#bf5af2']\n\nfunction Row({ shift, seconds, reverse = false }: { shift: number; seconds: number; reverse?: boolean }) {\n  const pills = [...colours, ...colours].map((_, i) => colours[(i + shift) % colours.length])\n  return (\n    // Two identical halves slide by exactly one half, on the kit's own marquee (it stops under reduced motion).\n    <div\n      data-glass-marquee\n      className=\"flex w-max\"\n      style={{ '--glass-marquee-duration': `${seconds}s`, animationDirection: reverse ? 'reverse' : undefined } as CSSProperties}\n    >\n      {[0, 1].map((half) => (\n        <div key={half} className=\"flex gap-3 pr-3\">\n          {pills.map((colour, i) => (\n            <span key={i} className=\"h-12 w-24 shrink-0 rounded-full\" style={{ background: colour }} />\n          ))}\n        </div>\n      ))}\n    </div>\n  )\n}\n\n// The rows fade in at both sides through a mask: an SVG ramp, clear at the edges and solid\n// from 10% in, stretched over the whole width (narrow enough to stay clear of the cards).\nconst FADE = `url(\"data:image/svg+xml,${encodeURIComponent(\n  '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 1\" preserveAspectRatio=\"none\"><linearGradient id=\"f\"><stop offset=\"0\" stop-opacity=\"0\"/><stop offset=\".1\"/><stop offset=\".9\"/><stop offset=\"1\" stop-opacity=\"0\"/></linearGradient><rect width=\"100\" height=\"1\" fill=\"url(#f)\"/></svg>',\n)}\")`\nconst fade: CSSProperties = {\n  maskImage: FADE,\n  WebkitMaskImage: FADE,\n  maskSize: '100% 100%',\n  WebkitMaskSize: '100% 100%',\n  maskRepeat: 'no-repeat',\n  WebkitMaskRepeat: 'no-repeat',\n}\n\n/** Today, read after mount so a prerendered page doesn't freeze the day it was built. */\nfunction useToday() {\n  const [today, setToday] = useState<Date | null>(null)\n  useEffect(() => setToday(new Date()), [])\n  return today\n}\n\nexport default function Demo() {\n  const today = useToday()\n  const events = [\n    { title: 'Design review', note: '10:00 · Studio', colour: '#0a84ff' },\n    { title: 'Team standup', note: '14:30 · Room 4', colour: '#ff6b3d' },\n  ]\n  return (\n    // Where the two cards do not fit side by side (a phone), only the first one shows, centred on the two rows.\n    // The rows run from one side of the stage to the other (`data-bleed`: the site's stages drop their side padding for it).\n    <div data-bleed className=\"@container relative flex w-full items-center justify-center gap-5 py-14\">\n      <div aria-hidden className=\"absolute inset-0 flex flex-col justify-center gap-3 overflow-hidden\" style={fade}>\n        <Row shift={0} seconds={40} />\n        <Row shift={3} seconds={48} reverse />\n      </div>\n\n      <GlassCard live className=\"flex size-44 flex-col justify-between p-4\">\n        <div>\n          <p className=\"flex items-center gap-1 text-[13px] font-semibold\">\n            Istanbul\n            <HugeiconsIcon icon={NavigationIcon} className=\"size-2.5 fill-current\" />\n          </p>\n          <p className=\"mt-0.5 text-[44px] leading-none font-light tracking-[-0.04em]\">16°</p>\n        </div>\n        <div className=\"text-[12px] leading-snug font-semibold\">\n          <HugeiconsIcon icon={CloudIcon} className=\"mb-1 size-4 fill-current\" />\n          <p>Cloudy</p>\n          <p className=\"opacity-60\">H:19° L:15°</p>\n        </div>\n      </GlassCard>\n\n      <GlassCard live className=\"hidden h-44 w-64 flex-col justify-between p-5 @min-[452px]:flex\">\n        <div className=\"flex items-baseline justify-between\">\n          <p className=\"text-[14px] font-semibold\">{today ? today.toLocaleDateString(undefined, { weekday: 'long' }) : 'Today'}</p>\n          <p className=\"text-[34px] leading-none font-semibold tracking-[-0.05em] tabular-nums\">{today?.getDate()}</p>\n        </div>\n        <ul className=\"flex flex-col gap-2\">\n          {events.map((e) => (\n            <li key={e.title} className=\"flex items-stretch gap-2.5\">\n              <span className=\"w-1 shrink-0 rounded-full\" style={{ background: e.colour }} />\n              <span>\n                <span className=\"block text-[13px] leading-tight font-semibold\">{e.title}</span>\n                <span className=\"block text-[11px] font-medium opacity-60\">{e.note}</span>\n              </span>\n            </li>\n          ))}\n        </ul>\n      </GlassCard>\n    </div>\n  )\n}\n",
+      "files": [
+        "examples/glass-card-basic.tsx",
+        "components/liquid-glass/index.ts",
+        "components/liquid-glass/glass-button.tsx",
+        "components/liquid-glass/engine.ts",
+        "components/liquid-glass/glass-layer.tsx",
+        "components/liquid-glass/dom-snapshot.ts",
+        "components/liquid-glass/glass-action-button.tsx",
+        "components/liquid-glass/glass-sweep.ts",
+        "components/liquid-glass/glass-gather.ts",
+        "components/liquid-glass/glass-wave-model.ts",
+        "components/liquid-glass/glass-wave-renderer.ts",
+        "components/liquid-glass/glass-tabs.tsx",
+        "components/liquid-glass/glass-lens.tsx",
+        "components/liquid-glass/glass-badge.tsx",
+        "components/liquid-glass/glass-slide-to-confirm.tsx",
+        "components/liquid-glass/glass-card.tsx",
+        "components/liquid-glass/glass-button-group.tsx",
+        "components/liquid-glass/glass-popup.tsx",
+        "components/liquid-glass/controls/RangeSlider.tsx",
+        "components/liquid-glass/controls/glass/draw.ts",
+        "components/liquid-glass/controls/glass/physics.ts",
+        "components/liquid-glass/controls/glass/useGlassCanvas.ts",
+        "components/liquid-glass/controls/glass/runtime.ts",
+        "components/liquid-glass/controls/glass/tokens.ts",
+        "components/liquid-glass/controls/Icon.tsx",
+        "components/liquid-glass/controls/shared.ts",
+        "components/liquid-glass/controls/Switch.tsx",
+        "components/liquid-glass/controls/Checkbox.tsx",
+        "components/liquid-glass/glass-select.tsx",
+        "components/liquid-glass/glass-dropdown-menu.tsx",
+        "components/liquid-glass/glass-popover.tsx",
+        "components/liquid-glass/glass-menu.tsx",
+        "components/liquid-glass/glass-search.tsx",
+        "components/liquid-glass/glass-input.tsx",
+        "components/liquid-glass/glass-dialog.tsx",
+        "components/liquid-glass/glass-accordion.tsx",
+        "components/liquid-glass/glass-toast.tsx",
+        "components/liquid-glass/glass-date-reel.tsx",
+        "components/liquid-glass/glass-theme-toggle.tsx",
+        "lib/liquid-glass/theme-turn.ts",
+        "components/liquid-glass/LICENSE",
+        "examples/glass-card-widgets.tsx",
+        "README.md"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Try the original interactive demo. Choose an example or toggle its theme in the full preview.",
+    "zh": "直接操作原版演示；在完整预览中可切换示例与明暗主题"
+  }
+}

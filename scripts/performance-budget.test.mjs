@@ -48,18 +48,18 @@ test('project packages retain complete content-addressed code without retired ca
  }
  for(const [slug,packs] of Object.entries(index.motion)){
   const originals=JSON.parse(await read('public/motion-frameworks/'+slug+'/packages.json'));
-  assert.equal(packs.length,6);
+  assert.deepEqual(packs.map(pack=>pack.framework),originals.map(pack=>pack.framework),'Publish every supported framework without claiming extra ports');
   for(const pack of packs){
    assert(!('prompt' in pack),'Complete prompts must stay outside initial route props');
    assert.equal(JSON.parse(await read('public'+pack.promptUrl)).source,originals.find(original=>original.framework===pack.framework).prompt,'Deferred prompts must retain the full framework-specific specification');
-   assert.equal(pack.files.length,4);
+   assert.equal(pack.files.length,originals.find(original=>original.framework===pack.framework).files.length,'Retain every original package file');
    const bundle=JSON.parse(await read('public'+pack.bundleUrl)).source;
    for(const file of pack.files){
     const content=JSON.parse(await read('public'+file.url)).source;
     assert(bundle.includes(content.trimEnd()),`bundle omitted ${file.fileName}`);
    }
   }
-  for(let i=1;i<4;i++)assert.equal(new Set(packs.map(pack=>pack.files[i].url)).size,1,'shared motion core must reuse one asset');
+  if(packs.length>1)for(let i=1;i<4;i++)assert.equal(new Set(packs.map(pack=>pack.files[i].url)).size,1,'shared motion core must reuse one asset');
  }
 });
 

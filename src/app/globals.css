@@ -559,42 +559,6 @@ html[data-locale="zh"] h1.hero-enter, html[lang="zh-CN"] h1.hero-enter {
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Capture fixed docs controls in the same reveal as the rest of the page. */
-html[data-theme-transition="soft-focus"] [class*="view-transition-name:"] {
-  view-transition-name: none !important;
-}
-
-html[data-theme-transition="soft-focus"]::view-transition {
-  pointer-events: none;
-}
-
-html[data-theme-transition="soft-focus"]::view-transition-group(*),
-html[data-theme-transition="soft-focus"]::view-transition-old(*),
-html[data-theme-transition="soft-focus"]::view-transition-new(*) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-html[data-theme-transition="soft-focus"]::view-transition-group(theme-outgoing) {
-  z-index: 1;
-}
-
-html[data-theme-transition="soft-focus"]::view-transition-group(theme-incoming) {
-  z-index: 2;
-}
-
-html[data-theme-transition="soft-focus"]::view-transition-image-pair(theme-incoming),
-html[data-theme-transition="soft-focus"]::view-transition-new(theme-incoming) {
-  right: auto;
-  bottom: auto;
-  will-change: transform;
-}
-
-html[data-theme-transition="soft-focus"]::view-transition-image-pair(theme-incoming) {
-  mask-image: radial-gradient(closest-side, black calc(100% - 250px), transparent 100%);
-  mask-repeat: no-repeat;
-}
-
 @layer components {
   .typeset-docs {
     --typeset-size: 15px;

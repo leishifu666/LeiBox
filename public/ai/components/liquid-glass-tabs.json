@@ -1,0 +1,128 @@
+{
+  "slug": "liquid-glass-tabs",
+  "name": {
+    "en": "Glass Tabs",
+    "zh": "玻璃分段标签"
+  },
+  "description": {
+    "en": "The selection travels between tabs as a magnifying glass lens.",
+    "zh": "放大透镜在分段标签间滑动，折射经过的文字"
+  },
+  "keywords": "液态玻璃 折射 弹簧 透明 tabs liquid glass WebGL UI SDK bilalgursen MIT",
+  "docsPath": "/docs/animations/liquid-glass-tabs",
+  "detailPath": "/ai/components/liquid-glass-tabs.json",
+  "markdownPath": "/ai/components/liquid-glass-tabs.md",
+  "previewPath": "/assets/components/liquid-glass-tabs.png",
+  "discovery": {
+    "category": "navigation",
+    "useCases": [
+      "玻璃分段标签",
+      "The selection travels between tabs as a magnifying glass lens."
+    ],
+    "searchTerms": [
+      "tabs",
+      "Glass Tabs",
+      "玻璃分段标签",
+      "Liquid Glass UI",
+      "液态玻璃"
+    ],
+    "visualTags": [
+      "glass",
+      "refraction",
+      "WebGL2"
+    ],
+    "interactions": [
+      "tabs",
+      "spring"
+    ],
+    "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+  },
+  "frameworks": [
+    "react"
+  ],
+  "renderers": [
+    "webgl"
+  ],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+    "designReference": "https://liquidglass.onemorethink.dev/docs/tabs",
+    "designAuthor": "Bilal Abdullah Gürşen",
+    "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+    "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/liquid-glass-tabs/react.json",
+      "component": "GlassTabs",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons",
+        "@number-flow/react"
+      ],
+      "usage": "import NumberFlow from '@number-flow/react'\nimport { useState, useSyncExternalStore } from 'react'\n\nimport { GlassTabs } from '@/components/liquid-glass'\n\nconst distance = { day: 8.4, week: 52.1, month: 214, year: 2480 }\n\n// On a phone under 360px the four large segments are wider than the screen: the small ones fit.\nconst NARROW = '(max-width: 359px)'\nconst watchNarrow = (change: () => void) => {\n  const query = matchMedia(NARROW)\n  query.addEventListener('change', change)\n  return () => query.removeEventListener('change', change)\n}\n\n// Click or drag: the selection slides as a lens that bends the labels it passes.\n// The figure rolls to its new value with NumberFlow (`@number-flow/react`).\nexport default function Demo() {\n  const [range, setRange] = useState<keyof typeof distance>('week')\n  const narrow = useSyncExternalStore(watchNarrow, () => matchMedia(NARROW).matches, () => false)\n  return (\n    <div className=\"flex flex-col items-center gap-8\">\n      <div className=\"text-center\">\n        <p className=\"text-6xl font-semibold tracking-tight text-neutral-900 tabular-nums dark:text-white\">\n          <NumberFlow value={distance[range]} locales=\"en-US\" />\n          <span className=\"ml-1.5 text-2xl font-medium text-neutral-500\">km</span>\n        </p>\n        <p className=\"mt-2 text-sm text-neutral-600 dark:text-neutral-400\">Distance this {range}</p>\n      </div>\n      <GlassTabs\n        aria-label=\"Range\"\n        size={narrow ? 'sm' : 'lg'}\n        value={range}\n        onValueChange={setRange}\n        options={[\n          { value: 'day', label: 'Day' },\n          { value: 'week', label: 'Week' },\n          { value: 'month', label: 'Month' },\n          { value: 'year', label: 'Year' },\n        ]}\n      />\n    </div>\n  )\n}\n",
+      "files": [
+        "examples/glass-tabs-basic.tsx",
+        "components/liquid-glass/index.ts",
+        "components/liquid-glass/glass-button.tsx",
+        "components/liquid-glass/engine.ts",
+        "components/liquid-glass/glass-layer.tsx",
+        "components/liquid-glass/dom-snapshot.ts",
+        "components/liquid-glass/glass-action-button.tsx",
+        "components/liquid-glass/glass-sweep.ts",
+        "components/liquid-glass/glass-gather.ts",
+        "components/liquid-glass/glass-wave-model.ts",
+        "components/liquid-glass/glass-wave-renderer.ts",
+        "components/liquid-glass/glass-tabs.tsx",
+        "components/liquid-glass/glass-lens.tsx",
+        "components/liquid-glass/glass-badge.tsx",
+        "components/liquid-glass/glass-slide-to-confirm.tsx",
+        "components/liquid-glass/glass-card.tsx",
+        "components/liquid-glass/glass-button-group.tsx",
+        "components/liquid-glass/glass-popup.tsx",
+        "components/liquid-glass/controls/RangeSlider.tsx",
+        "components/liquid-glass/controls/glass/draw.ts",
+        "components/liquid-glass/controls/glass/physics.ts",
+        "components/liquid-glass/controls/glass/useGlassCanvas.ts",
+        "components/liquid-glass/controls/glass/runtime.ts",
+        "components/liquid-glass/controls/glass/tokens.ts",
+        "components/liquid-glass/controls/Icon.tsx",
+        "components/liquid-glass/controls/shared.ts",
+        "components/liquid-glass/controls/Switch.tsx",
+        "components/liquid-glass/controls/Checkbox.tsx",
+        "components/liquid-glass/glass-select.tsx",
+        "components/liquid-glass/glass-dropdown-menu.tsx",
+        "components/liquid-glass/glass-popover.tsx",
+        "components/liquid-glass/glass-menu.tsx",
+        "components/liquid-glass/glass-search.tsx",
+        "components/liquid-glass/glass-input.tsx",
+        "components/liquid-glass/glass-dialog.tsx",
+        "components/liquid-glass/glass-accordion.tsx",
+        "components/liquid-glass/glass-toast.tsx",
+        "components/liquid-glass/glass-date-reel.tsx",
+        "components/liquid-glass/glass-theme-toggle.tsx",
+        "lib/liquid-glass/theme-turn.ts",
+        "components/liquid-glass/LICENSE",
+        "examples/glass-tabs-icons.tsx",
+        "examples/glass-tabs-vertical.tsx",
+        "README.md"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Try the original interactive demo. Choose an example or toggle its theme in the full preview.",
+    "zh": "直接操作原版演示；在完整预览中可切换示例与明暗主题"
+  }
+}

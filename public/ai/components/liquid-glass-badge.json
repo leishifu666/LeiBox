@@ -1,0 +1,132 @@
+{
+  "slug": "liquid-glass-badge",
+  "name": {
+    "en": "Glass Badge",
+    "zh": "流动玻璃徽章"
+  },
+  "description": {
+    "en": "Text flows through a glass badge and bends around its rim.",
+    "zh": "文字穿过玻璃徽章，在边缘产生折射"
+  },
+  "keywords": "液态玻璃 折射 弹簧 透明 badge liquid glass WebGL UI SDK bilalgursen MIT",
+  "docsPath": "/docs/animations/liquid-glass-badge",
+  "detailPath": "/ai/components/liquid-glass-badge.json",
+  "markdownPath": "/ai/components/liquid-glass-badge.md",
+  "previewPath": "/assets/components/liquid-glass-badge.png",
+  "discovery": {
+    "category": "feedback",
+    "useCases": [
+      "流动玻璃徽章",
+      "Text flows through a glass badge and bends around its rim."
+    ],
+    "searchTerms": [
+      "badge",
+      "Glass Badge",
+      "流动玻璃徽章",
+      "Liquid Glass UI",
+      "液态玻璃"
+    ],
+    "visualTags": [
+      "glass",
+      "refraction",
+      "WebGL2"
+    ],
+    "interactions": [
+      "badge",
+      "spring"
+    ],
+    "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+  },
+  "frameworks": [
+    "react"
+  ],
+  "renderers": [
+    "webgl"
+  ],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+    "designReference": "https://liquidglass.onemorethink.dev/docs/badge",
+    "designAuthor": "Bilal Abdullah Gürşen",
+    "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+    "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/liquid-glass-badge/react.json",
+      "component": "GlassBadge",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons",
+        "@number-flow/react"
+      ],
+      "usage": "import { useEffect, useState } from 'react'\n\nimport { GlassBadge } from '@/components/liquid-glass'\n\n// A plain card with one orange badge on its corner. Hover the card: the text flows faster.\nexport default function Demo() {\n  // The month we are in, in Turkish. Set after mount: a prerendered page may be months old.\n  const [month, setMonth] = useState('Kasım')\n  useEffect(() => {\n    setMonth(new Intl.DateTimeFormat('tr-TR', { month: 'long' }).format(new Date()))\n  }, [])\n\n  return (\n    <div className=\"relative w-full max-w-xs rounded-[28px] border border-neutral-950/15 p-6 dark:border-white/20\">\n      <p className=\"font-display text-2xl text-neutral-950 dark:text-white\">{month}</p>\n      <p className=\"mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400\">Sliders, switches and checkboxes, now in liquid glass.</p>\n      <GlassBadge className=\"absolute -top-2.5 -right-2.5 bg-orange-600\">New</GlassBadge>\n    </div>\n  )\n}\n",
+      "files": [
+        "examples/glass-badge-basic.tsx",
+        "components/liquid-glass/index.ts",
+        "components/liquid-glass/glass-button.tsx",
+        "components/liquid-glass/engine.ts",
+        "components/liquid-glass/glass-layer.tsx",
+        "components/liquid-glass/dom-snapshot.ts",
+        "components/liquid-glass/glass-action-button.tsx",
+        "components/liquid-glass/glass-sweep.ts",
+        "components/liquid-glass/glass-gather.ts",
+        "components/liquid-glass/glass-wave-model.ts",
+        "components/liquid-glass/glass-wave-renderer.ts",
+        "components/liquid-glass/glass-tabs.tsx",
+        "components/liquid-glass/glass-lens.tsx",
+        "components/liquid-glass/glass-badge.tsx",
+        "components/liquid-glass/glass-slide-to-confirm.tsx",
+        "components/liquid-glass/glass-card.tsx",
+        "components/liquid-glass/glass-button-group.tsx",
+        "components/liquid-glass/glass-popup.tsx",
+        "components/liquid-glass/controls/RangeSlider.tsx",
+        "components/liquid-glass/controls/glass/draw.ts",
+        "components/liquid-glass/controls/glass/physics.ts",
+        "components/liquid-glass/controls/glass/useGlassCanvas.ts",
+        "components/liquid-glass/controls/glass/runtime.ts",
+        "components/liquid-glass/controls/glass/tokens.ts",
+        "components/liquid-glass/controls/Icon.tsx",
+        "components/liquid-glass/controls/shared.ts",
+        "components/liquid-glass/controls/Switch.tsx",
+        "components/liquid-glass/controls/Checkbox.tsx",
+        "components/liquid-glass/glass-select.tsx",
+        "components/liquid-glass/glass-dropdown-menu.tsx",
+        "components/liquid-glass/glass-popover.tsx",
+        "components/liquid-glass/glass-menu.tsx",
+        "components/liquid-glass/glass-search.tsx",
+        "components/liquid-glass/glass-input.tsx",
+        "components/liquid-glass/glass-dialog.tsx",
+        "components/liquid-glass/glass-accordion.tsx",
+        "components/liquid-glass/glass-toast.tsx",
+        "components/liquid-glass/glass-date-reel.tsx",
+        "components/liquid-glass/glass-theme-toggle.tsx",
+        "lib/liquid-glass/theme-turn.ts",
+        "components/liquid-glass/LICENSE",
+        "examples/glass-badge-colors.tsx",
+        "examples/glass-badge-palette.tsx",
+        "examples/glass-badge-product.tsx",
+        "examples/glass-badge-dock.tsx",
+        "examples/glass-badge-tint.tsx",
+        "examples/glass-badge-inline.tsx",
+        "README.md"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Try the original interactive demo. Choose an example or toggle its theme in the full preview.",
+    "zh": "直接操作原版演示；在完整预览中可切换示例与明暗主题"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2017",
+    "target": "ES2018",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
@@ -31,5 +31,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "prompts", "scripts", "docs", "outputs", "work", "public/motion-frameworks"]
+  "exclude": ["node_modules", "prompts", "scripts", "docs", "outputs", "work", ".reanimate", "public/motion-frameworks"]
 }

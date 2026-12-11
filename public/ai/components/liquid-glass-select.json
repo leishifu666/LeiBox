@@ -1,0 +1,126 @@
+{
+  "slug": "liquid-glass-select",
+  "name": {
+    "en": "Glass Select",
+    "zh": "玻璃选择器"
+  },
+  "description": {
+    "en": "A liquid neck stretches between the select and its list, then snaps.",
+    "zh": "按钮与列表通过液态颈部连接，拉伸后自然分离"
+  },
+  "keywords": "液态玻璃 折射 弹簧 透明 select liquid glass WebGL UI SDK bilalgursen MIT",
+  "docsPath": "/docs/animations/liquid-glass-select",
+  "detailPath": "/ai/components/liquid-glass-select.json",
+  "markdownPath": "/ai/components/liquid-glass-select.md",
+  "previewPath": "/assets/components/liquid-glass-select.png",
+  "discovery": {
+    "category": "input",
+    "useCases": [
+      "玻璃选择器",
+      "A liquid neck stretches between the select and its list, then snaps."
+    ],
+    "searchTerms": [
+      "select",
+      "Glass Select",
+      "玻璃选择器",
+      "Liquid Glass UI",
+      "液态玻璃"
+    ],
+    "visualTags": [
+      "glass",
+      "refraction",
+      "WebGL2"
+    ],
+    "interactions": [
+      "select",
+      "spring"
+    ],
+    "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+  },
+  "frameworks": [
+    "react"
+  ],
+  "renderers": [
+    "webgl"
+  ],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+    "designReference": "https://liquidglass.onemorethink.dev/docs/select",
+    "designAuthor": "Bilal Abdullah Gürşen",
+    "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+    "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/liquid-glass-select/react.json",
+      "component": "GlassSelect",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons",
+        "@number-flow/react"
+      ],
+      "usage": "import { useState } from 'react'\n\nimport { GlassSelect } from '@/components/liquid-glass/glass-select'\n\nconst options = [\n  { value: 'standard', label: 'Standard' },\n  { value: 'express', label: 'Express' },\n  { value: 'same-day', label: 'Same day' },\n  { value: 'pickup', label: 'Pickup (closed today)', disabled: true },\n]\n\nconst COLS = 13\nconst ROWS = 7\n\n/** 1 around the middle of the grid, falling to 0 at its edge. */\nconst fade = (col: number, row: number) => {\n  const distance = Math.hypot((col - (COLS - 1) / 2) / (COLS / 2), (row - (ROWS - 1) / 2) / (ROWS / 2))\n  return Math.min(1, Math.max(0, (1 - distance) / 0.45))\n}\n\n// Open it: the list swells out of the whole button, a neck stretches between them and snaps,\n// and the options arrive one by one. Close it and the same motion plays backwards.\n// Behind it, only a fine grid on the page's own colour, centred on the button (which sits\n// 14px below the middle, under its label).\n// The grid is plain DOM: every cell draws its own top and left line, fainter towards the edge.\nexport default function Demo() {\n  const [value, setValue] = useState<string | null>(null)\n  return (\n    <div className=\"relative isolate flex h-96 w-full max-w-xl items-center justify-center\">\n      <div aria-hidden className=\"absolute top-[calc(50%+14px)] left-1/2 -z-10 grid -translate-x-1/2 -translate-y-1/2 grid-cols-[repeat(13,40px)]\">\n        {Array.from({ length: COLS * ROWS }, (_, i) => (\n          <span key={i} className=\"relative size-10\" style={{ opacity: fade(i % COLS, Math.floor(i / COLS)) }}>\n            <span className=\"absolute inset-x-0 top-0 h-px bg-black/10 dark:bg-white/10\" />\n            <span className=\"absolute inset-y-0 left-0 w-px bg-black/10 dark:bg-white/10\" />\n          </span>\n        ))}\n      </div>\n      <GlassSelect label=\"Delivery\" placeholder=\"Choose a speed\" options={options} value={value} onValueChange={setValue} />\n    </div>\n  )\n}\n",
+      "files": [
+        "examples/glass-select-basic.tsx",
+        "components/liquid-glass/index.ts",
+        "components/liquid-glass/glass-button.tsx",
+        "components/liquid-glass/engine.ts",
+        "components/liquid-glass/glass-layer.tsx",
+        "components/liquid-glass/dom-snapshot.ts",
+        "components/liquid-glass/glass-action-button.tsx",
+        "components/liquid-glass/glass-sweep.ts",
+        "components/liquid-glass/glass-gather.ts",
+        "components/liquid-glass/glass-wave-model.ts",
+        "components/liquid-glass/glass-wave-renderer.ts",
+        "components/liquid-glass/glass-tabs.tsx",
+        "components/liquid-glass/glass-lens.tsx",
+        "components/liquid-glass/glass-badge.tsx",
+        "components/liquid-glass/glass-slide-to-confirm.tsx",
+        "components/liquid-glass/glass-card.tsx",
+        "components/liquid-glass/glass-button-group.tsx",
+        "components/liquid-glass/glass-popup.tsx",
+        "components/liquid-glass/controls/RangeSlider.tsx",
+        "components/liquid-glass/controls/glass/draw.ts",
+        "components/liquid-glass/controls/glass/physics.ts",
+        "components/liquid-glass/controls/glass/useGlassCanvas.ts",
+        "components/liquid-glass/controls/glass/runtime.ts",
+        "components/liquid-glass/controls/glass/tokens.ts",
+        "components/liquid-glass/controls/Icon.tsx",
+        "components/liquid-glass/controls/shared.ts",
+        "components/liquid-glass/controls/Switch.tsx",
+        "components/liquid-glass/controls/Checkbox.tsx",
+        "components/liquid-glass/glass-select.tsx",
+        "components/liquid-glass/glass-dropdown-menu.tsx",
+        "components/liquid-glass/glass-popover.tsx",
+        "components/liquid-glass/glass-menu.tsx",
+        "components/liquid-glass/glass-search.tsx",
+        "components/liquid-glass/glass-input.tsx",
+        "components/liquid-glass/glass-dialog.tsx",
+        "components/liquid-glass/glass-accordion.tsx",
+        "components/liquid-glass/glass-toast.tsx",
+        "components/liquid-glass/glass-date-reel.tsx",
+        "components/liquid-glass/glass-theme-toggle.tsx",
+        "lib/liquid-glass/theme-turn.ts",
+        "components/liquid-glass/LICENSE",
+        "README.md"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Try the original interactive demo. Choose an example or toggle its theme in the full preview.",
+    "zh": "直接操作原版演示；在完整预览中可切换示例与明暗主题"
+  }
+}

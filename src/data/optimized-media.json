@@ -184,9 +184,97 @@
       "src": "/assets/optimized/liquid-call-cta-c6b3ec7f4185-720.webp",
       "srcSet": "/assets/optimized/liquid-call-cta-c6b3ec7f4185-320.webp 320w, /assets/optimized/liquid-call-cta-c6b3ec7f4185-640.webp 640w, /assets/optimized/liquid-call-cta-c6b3ec7f4185-720.webp 720w"
     },
+    "/assets/components/liquid-glass-accordion.png": {
+      "src": "/assets/optimized/liquid-glass-accordion-f0c82eb52b38-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-accordion-f0c82eb52b38-320.webp 320w, /assets/optimized/liquid-glass-accordion-f0c82eb52b38-640.webp 640w, /assets/optimized/liquid-glass-accordion-f0c82eb52b38-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-action-button.png": {
+      "src": "/assets/optimized/liquid-glass-action-button-074f935d4aa2-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-action-button-074f935d4aa2-320.webp 320w, /assets/optimized/liquid-glass-action-button-074f935d4aa2-640.webp 640w, /assets/optimized/liquid-glass-action-button-074f935d4aa2-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-badge.png": {
+      "src": "/assets/optimized/liquid-glass-badge-8f82450c223f-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-badge-8f82450c223f-320.webp 320w, /assets/optimized/liquid-glass-badge-8f82450c223f-640.webp 640w, /assets/optimized/liquid-glass-badge-8f82450c223f-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-button-group.png": {
+      "src": "/assets/optimized/liquid-glass-button-group-a89079a839a5-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-button-group-a89079a839a5-320.webp 320w, /assets/optimized/liquid-glass-button-group-a89079a839a5-640.webp 640w, /assets/optimized/liquid-glass-button-group-a89079a839a5-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-button.png": {
+      "src": "/assets/optimized/liquid-glass-button-351b964e26f0-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-button-351b964e26f0-320.webp 320w, /assets/optimized/liquid-glass-button-351b964e26f0-640.webp 640w, /assets/optimized/liquid-glass-button-351b964e26f0-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-card.png": {
+      "src": "/assets/optimized/liquid-glass-card-b4a27214a719-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-card-b4a27214a719-320.webp 320w, /assets/optimized/liquid-glass-card-b4a27214a719-640.webp 640w, /assets/optimized/liquid-glass-card-b4a27214a719-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-checkbox.png": {
+      "src": "/assets/optimized/liquid-glass-checkbox-ee5ae3e96ea9-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-checkbox-ee5ae3e96ea9-320.webp 320w, /assets/optimized/liquid-glass-checkbox-ee5ae3e96ea9-640.webp 640w, /assets/optimized/liquid-glass-checkbox-ee5ae3e96ea9-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-date-reel.png": {
+      "src": "/assets/optimized/liquid-glass-date-reel-0f297ca3ce05-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-date-reel-0f297ca3ce05-320.webp 320w, /assets/optimized/liquid-glass-date-reel-0f297ca3ce05-640.webp 640w, /assets/optimized/liquid-glass-date-reel-0f297ca3ce05-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-dialog.png": {
+      "src": "/assets/optimized/liquid-glass-dialog-a5084e51c688-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-dialog-a5084e51c688-320.webp 320w, /assets/optimized/liquid-glass-dialog-a5084e51c688-640.webp 640w, /assets/optimized/liquid-glass-dialog-a5084e51c688-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-dropdown-menu.png": {
+      "src": "/assets/optimized/liquid-glass-dropdown-menu-5e3facfe38d6-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-dropdown-menu-5e3facfe38d6-320.webp 320w, /assets/optimized/liquid-glass-dropdown-menu-5e3facfe38d6-640.webp 640w, /assets/optimized/liquid-glass-dropdown-menu-5e3facfe38d6-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-input.png": {
+      "src": "/assets/optimized/liquid-glass-input-f285f8a9589b-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-input-f285f8a9589b-320.webp 320w, /assets/optimized/liquid-glass-input-f285f8a9589b-640.webp 640w, /assets/optimized/liquid-glass-input-f285f8a9589b-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-menu.png": {
+      "src": "/assets/optimized/liquid-glass-menu-a221eae984ef-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-menu-a221eae984ef-320.webp 320w, /assets/optimized/liquid-glass-menu-a221eae984ef-640.webp 640w, /assets/optimized/liquid-glass-menu-a221eae984ef-800.webp 800w"
+    },
     "/assets/components/liquid-glass-navigation.png": {
       "src": "/assets/optimized/liquid-glass-navigation-9c409bc07fda-720.webp",
       "srcSet": "/assets/optimized/liquid-glass-navigation-9c409bc07fda-320.webp 320w, /assets/optimized/liquid-glass-navigation-9c409bc07fda-640.webp 640w, /assets/optimized/liquid-glass-navigation-9c409bc07fda-720.webp 720w"
+    },
+    "/assets/components/liquid-glass-popover.png": {
+      "src": "/assets/optimized/liquid-glass-popover-3bd3f55bd6ce-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-popover-3bd3f55bd6ce-320.webp 320w, /assets/optimized/liquid-glass-popover-3bd3f55bd6ce-640.webp 640w, /assets/optimized/liquid-glass-popover-3bd3f55bd6ce-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-search.png": {
+      "src": "/assets/optimized/liquid-glass-search-36015c1429e0-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-search-36015c1429e0-320.webp 320w, /assets/optimized/liquid-glass-search-36015c1429e0-640.webp 640w, /assets/optimized/liquid-glass-search-36015c1429e0-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-select.png": {
+      "src": "/assets/optimized/liquid-glass-select-a305dca5bd3d-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-select-a305dca5bd3d-320.webp 320w, /assets/optimized/liquid-glass-select-a305dca5bd3d-640.webp 640w, /assets/optimized/liquid-glass-select-a305dca5bd3d-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-slide-to-confirm.png": {
+      "src": "/assets/optimized/liquid-glass-slide-to-confirm-d22dd122b1ea-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-slide-to-confirm-d22dd122b1ea-320.webp 320w, /assets/optimized/liquid-glass-slide-to-confirm-d22dd122b1ea-640.webp 640w, /assets/optimized/liquid-glass-slide-to-confirm-d22dd122b1ea-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-slider.png": {
+      "src": "/assets/optimized/liquid-glass-slider-f75cceb06de4-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-slider-f75cceb06de4-320.webp 320w, /assets/optimized/liquid-glass-slider-f75cceb06de4-640.webp 640w, /assets/optimized/liquid-glass-slider-f75cceb06de4-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-sweep.png": {
+      "src": "/assets/optimized/liquid-glass-sweep-5ae89cc7fbbf-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-sweep-5ae89cc7fbbf-320.webp 320w, /assets/optimized/liquid-glass-sweep-5ae89cc7fbbf-640.webp 640w, /assets/optimized/liquid-glass-sweep-5ae89cc7fbbf-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-switch.png": {
+      "src": "/assets/optimized/liquid-glass-switch-c6ade9fc3ce6-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-switch-c6ade9fc3ce6-320.webp 320w, /assets/optimized/liquid-glass-switch-c6ade9fc3ce6-640.webp 640w, /assets/optimized/liquid-glass-switch-c6ade9fc3ce6-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-tabs.png": {
+      "src": "/assets/optimized/liquid-glass-tabs-39246d269414-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-tabs-39246d269414-320.webp 320w, /assets/optimized/liquid-glass-tabs-39246d269414-640.webp 640w, /assets/optimized/liquid-glass-tabs-39246d269414-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-theme-toggle.png": {
+      "src": "/assets/optimized/liquid-glass-theme-toggle-12bcaad1cb12-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-theme-toggle-12bcaad1cb12-320.webp 320w, /assets/optimized/liquid-glass-theme-toggle-12bcaad1cb12-640.webp 640w, /assets/optimized/liquid-glass-theme-toggle-12bcaad1cb12-800.webp 800w"
+    },
+    "/assets/components/liquid-glass-toast.png": {
+      "src": "/assets/optimized/liquid-glass-toast-2520fa6dc73a-800.webp",
+      "srcSet": "/assets/optimized/liquid-glass-toast-2520fa6dc73a-320.webp 320w, /assets/optimized/liquid-glass-toast-2520fa6dc73a-640.webp 640w, /assets/optimized/liquid-glass-toast-2520fa6dc73a-800.webp 800w"
     },
     "/assets/components/liquid-metal.png": {
       "src": "/assets/optimized/liquid-metal-a612583e4ff3-820.webp",

@@ -108,6 +108,7 @@ cloudflare-env.d.ts
 /.codex/
 /work/
 /outputs/
+/.reanimate/
 /.deploy/
 __pycache__/
 
@@ -128,6 +129,7 @@ __pycache__/
 /public/motion/optical-glass-cards.html
 
 /public/motion/liquid-glass-navigation.html
+/public/motion/liquid-glass-*.html
 /public/motion/window-shade-theme.html
 /public/motion/aurora-christmas-tree.html
 /public/motion/deadwax-vinyl-shelf.html

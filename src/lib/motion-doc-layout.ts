@@ -1,4 +1,5 @@
 import type { MotionEntry } from "@/data/interaction-components";
+import { isLiquidGlass } from "@/data/liquid-glass";
 
 export type MotionDocLayout = {
   width: number;
@@ -23,6 +24,6 @@ export function motionDocLayout(entry: MotionEntry): MotionDocLayout {
     height: entry.canvasHeight!,
     responsive: fullWidthDemos.has(entry.slug) || entry.viewportPlayback === true,
     instructions: entry.instructions,
-    tags: [entry.category, "6 frameworks", "TypeScript", ...(entry.original ? ["LeiShiFu original"] : [])],
+    tags: [entry.category, isLiquidGlass(entry.slug) ? "React 19" : "6 frameworks", "TypeScript", ...(entry.original ? ["LeiShiFu original"] : [])],
   };
 }

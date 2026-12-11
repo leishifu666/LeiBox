@@ -259,4 +259,4 @@ const llms = [
   "",
 ].join("\n");
 await fs.writeFile(path.join(ROOT, "public/llms.txt"), llms);
-console.log(`Built ${items.length} bilingual entries, ${INTERACTION_COMPONENTS.length * frameworks.length} framework source packages and the installable LeiBox Skill.`);
+console.log(`Built ${items.length} bilingual entries and the installable LeiBox Skill. Supported framework packages are listed per component.`);

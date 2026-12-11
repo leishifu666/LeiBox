@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "LeiBox UI collection metadata",
-  "revision": "525e29b61371faa06f5f7dae692f26011e4e2244cb95c6f47d18d14d9b760356",
+  "revision": "a1be344b259896e1e14db4d449255d090bc6d9a8d8255a996ead3c21b1e59b12",
   "siteOrigin": "https://leibox.pantoria.cn",
   "links": {
     "searchIndex": "/ai/search-index.json",
@@ -93,6 +93,1414 @@
         "notice": {
           "en": "Use the GitHub source and the LeiBox documentation to integrate this React / Next.js example.",
           "zh": "通过 GitHub 查看 React / Next.js 源码，结合 LeiBox 文档接入。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-button",
+      "name": {
+        "en": "Glass Button",
+        "zh": "玻璃按钮"
+      },
+      "description": {
+        "en": "A clear or tinted glass button that swells under the pointer.",
+        "zh": "透明或着色的玻璃按钮，随指针弹性膨胀并折射背景"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 button liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-button",
+      "detailPath": "/ai/components/liquid-glass-button.json",
+      "markdownPath": "/ai/components/liquid-glass-button.md",
+      "previewPath": "/assets/components/liquid-glass-button.png",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "玻璃按钮",
+          "A clear or tinted glass button that swells under the pointer."
+        ],
+        "searchTerms": [
+          "button",
+          "Glass Button",
+          "玻璃按钮",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "button",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/button",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-action-button",
+      "name": {
+        "en": "Glass Action Button",
+        "zh": "玻璃操作按钮"
+      },
+      "description": {
+        "en": "An arrow droplet melts into the button through loading and success.",
+        "zh": "箭头液滴融入按钮，衔接加载、完成与页面转场"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 action-button liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-action-button",
+      "detailPath": "/ai/components/liquid-glass-action-button.json",
+      "markdownPath": "/ai/components/liquid-glass-action-button.md",
+      "previewPath": "/assets/components/liquid-glass-action-button.png",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "玻璃操作按钮",
+          "An arrow droplet melts into the button through loading and success."
+        ],
+        "searchTerms": [
+          "action-button",
+          "Glass Action Button",
+          "玻璃操作按钮",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "action-button",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/action-button",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-tabs",
+      "name": {
+        "en": "Glass Tabs",
+        "zh": "玻璃分段标签"
+      },
+      "description": {
+        "en": "The selection travels between tabs as a magnifying glass lens.",
+        "zh": "放大透镜在分段标签间滑动，折射经过的文字"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 tabs liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-tabs",
+      "detailPath": "/ai/components/liquid-glass-tabs.json",
+      "markdownPath": "/ai/components/liquid-glass-tabs.md",
+      "previewPath": "/assets/components/liquid-glass-tabs.png",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "玻璃分段标签",
+          "The selection travels between tabs as a magnifying glass lens."
+        ],
+        "searchTerms": [
+          "tabs",
+          "Glass Tabs",
+          "玻璃分段标签",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "tabs",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/tabs",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-badge",
+      "name": {
+        "en": "Glass Badge",
+        "zh": "流动玻璃徽章"
+      },
+      "description": {
+        "en": "Text flows through a glass badge and bends around its rim.",
+        "zh": "文字穿过玻璃徽章，在边缘产生折射"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 badge liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-badge",
+      "detailPath": "/ai/components/liquid-glass-badge.json",
+      "markdownPath": "/ai/components/liquid-glass-badge.md",
+      "previewPath": "/assets/components/liquid-glass-badge.png",
+      "discovery": {
+        "category": "feedback",
+        "useCases": [
+          "流动玻璃徽章",
+          "Text flows through a glass badge and bends around its rim."
+        ],
+        "searchTerms": [
+          "badge",
+          "Glass Badge",
+          "流动玻璃徽章",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "badge",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/badge",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-slide-to-confirm",
+      "name": {
+        "en": "Glass Slide to Confirm",
+        "zh": "玻璃滑动确认"
+      },
+      "description": {
+        "en": "Drag the glass thumb to the end to confirm a deliberate action.",
+        "zh": "拖动玻璃滑块至终点，确认并执行操作"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 slide-to-confirm liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-slide-to-confirm",
+      "detailPath": "/ai/components/liquid-glass-slide-to-confirm.json",
+      "markdownPath": "/ai/components/liquid-glass-slide-to-confirm.md",
+      "previewPath": "/assets/components/liquid-glass-slide-to-confirm.png",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "玻璃滑动确认",
+          "Drag the glass thumb to the end to confirm a deliberate action."
+        ],
+        "searchTerms": [
+          "slide-to-confirm",
+          "Glass Slide to Confirm",
+          "玻璃滑动确认",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "slide-to-confirm",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/slide-to-confirm",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-card",
+      "name": {
+        "en": "Glass Card",
+        "zh": "折射玻璃卡片"
+      },
+      "description": {
+        "en": "A pane of glass holds content and refracts the backdrop at its rim.",
+        "zh": "玻璃卡片承载内容，边缘折射后方场景"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 card liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-card",
+      "detailPath": "/ai/components/liquid-glass-card.json",
+      "markdownPath": "/ai/components/liquid-glass-card.md",
+      "previewPath": "/assets/components/liquid-glass-card.png",
+      "discovery": {
+        "category": "cards",
+        "useCases": [
+          "折射玻璃卡片",
+          "A pane of glass holds content and refracts the backdrop at its rim."
+        ],
+        "searchTerms": [
+          "card",
+          "Glass Card",
+          "折射玻璃卡片",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "card",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/card",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-slider",
+      "name": {
+        "en": "Glass Slider",
+        "zh": "玻璃滑块"
+      },
+      "description": {
+        "en": "A slider thumb opens into a wide lens that bends the track.",
+        "zh": "滑块展开为宽透镜，拖动时折射轨道并弹性伸展"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 slider liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-slider",
+      "detailPath": "/ai/components/liquid-glass-slider.json",
+      "markdownPath": "/ai/components/liquid-glass-slider.md",
+      "previewPath": "/assets/components/liquid-glass-slider.png",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "玻璃滑块",
+          "A slider thumb opens into a wide lens that bends the track."
+        ],
+        "searchTerms": [
+          "slider",
+          "Glass Slider",
+          "玻璃滑块",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "slider",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/slider",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-switch",
+      "name": {
+        "en": "Glass Switch",
+        "zh": "玻璃开关"
+      },
+      "description": {
+        "en": "The knob swells into clear glass as it crosses, then settles white.",
+        "zh": "开关滑动时膨胀为透明玻璃，停稳后恢复白色"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 switch liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-switch",
+      "detailPath": "/ai/components/liquid-glass-switch.json",
+      "markdownPath": "/ai/components/liquid-glass-switch.md",
+      "previewPath": "/assets/components/liquid-glass-switch.png",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "玻璃开关",
+          "The knob swells into clear glass as it crosses, then settles white."
+        ],
+        "searchTerms": [
+          "switch",
+          "Glass Switch",
+          "玻璃开关",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "switch",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/switch",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-checkbox",
+      "name": {
+        "en": "Glass Checkbox",
+        "zh": "玻璃复选框"
+      },
+      "description": {
+        "en": "A check draws beneath a clear glass cap that swells when pressed.",
+        "zh": "勾选标记在透明玻璃下绘制，按压时弹性膨胀"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 checkbox liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-checkbox",
+      "detailPath": "/ai/components/liquid-glass-checkbox.json",
+      "markdownPath": "/ai/components/liquid-glass-checkbox.md",
+      "previewPath": "/assets/components/liquid-glass-checkbox.png",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "玻璃复选框",
+          "A check draws beneath a clear glass cap that swells when pressed."
+        ],
+        "searchTerms": [
+          "checkbox",
+          "Glass Checkbox",
+          "玻璃复选框",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "checkbox",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/checkbox",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-select",
+      "name": {
+        "en": "Glass Select",
+        "zh": "玻璃选择器"
+      },
+      "description": {
+        "en": "A liquid neck stretches between the select and its list, then snaps.",
+        "zh": "按钮与列表通过液态颈部连接，拉伸后自然分离"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 select liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-select",
+      "detailPath": "/ai/components/liquid-glass-select.json",
+      "markdownPath": "/ai/components/liquid-glass-select.md",
+      "previewPath": "/assets/components/liquid-glass-select.png",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "玻璃选择器",
+          "A liquid neck stretches between the select and its list, then snaps."
+        ],
+        "searchTerms": [
+          "select",
+          "Glass Select",
+          "玻璃选择器",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "select",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/select",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-button-group",
+      "name": {
+        "en": "Glass Button Group",
+        "zh": "玻璃按钮组"
+      },
+      "description": {
+        "en": "Related actions share one continuous body of glass.",
+        "zh": "多个操作共用一体玻璃表面，支持分隔与键盘导航"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 button-group liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-button-group",
+      "detailPath": "/ai/components/liquid-glass-button-group.json",
+      "markdownPath": "/ai/components/liquid-glass-button-group.md",
+      "previewPath": "/assets/components/liquid-glass-button-group.png",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "玻璃按钮组",
+          "Related actions share one continuous body of glass."
+        ],
+        "searchTerms": [
+          "button-group",
+          "Glass Button Group",
+          "玻璃按钮组",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "button-group",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/button-group",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-dropdown-menu",
+      "name": {
+        "en": "Glass Dropdown Menu",
+        "zh": "玻璃下拉菜单"
+      },
+      "description": {
+        "en": "Menu actions pour out of the glass control that opens them.",
+        "zh": "菜单从玻璃触发按钮中流出，支持按钮组与液态连接"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 dropdown-menu liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-dropdown-menu",
+      "detailPath": "/ai/components/liquid-glass-dropdown-menu.json",
+      "markdownPath": "/ai/components/liquid-glass-dropdown-menu.md",
+      "previewPath": "/assets/components/liquid-glass-dropdown-menu.png",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "玻璃下拉菜单",
+          "Menu actions pour out of the glass control that opens them."
+        ],
+        "searchTerms": [
+          "dropdown-menu",
+          "Glass Dropdown Menu",
+          "玻璃下拉菜单",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "dropdown-menu",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/dropdown-menu",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-popover",
+      "name": {
+        "en": "Glass Popover",
+        "zh": "玻璃气泡浮层"
+      },
+      "description": {
+        "en": "A glass button unfolds into a small surface beside it.",
+        "zh": "玻璃按钮在原位置展开为小型内容浮层"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 popover liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-popover",
+      "detailPath": "/ai/components/liquid-glass-popover.json",
+      "markdownPath": "/ai/components/liquid-glass-popover.md",
+      "previewPath": "/assets/components/liquid-glass-popover.png",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "玻璃气泡浮层",
+          "A glass button unfolds into a small surface beside it."
+        ],
+        "searchTerms": [
+          "popover",
+          "Glass Popover",
+          "玻璃气泡浮层",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "popover",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/popover",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-menu",
+      "name": {
+        "en": "Glass Menu",
+        "zh": "玻璃菜单"
+      },
+      "description": {
+        "en": "The button grows into a full glass menu on any side.",
+        "zh": "按钮向任意方向生长为完整玻璃菜单"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 menu liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-menu",
+      "detailPath": "/ai/components/liquid-glass-menu.json",
+      "markdownPath": "/ai/components/liquid-glass-menu.md",
+      "previewPath": "/assets/components/liquid-glass-menu.png",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "玻璃菜单",
+          "The button grows into a full glass menu on any side."
+        ],
+        "searchTerms": [
+          "menu",
+          "Glass Menu",
+          "玻璃菜单",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "menu",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/menu",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-search",
+      "name": {
+        "en": "Glass Search",
+        "zh": "玻璃搜索框"
+      },
+      "description": {
+        "en": "Search layers bud off as droplets and answer together as you type.",
+        "zh": "搜索层以液滴分离，随输入同步响应"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 search liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-search",
+      "detailPath": "/ai/components/liquid-glass-search.json",
+      "markdownPath": "/ai/components/liquid-glass-search.md",
+      "previewPath": "/assets/components/liquid-glass-search.png",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "玻璃搜索框",
+          "Search layers bud off as droplets and answer together as you type."
+        ],
+        "searchTerms": [
+          "search",
+          "Glass Search",
+          "玻璃搜索框",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "search",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/search",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-input",
+      "name": {
+        "en": "Glass Input",
+        "zh": "玻璃输入框"
+      },
+      "description": {
+        "en": "The clear button emerges as a droplet while the field has text.",
+        "zh": "输入内容后清除按钮以液滴浮出，清空时融回输入框"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 input liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-input",
+      "detailPath": "/ai/components/liquid-glass-input.json",
+      "markdownPath": "/ai/components/liquid-glass-input.md",
+      "previewPath": "/assets/components/liquid-glass-input.png",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "玻璃输入框",
+          "The clear button emerges as a droplet while the field has text."
+        ],
+        "searchTerms": [
+          "input",
+          "Glass Input",
+          "玻璃输入框",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "input",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/input",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-dialog",
+      "name": {
+        "en": "Glass Dialog",
+        "zh": "玻璃对话框"
+      },
+      "description": {
+        "en": "A pane of glass rises over the page with accessible focus management.",
+        "zh": "玻璃对话框覆盖页面，包含焦点管理、确认与多层弹窗"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 dialog liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-dialog",
+      "detailPath": "/ai/components/liquid-glass-dialog.json",
+      "markdownPath": "/ai/components/liquid-glass-dialog.md",
+      "previewPath": "/assets/components/liquid-glass-dialog.png",
+      "discovery": {
+        "category": "cards",
+        "useCases": [
+          "玻璃对话框",
+          "A pane of glass rises over the page with accessible focus management."
+        ],
+        "searchTerms": [
+          "dialog",
+          "Glass Dialog",
+          "玻璃对话框",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "dialog",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/dialog",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-accordion",
+      "name": {
+        "en": "Glass Accordion",
+        "zh": "玻璃手风琴"
+      },
+      "description": {
+        "en": "A glass pill springs open into a card while its neighbours make room.",
+        "zh": "玻璃胶囊弹性展开为卡片，相邻内容同步让位"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 accordion liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-accordion",
+      "detailPath": "/ai/components/liquid-glass-accordion.json",
+      "markdownPath": "/ai/components/liquid-glass-accordion.md",
+      "previewPath": "/assets/components/liquid-glass-accordion.png",
+      "discovery": {
+        "category": "cards",
+        "useCases": [
+          "玻璃手风琴",
+          "A glass pill springs open into a card while its neighbours make room."
+        ],
+        "searchTerms": [
+          "accordion",
+          "Glass Accordion",
+          "玻璃手风琴",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "accordion",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/accordion",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-toast",
+      "name": {
+        "en": "Glass Toast",
+        "zh": "玻璃消息通知"
+      },
+      "description": {
+        "en": "The page leans towards an arriving glass toast with a ripple.",
+        "zh": "页面向通知出现的位置轻微收拢，玻璃消息伴随涟漪浮出"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 toast liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-toast",
+      "detailPath": "/ai/components/liquid-glass-toast.json",
+      "markdownPath": "/ai/components/liquid-glass-toast.md",
+      "previewPath": "/assets/components/liquid-glass-toast.png",
+      "discovery": {
+        "category": "feedback",
+        "useCases": [
+          "玻璃消息通知",
+          "The page leans towards an arriving glass toast with a ripple."
+        ],
+        "searchTerms": [
+          "toast",
+          "Glass Toast",
+          "玻璃消息通知",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "toast",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/toast",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-date-reel",
+      "name": {
+        "en": "Glass Date Reel",
+        "zh": "玻璃滚轮日期"
+      },
+      "description": {
+        "en": "Date and time wheels glide after a flick and settle on an entry.",
+        "zh": "日期与时间滚轮随轻扫惯性滑动，自动吸附到选项"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 date-reel liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-date-reel",
+      "detailPath": "/ai/components/liquid-glass-date-reel.json",
+      "markdownPath": "/ai/components/liquid-glass-date-reel.md",
+      "previewPath": "/assets/components/liquid-glass-date-reel.png",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "玻璃滚轮日期",
+          "Date and time wheels glide after a flick and settle on an entry."
+        ],
+        "searchTerms": [
+          "date-reel",
+          "Glass Date Reel",
+          "玻璃滚轮日期",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "date-reel",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/date-reel",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-sweep",
+      "name": {
+        "en": "Glass Sweep",
+        "zh": "玻璃波浪转场"
+      },
+      "description": {
+        "en": "The page leans in before a wave of colour reveals its next state.",
+        "zh": "页面蓄力后由彩色波浪扫过，折射并揭示下一状态"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 sweep liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-sweep",
+      "detailPath": "/ai/components/liquid-glass-sweep.json",
+      "markdownPath": "/ai/components/liquid-glass-sweep.md",
+      "previewPath": "/assets/components/liquid-glass-sweep.png",
+      "discovery": {
+        "category": "layout",
+        "useCases": [
+          "玻璃波浪转场",
+          "The page leans in before a wave of colour reveals its next state."
+        ],
+        "searchTerms": [
+          "sweep",
+          "Glass Sweep",
+          "玻璃波浪转场",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "sweep",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Liquid Glass UI · original MIT source with documented upstream shader correction",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/sweep",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "liquid-glass-theme-toggle",
+      "name": {
+        "en": "Glass Theme Toggle",
+        "zh": "昼夜光带切换"
+      },
+      "description": {
+        "en": "The original coloured band reveals the next light or dark theme.",
+        "zh": "页面向按钮轻微收拢，彩色光带扫过后切换白天与黑夜"
+      },
+      "keywords": "液态玻璃 折射 弹簧 透明 theme-toggle liquid glass WebGL UI SDK bilalgursen MIT",
+      "docsPath": "/docs/animations/liquid-glass-theme-toggle",
+      "detailPath": "/ai/components/liquid-glass-theme-toggle.json",
+      "markdownPath": "/ai/components/liquid-glass-theme-toggle.md",
+      "previewPath": "/assets/components/liquid-glass-theme-toggle.png",
+      "discovery": {
+        "category": "layout",
+        "useCases": [
+          "昼夜光带切换",
+          "The original coloured band reveals the next light or dark theme."
+        ],
+        "searchTerms": [
+          "theme-toggle",
+          "Glass Theme Toggle",
+          "昼夜光带切换",
+          "Liquid Glass UI",
+          "液态玻璃"
+        ],
+        "visualTags": [
+          "glass",
+          "refraction",
+          "WebGL2"
+        ],
+        "interactions": [
+          "theme-toggle",
+          "spring"
+        ],
+        "caveat": "原版 MIT 源码；需要 React 19、Tailwind CSS v4，保留随包提供的版权和许可证"
+      },
+      "frameworks": [
+        "react"
+      ],
+      "renderers": [
+        "webgl"
+      ],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "LeiBox theme adapter · original Liquid Glass UI band engine and palettes, MIT",
+        "designReference": "https://liquidglass.onemorethink.dev/docs/sweep",
+        "designAuthor": "Bilal Abdullah Gürşen",
+        "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
+        "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
         }
       }
     },

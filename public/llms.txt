@@ -7,7 +7,7 @@
 - [Task search index](https://leibox.pantoria.cn/ai/search-index.json): Compact use cases, bilingual intent terms, categories, visual tags, interactions, caveats, supported frameworks and detail links. Read this first.
 - [Index schema](https://leibox.pantoria.cn/ai/search-index.schema.json): Versioned field contract for agents and indexers.
 - [Agent guide](https://leibox.pantoria.cn/ai/README.md): Recommendation workflow, filters, source retrieval and static endpoint behavior.
-- [Catalog JSON](https://leibox.pantoria.cn/ai/catalog.json): All 88 entries, stable slugs, bilingual descriptions, frameworks, renderers, and provenance.
+- [Catalog JSON](https://leibox.pantoria.cn/ai/catalog.json): All 110 entries, stable slugs, bilingual descriptions, frameworks, renderers, and provenance.
 - [Component list](https://leibox.pantoria.cn/components): Human-facing previews.
 - [Documentation](https://leibox.pantoria.cn/docs): Usage and browser capabilities.
 - [AI integration guide](https://leibox.pantoria.cn/docs/mcp): Skill installation, search and source downloads.
@@ -18,6 +18,28 @@ Paths beginning with / are relative to the origin serving this file. When only a
 ## Components
 
 - [Orbit 404 Page / 组件环游 404](https://leibox.pantoria.cn/ai/components/orbit-not-found.md): A 404 page that turns component previews into an orbit. Hover or focus a card to pause it, and open the component from the ring.
+- [Glass Button / 玻璃按钮](https://leibox.pantoria.cn/ai/components/liquid-glass-button.md): A clear or tinted glass button that swells under the pointer.
+- [Glass Action Button / 玻璃操作按钮](https://leibox.pantoria.cn/ai/components/liquid-glass-action-button.md): An arrow droplet melts into the button through loading and success.
+- [Glass Tabs / 玻璃分段标签](https://leibox.pantoria.cn/ai/components/liquid-glass-tabs.md): The selection travels between tabs as a magnifying glass lens.
+- [Glass Badge / 流动玻璃徽章](https://leibox.pantoria.cn/ai/components/liquid-glass-badge.md): Text flows through a glass badge and bends around its rim.
+- [Glass Slide to Confirm / 玻璃滑动确认](https://leibox.pantoria.cn/ai/components/liquid-glass-slide-to-confirm.md): Drag the glass thumb to the end to confirm a deliberate action.
+- [Glass Card / 折射玻璃卡片](https://leibox.pantoria.cn/ai/components/liquid-glass-card.md): A pane of glass holds content and refracts the backdrop at its rim.
+- [Glass Slider / 玻璃滑块](https://leibox.pantoria.cn/ai/components/liquid-glass-slider.md): A slider thumb opens into a wide lens that bends the track.
+- [Glass Switch / 玻璃开关](https://leibox.pantoria.cn/ai/components/liquid-glass-switch.md): The knob swells into clear glass as it crosses, then settles white.
+- [Glass Checkbox / 玻璃复选框](https://leibox.pantoria.cn/ai/components/liquid-glass-checkbox.md): A check draws beneath a clear glass cap that swells when pressed.
+- [Glass Select / 玻璃选择器](https://leibox.pantoria.cn/ai/components/liquid-glass-select.md): A liquid neck stretches between the select and its list, then snaps.
+- [Glass Button Group / 玻璃按钮组](https://leibox.pantoria.cn/ai/components/liquid-glass-button-group.md): Related actions share one continuous body of glass.
+- [Glass Dropdown Menu / 玻璃下拉菜单](https://leibox.pantoria.cn/ai/components/liquid-glass-dropdown-menu.md): Menu actions pour out of the glass control that opens them.
+- [Glass Popover / 玻璃气泡浮层](https://leibox.pantoria.cn/ai/components/liquid-glass-popover.md): A glass button unfolds into a small surface beside it.
+- [Glass Menu / 玻璃菜单](https://leibox.pantoria.cn/ai/components/liquid-glass-menu.md): The button grows into a full glass menu on any side.
+- [Glass Search / 玻璃搜索框](https://leibox.pantoria.cn/ai/components/liquid-glass-search.md): Search layers bud off as droplets and answer together as you type.
+- [Glass Input / 玻璃输入框](https://leibox.pantoria.cn/ai/components/liquid-glass-input.md): The clear button emerges as a droplet while the field has text.
+- [Glass Dialog / 玻璃对话框](https://leibox.pantoria.cn/ai/components/liquid-glass-dialog.md): A pane of glass rises over the page with accessible focus management.
+- [Glass Accordion / 玻璃手风琴](https://leibox.pantoria.cn/ai/components/liquid-glass-accordion.md): A glass pill springs open into a card while its neighbours make room.
+- [Glass Toast / 玻璃消息通知](https://leibox.pantoria.cn/ai/components/liquid-glass-toast.md): The page leans towards an arriving glass toast with a ripple.
+- [Glass Date Reel / 玻璃滚轮日期](https://leibox.pantoria.cn/ai/components/liquid-glass-date-reel.md): Date and time wheels glide after a flick and settle on an entry.
+- [Glass Sweep / 玻璃波浪转场](https://leibox.pantoria.cn/ai/components/liquid-glass-sweep.md): The page leans in before a wave of colour reveals its next state.
+- [Glass Theme Toggle / 昼夜光带切换](https://leibox.pantoria.cn/ai/components/liquid-glass-theme-toggle.md): The original coloured band reveals the next light or dark theme.
 - [Glass Badge Upgrade Dialog / 玻璃徽章升级弹窗](https://leibox.pantoria.cn/ai/components/glass-badge-upgrade.md): Five pearlescent 3D badges float above an upgrade dialog. Hover the action to flip the hero badge and sweep blue-pink light across the button.
 - [Brand Belief Card Deck / 品牌信念卡牌](https://leibox.pantoria.cn/ai/components/belief-card-deck.md): Pixel inkblots breathe across a circular deck. Pick a card to flip it into a question while the surrounding cards fall out of focus.
 - [Dot Working Indicator / Dot 工作状态](https://leibox.pantoria.cn/ai/components/dot-status.md): A breathing three-dot capsule stretches to reveal animated emoji, with soft blurred transitions and a 14.4-second loop.

@@ -1,4 +1,7 @@
+import { LIQUID_GLASS_IDS } from './liquid-glass-ids';
+
 export const COMPONENT_CATEGORIES = [
+  { id: "liquid-glass", label: "Liquid Glass UI", components: LIQUID_GLASS_IDS.map(id => `liquid-glass-${id}`) },
   {
     id: "controls", label: "Buttons and Inputs",
     components: ["window-shade-theme", "liquid-call-cta", "status-picker", "upload-tile", "focus-switch", "pixel-toggle", "tactile-push-button", "folded-emoji-scroll", "spider-music-player", "galaxy-effort-slider", "reasoning-effort-slider", "deep-agent-composer", "otp-verification"],
