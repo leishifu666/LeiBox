@@ -3,3 +3,6 @@
 /public/motion/multi-cursor-builder-original.html -text
 /public/motion/blister-dropdown.html -text
 /public/motion/focus-switch.html -text
+
+# Retain upstream Liquid Glass bytes so provenance hashes survive Git export.
+/src/components/liquid-glass/** -text
