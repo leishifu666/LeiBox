@@ -1,5 +1,7 @@
-import { navigationSlugs } from './navigation-ideas';
+import { INTERACTION_PREVIEWS } from './interaction-previews';
 import { LIQUID_GLASS_IDS } from './liquid-glass-ids';
+
+const navigationSlugs = INTERACTION_PREVIEWS.filter(entry => entry.slug.startsWith('nav-')).map(entry => entry.slug);
 
 export const COMPONENT_CATEGORIES = [
   { id: "liquid-glass", label: "Liquid Glass UI", components: LIQUID_GLASS_IDS.map(id => `liquid-glass-${id}`) },

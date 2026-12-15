@@ -8,7 +8,7 @@ import { motionDocLayout } from "@/lib/motion-doc-layout";
 
 const motionLayouts = Object.fromEntries(INTERACTION_COMPONENTS
   .filter(entry => entry.href.startsWith("/docs/animations/"))
-  .map(entry => [entry.href, JSON.stringify(motionDocLayout(entry))]));
+  .map(entry => [entry.slug, JSON.stringify(motionDocLayout(entry))]));
 
 export const metadata: Metadata = {
   title: "Components",
