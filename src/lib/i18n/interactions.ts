@@ -1,3 +1,4 @@
+import { navigationTranslations } from "../../data/navigation-ideas.ts";
 import { liquidGlassTranslations } from "../../data/liquid-glass.ts";
 import { glassBadgeUpgradeTranslations } from "../../data/glass-badge-upgrade.ts";
 import { librariesDevTranslations } from "../../data/libraries-dev.ts";
@@ -11,6 +12,12 @@ import { dotStatusTranslations } from "../../data/dot-status.ts";
 
 export const interactionTranslations: Record<string, string> = {
   ...liquidGlassTranslations,
+  ...navigationTranslations,
+  "Set the open state without emitting a change.": "设置开合状态，不触发回调。",
+  "Receive user-initiated menu changes.": "接收用户操作引起的开合变化。",
+  "Handle a selection in the host application.": "在宿主应用中处理选中的菜单项。",
+  "Replace demo media by name with local image or video URLs.": "按名称替换演示图片或视频的地址。",
+  "Replace link text by its original name.": "以原始名称为键替换链接文案。",
   ...glassBadgeUpgradeTranslations,
   ...beliefCardDeckTranslations,
   ...dotStatusTranslations,

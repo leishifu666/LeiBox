@@ -1,0 +1,44 @@
+.stage{color:white;background:#0d0e10}
+main>img{object-position:center 25%;filter:brightness(.88)}
+main>svg{position:absolute;top:22px;left:22px}
+main h1{left:43px;top:10%;font-size:112px;font-weight:400;line-height:.96;letter-spacing:-.064em}
+.toggle{top:19px;right:18px;font-size:7px;padding:3px;text-shadow:0 1px 3px #171718}
+.toggle>span{justify-content:flex-end;gap:5px}
+.toggle .burger{width:8.25px;margin-inline:1.875px;rotate:90deg}
+.toggle .opened svg{stroke-width:1.35;rotate:-45deg;transition:rotate .33s var(--out)}
+.open .toggle .opened svg{rotate:0deg;transition-delay:.43s}
+.open .toggle .closed{transition-delay:.15s}
+.open .toggle .opened{transition-delay:.38s}
+.triple>b,.triple:before,.triple:after{transition:scale .19s var(--out);transform-origin:left}
+.open .triple>b,.open .triple:before,.open .triple:after{scale:0 1}
+.open .triple>b{transition-delay:.07s}
+.open .triple:after{transition-delay:.14s}
+.mobile .toggle .burger{width:15px;margin-inline:.5px}
+main{transition:transform .84s var(--out)}
+.open main{transform:translateY(7%) scale(1.06)}
+nav{inset:-12% -7% 0 -7%;height:116%;background:#0d0e10;clip-path:polygon(0 0,100% 0,100% 10%,0 3%);transition:clip-path .8s cubic-bezier(.27,.7,.25,1);color:#efedef}
+.open nav{clip-path:polygon(0 0,100% 0,100% 104%,0 97%)}
+nav strong{position:absolute;left:9%;top:14%;font-size:13px;letter-spacing:-.045em;font-weight:500}
+nav em{font:italic 15px Georgia,serif}
+.reel{position:absolute;top:32.6%;left:23.2%;width:18.7%;height:42%;overflow:hidden;transform:translateY(-130%) rotate(-6deg) scale(1.3);transition:transform .94s cubic-bezier(.3,.65,.19,1)}
+.open .reel{transform:none}
+.reel img{position:absolute;inset:0;transition:opacity .52s,scale .85s var(--out)}
+.reel img:not(:first-child){opacity:0;scale:1.08}
+[data-hover="1"] .reel img:nth-child(2),[data-hover="2"] .reel img:last-child,[data-hover="3"] .reel img:last-child{opacity:1;scale:1}
+[data-hover="1"] .reel img:last-child{animation:award .44s .66s forwards}
+@keyframes award{to{opacity:1;scale:1}}
+.links,.minor{position:absolute;left:57.2%}
+.links{top:35.5%;font-size:24px;letter-spacing:-.05em;line-height:1.22;--wait:.52s;--step:.083s}
+.links button:after{content:"";position:absolute;bottom:1px;left:0;right:0;height:1px;background:currentColor;transform-origin:left;transform:scaleX(0);transition:transform .32s var(--out)}
+.links button:is(:hover,:focus-visible){opacity:1}
+.links button:is(:hover,:focus-visible):after{transform:none}
+.minor{top:62.4%;font-size:7.5px;color:#aaa;line-height:1.45;--wait:.89s}
+nav footer{bottom:9%;left:9.5%;right:9.5%;color:#bbb;font-size:7.5px}
+nav footer button:last-child{text-decoration:underline;text-underline-offset:2px}
+.mobile main h1{font-size:63px;left:15px;top:29%;text-shadow:0 1px 10px #0004}
+.mobile .toggle{font-size:12px}
+.mobile .reel{left:10%;width:32%;height:31%;top:36%}
+.mobile .links,.mobile .minor{left:49%}
+.mobile .links{font-size:32px;line-height:1.32;top:33%}
+.mobile .minor{top:auto;bottom:19%;font-size:12px;line-height:1.8}
+.mobile nav footer{font-size:11px}

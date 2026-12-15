@@ -1,0 +1,165 @@
+{
+  "slug": "nav-expanding-pill",
+  "name": {
+    "en": "Expanding Pill",
+    "zh": "胶囊展开导航"
+  },
+  "description": {
+    "en": "Open Menu inside the pill. Switch the theme while the product photos orbit the upload target.",
+    "zh": "点击胶囊内的 Menu 展开分组，月亮键切换主题，商品图围绕上传区转动。"
+  },
+  "keywords": "胶囊展开导航 导航栏 菜单 动效 navigation menu Expanding Pill fourmula.ai koppkev",
+  "docsPath": "/docs/animations/nav-expanding-pill",
+  "detailPath": "/ai/components/nav-expanding-pill.json",
+  "markdownPath": "/ai/components/nav-expanding-pill.md",
+  "previewPath": "/assets/components/nav-expanding-pill.webp",
+  "discovery": {
+    "category": "navigation",
+    "useCases": [
+      "胶囊展开导航",
+      "点击胶囊内的 Menu 展开分组，月亮键切换主题，商品图围绕上传区转动。",
+      "Open Menu inside the pill. Switch the theme while the product photos orbit the upload target."
+    ],
+    "searchTerms": [
+      "Expanding Pill",
+      "胶囊展开导航",
+      "导航栏",
+      "菜单",
+      "动效",
+      "navigation",
+      "menu",
+      "Expanding",
+      "Pill",
+      "fourmula.ai",
+      "koppkev"
+    ],
+    "visualTags": [
+      "menu",
+      "navigation",
+      "expanding-pill"
+    ],
+    "interactions": [
+      "click",
+      "touch",
+      "keyboard",
+      "open",
+      "dismiss"
+    ],
+    "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+    "designReference": "https://x.com/koppkev/status/2132780215038571005/video/8",
+    "designAuthor": "@koppkev",
+    "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/nav-expanding-pill/react.json",
+      "component": "NavExpandingPill",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { NavExpandingPill } from \"./NavExpandingPill\";\n\nexport default function App() {\n  return <NavExpandingPill />;\n}",
+      "files": [
+        "NavExpandingPill.tsx",
+        "NavExpandingPillEngine.js",
+        "motion-runtime.ts",
+        "NavExpandingPillEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/nav-expanding-pill/vue.json",
+      "component": "NavExpandingPill",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport NavExpandingPill from \"./NavExpandingPill.vue\";\n</script>\n<template><NavExpandingPill /></template>",
+      "files": [
+        "NavExpandingPill.vue",
+        "NavExpandingPillEngine.js",
+        "motion-runtime.ts",
+        "NavExpandingPillEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/nav-expanding-pill/svelte.json",
+      "component": "NavExpandingPill",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport NavExpandingPill from \"./NavExpandingPill.svelte\";\n</script>\n<NavExpandingPill />",
+      "files": [
+        "NavExpandingPill.svelte",
+        "NavExpandingPillEngine.js",
+        "motion-runtime.ts",
+        "NavExpandingPillEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/nav-expanding-pill/solid.json",
+      "component": "NavExpandingPill",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { NavExpandingPill } from \"./NavExpandingPill.solid\";\n\nexport default function App() {\n  return <NavExpandingPill />;\n}",
+      "files": [
+        "NavExpandingPill.solid.tsx",
+        "NavExpandingPillEngine.js",
+        "motion-runtime.ts",
+        "NavExpandingPillEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/nav-expanding-pill/preact.json",
+      "component": "NavExpandingPill",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { NavExpandingPill } from \"./NavExpandingPill.preact\";\n\nexport default function App() {\n  return <NavExpandingPill />;\n}",
+      "files": [
+        "NavExpandingPill.preact.tsx",
+        "NavExpandingPillEngine.js",
+        "motion-runtime.ts",
+        "NavExpandingPillEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/nav-expanding-pill/vanilla.json",
+      "component": "NavExpandingPill",
+      "dependencies": [],
+      "usage": "import { mount } from \"./NavExpandingPill\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "NavExpandingPill.ts",
+        "NavExpandingPillEngine.js",
+        "motion-runtime.ts",
+        "NavExpandingPillEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "",
+    "zh": ""
+  }
+}

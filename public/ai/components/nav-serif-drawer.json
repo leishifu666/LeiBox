@@ -1,0 +1,165 @@
+{
+  "slug": "nav-serif-drawer",
+  "name": {
+    "en": "Serif Drawer",
+    "zh": "衬线侧抽屉"
+  },
+  "description": {
+    "en": "Open the left drawer to bring the serif links into focus over a blurred hillside.",
+    "zh": "点击左上角菜单，山景逐渐失焦，衬线字链接依次显现。"
+  },
+  "keywords": "衬线侧抽屉 导航栏 菜单 动效 navigation menu Serif Drawer brunellocucinelli.com koppkev",
+  "docsPath": "/docs/animations/nav-serif-drawer",
+  "detailPath": "/ai/components/nav-serif-drawer.json",
+  "markdownPath": "/ai/components/nav-serif-drawer.md",
+  "previewPath": "/assets/components/nav-serif-drawer.webp",
+  "discovery": {
+    "category": "navigation",
+    "useCases": [
+      "衬线侧抽屉",
+      "点击左上角菜单，山景逐渐失焦，衬线字链接依次显现。",
+      "Open the left drawer to bring the serif links into focus over a blurred hillside."
+    ],
+    "searchTerms": [
+      "Serif Drawer",
+      "衬线侧抽屉",
+      "导航栏",
+      "菜单",
+      "动效",
+      "navigation",
+      "menu",
+      "Serif",
+      "Drawer",
+      "brunellocucinelli.com",
+      "koppkev"
+    ],
+    "visualTags": [
+      "menu",
+      "navigation",
+      "serif-drawer"
+    ],
+    "interactions": [
+      "click",
+      "touch",
+      "keyboard",
+      "open",
+      "dismiss"
+    ],
+    "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+    "designReference": "https://x.com/koppkev/status/2132780215038571005/video/6",
+    "designAuthor": "@koppkev",
+    "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/nav-serif-drawer/react.json",
+      "component": "NavSerifDrawer",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { NavSerifDrawer } from \"./NavSerifDrawer\";\n\nexport default function App() {\n  return <NavSerifDrawer />;\n}",
+      "files": [
+        "NavSerifDrawer.tsx",
+        "NavSerifDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavSerifDrawerEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/nav-serif-drawer/vue.json",
+      "component": "NavSerifDrawer",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport NavSerifDrawer from \"./NavSerifDrawer.vue\";\n</script>\n<template><NavSerifDrawer /></template>",
+      "files": [
+        "NavSerifDrawer.vue",
+        "NavSerifDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavSerifDrawerEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/nav-serif-drawer/svelte.json",
+      "component": "NavSerifDrawer",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport NavSerifDrawer from \"./NavSerifDrawer.svelte\";\n</script>\n<NavSerifDrawer />",
+      "files": [
+        "NavSerifDrawer.svelte",
+        "NavSerifDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavSerifDrawerEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/nav-serif-drawer/solid.json",
+      "component": "NavSerifDrawer",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { NavSerifDrawer } from \"./NavSerifDrawer.solid\";\n\nexport default function App() {\n  return <NavSerifDrawer />;\n}",
+      "files": [
+        "NavSerifDrawer.solid.tsx",
+        "NavSerifDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavSerifDrawerEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/nav-serif-drawer/preact.json",
+      "component": "NavSerifDrawer",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { NavSerifDrawer } from \"./NavSerifDrawer.preact\";\n\nexport default function App() {\n  return <NavSerifDrawer />;\n}",
+      "files": [
+        "NavSerifDrawer.preact.tsx",
+        "NavSerifDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavSerifDrawerEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/nav-serif-drawer/vanilla.json",
+      "component": "NavSerifDrawer",
+      "dependencies": [],
+      "usage": "import { mount } from \"./NavSerifDrawer\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "NavSerifDrawer.ts",
+        "NavSerifDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavSerifDrawerEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "",
+    "zh": ""
+  }
+}

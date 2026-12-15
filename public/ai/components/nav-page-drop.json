@@ -1,0 +1,165 @@
+{
+  "slug": "nav-page-drop",
+  "name": {
+    "en": "Page Drop",
+    "zh": "整页下沉导航"
+  },
+  "description": {
+    "en": "Choose Our Selection to drop the page below four property cards. Click the miniature page to return.",
+    "zh": "点击 Our Selection，下沉的页面露出四张房产卡，点击缩小的页面返回。"
+  },
+  "keywords": "整页下沉导航 导航栏 菜单 动效 navigation menu Page Drop realevate.agency koppkev",
+  "docsPath": "/docs/animations/nav-page-drop",
+  "detailPath": "/ai/components/nav-page-drop.json",
+  "markdownPath": "/ai/components/nav-page-drop.md",
+  "previewPath": "/assets/components/nav-page-drop.webp",
+  "discovery": {
+    "category": "navigation",
+    "useCases": [
+      "整页下沉导航",
+      "点击 Our Selection，下沉的页面露出四张房产卡，点击缩小的页面返回。",
+      "Choose Our Selection to drop the page below four property cards. Click the miniature page to return."
+    ],
+    "searchTerms": [
+      "Page Drop",
+      "整页下沉导航",
+      "导航栏",
+      "菜单",
+      "动效",
+      "navigation",
+      "menu",
+      "Page",
+      "Drop",
+      "realevate.agency",
+      "koppkev"
+    ],
+    "visualTags": [
+      "menu",
+      "navigation",
+      "page-drop"
+    ],
+    "interactions": [
+      "click",
+      "touch",
+      "keyboard",
+      "open",
+      "dismiss"
+    ],
+    "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+    "designReference": "https://x.com/koppkev/status/2132780215038571005/video/9",
+    "designAuthor": "@koppkev",
+    "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/nav-page-drop/react.json",
+      "component": "NavPageDrop",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { NavPageDrop } from \"./NavPageDrop\";\n\nexport default function App() {\n  return <NavPageDrop />;\n}",
+      "files": [
+        "NavPageDrop.tsx",
+        "NavPageDropEngine.js",
+        "motion-runtime.ts",
+        "NavPageDropEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/nav-page-drop/vue.json",
+      "component": "NavPageDrop",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport NavPageDrop from \"./NavPageDrop.vue\";\n</script>\n<template><NavPageDrop /></template>",
+      "files": [
+        "NavPageDrop.vue",
+        "NavPageDropEngine.js",
+        "motion-runtime.ts",
+        "NavPageDropEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/nav-page-drop/svelte.json",
+      "component": "NavPageDrop",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport NavPageDrop from \"./NavPageDrop.svelte\";\n</script>\n<NavPageDrop />",
+      "files": [
+        "NavPageDrop.svelte",
+        "NavPageDropEngine.js",
+        "motion-runtime.ts",
+        "NavPageDropEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/nav-page-drop/solid.json",
+      "component": "NavPageDrop",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { NavPageDrop } from \"./NavPageDrop.solid\";\n\nexport default function App() {\n  return <NavPageDrop />;\n}",
+      "files": [
+        "NavPageDrop.solid.tsx",
+        "NavPageDropEngine.js",
+        "motion-runtime.ts",
+        "NavPageDropEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/nav-page-drop/preact.json",
+      "component": "NavPageDrop",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { NavPageDrop } from \"./NavPageDrop.preact\";\n\nexport default function App() {\n  return <NavPageDrop />;\n}",
+      "files": [
+        "NavPageDrop.preact.tsx",
+        "NavPageDropEngine.js",
+        "motion-runtime.ts",
+        "NavPageDropEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/nav-page-drop/vanilla.json",
+      "component": "NavPageDrop",
+      "dependencies": [],
+      "usage": "import { mount } from \"./NavPageDrop\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "NavPageDrop.ts",
+        "NavPageDropEngine.js",
+        "motion-runtime.ts",
+        "NavPageDropEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "",
+    "zh": ""
+  }
+}

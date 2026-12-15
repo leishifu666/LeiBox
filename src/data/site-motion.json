@@ -111,6 +111,56 @@
       "previewUrl": "/assets/motion/liquid-glass-theme-toggle-c1f4a265ae0827201c080168.html",
       "viewportPlayback": true
     },
+    "nav-morphing-menu": {
+      "documentUrl": "/assets/motion/nav-morphing-menu-eb7910253d1cccc235d06616.html",
+      "previewUrl": "/assets/motion/nav-morphing-menu-eb7910253d1cccc235d06616.html",
+      "viewportPlayback": true
+    },
+    "nav-bouncy-bar": {
+      "documentUrl": "/assets/motion/nav-bouncy-bar-fcfb8cf7214693ee858d9510.html",
+      "previewUrl": "/assets/motion/nav-bouncy-bar-fcfb8cf7214693ee858d9510.html",
+      "viewportPlayback": true
+    },
+    "nav-layered-drawer": {
+      "documentUrl": "/assets/motion/nav-layered-drawer-9369b84ca854f2e8610fbd9a.html",
+      "previewUrl": "/assets/motion/nav-layered-drawer-9369b84ca854f2e8610fbd9a.html",
+      "viewportPlayback": true
+    },
+    "nav-side-push": {
+      "documentUrl": "/assets/motion/nav-side-push-db13a70117679580c61b3c74.html",
+      "previewUrl": "/assets/motion/nav-side-push-db13a70117679580c61b3c74.html",
+      "viewportPlayback": true
+    },
+    "nav-bottom-bar": {
+      "documentUrl": "/assets/motion/nav-bottom-bar-9da0aa0d5d442e1264bee681.html",
+      "previewUrl": "/assets/motion/nav-bottom-bar-9da0aa0d5d442e1264bee681.html",
+      "viewportPlayback": true
+    },
+    "nav-serif-drawer": {
+      "documentUrl": "/assets/motion/nav-serif-drawer-8a3bd82aa42f1b7bbcbae66d.html",
+      "previewUrl": "/assets/motion/nav-serif-drawer-8a3bd82aa42f1b7bbcbae66d.html",
+      "viewportPlayback": true
+    },
+    "nav-diagonal-slide": {
+      "documentUrl": "/assets/motion/nav-diagonal-slide-587af971b86ef6792f06261e.html",
+      "previewUrl": "/assets/motion/nav-diagonal-slide-587af971b86ef6792f06261e.html",
+      "viewportPlayback": true
+    },
+    "nav-expanding-pill": {
+      "documentUrl": "/assets/motion/nav-expanding-pill-e0ea29c08d15771c0c8603e6.html",
+      "previewUrl": "/assets/motion/nav-expanding-pill-e0ea29c08d15771c0c8603e6.html",
+      "viewportPlayback": true
+    },
+    "nav-page-drop": {
+      "documentUrl": "/assets/motion/nav-page-drop-4827fcfa718ce5f9e4f1577d.html",
+      "previewUrl": "/assets/motion/nav-page-drop-4827fcfa718ce5f9e4f1577d.html",
+      "viewportPlayback": true
+    },
+    "nav-push-down-drawer": {
+      "documentUrl": "/assets/motion/nav-push-down-drawer-c5f584df398d77b311f7954b.html",
+      "previewUrl": "/assets/motion/nav-push-down-drawer-c5f584df398d77b311f7954b.html",
+      "viewportPlayback": true
+    },
     "glass-badge-upgrade": {
       "documentUrl": "/assets/motion/glass-badge-upgrade-e25593f36e142c12ccfce1cf.html",
       "previewUrl": "/assets/motion/glass-badge-upgrade-e25593f36e142c12ccfce1cf.html",

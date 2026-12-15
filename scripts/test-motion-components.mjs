@@ -70,7 +70,13 @@ const filters=process.argv.slice(2);
 const frameworkFilters=filters.filter(value=>manifest.frameworks.some(f=>f.id===value));
 const slugFilters=filters.filter(value=>!frameworkFilters.includes(value));
 const selected=manifest.items.filter(item=>(!slugFilters.length||slugFilters.includes(item.slug))&&(!frameworkFilters.length||frameworkFilters.includes(item.framework)));
-assert.equal(manifest.items.length,new Set(manifest.items.map(x=>x.slug)).size*6);
+// A targeted run checks every expected adapter of the requested slugs, independent of single-framework collections.
+if (slugFilters.length) {
+ for (const slug of slugFilters) {
+  const expected = frameworkFilters.length ? frameworkFilters : manifest.frameworks.map(f=>f.id);
+  assert.deepEqual(selected.filter(item=>item.slug===slug).map(item=>item.framework).sort(), [...expected].sort(), slug);
+ }
+} else assert.equal(manifest.items.length,new Set(manifest.items.map(x=>x.slug)).size*6);
 const plugin={name:'framework-components',setup(build){
  build.onResolve({filter:/^motion:svelte-app$/},()=>({path:'app',namespace:'motion-svelte'}));
  build.onLoad({filter:/.*/,namespace:'motion-svelte'},()=>{
@@ -571,6 +577,24 @@ try{
   }
   await page.evaluate(()=>window.__update({height:620}));await page.waitForFunction(()=>document.querySelector('#demo').querySelector('[data-motion-surface]').style.getPropertyValue('--motion-height')==='620px');
   await page.evaluate(()=>window.__mount('second'));await page.locator('#second [data-motion-surface]').waitFor();assert.equal(await page.locator('[data-motion-surface]').count(),2);
+  if (item.slug.startsWith('nav-')) {
+    const toggle = page.locator('#demo .toggle');
+    await page.evaluate(() => {
+      window.menuEvents = [];
+      window.__update({
+        open: true, reducedMotion: true,
+        onOpenChange: value => window.menuEvents.push(value),
+        onNavigate: label => window.menuEvents.push(label),
+      });
+    });
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#second .toggle')).toHaveAttribute('aria-expanded', 'false');
+    const button = page.locator('#demo nav [data-action]').nth(1);
+    const name = await button.getAttribute('data-action');
+    await button.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    assert.deepEqual(await page.evaluate(() => window.menuEvents), [false, name]);
+  }
   if (item.slug === 'status-picker') {
    await page.evaluate(() => window.__update({ status:'dnd', open:true }));
    await expect(page.locator('#demo #pickerShell')).toHaveAttribute('data-status','dnd');

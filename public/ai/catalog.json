@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "LeiBox UI collection metadata",
-  "revision": "a1be344b259896e1e14db4d449255d090bc6d9a8d8255a996ead3c21b1e59b12",
+  "revision": "70278bbd3bc0326ae7eeb6776a2d5dd6ecd7e38e53ee298a89a8f652abecba1c",
   "siteOrigin": "https://leibox.pantoria.cn",
   "links": {
     "searchIndex": "/ai/search-index.json",
@@ -1493,6 +1493,766 @@
         "designAuthor": "Bilal Abdullah Gürşen",
         "upstreamSource": "https://github.com/bilalgursen/liquid-glass",
         "license": "MIT · Copyright (c) 2026 Bilal Abdullah Gürşen. Original license included in every source package."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "nav-morphing-menu",
+      "name": {
+        "en": "Morphing Menu",
+        "zh": "双栏变形菜单"
+      },
+      "description": {
+        "en": "The two dots expand into a menu. Point to Leathers to reveal the second panel.",
+        "zh": "点击右上角的双点，悬停或点按 Leathers 展开左侧图文栏。"
+      },
+      "keywords": "双栏变形菜单 导航栏 菜单 动效 navigation menu Morphing Menu primeasialeather.com koppkev",
+      "docsPath": "/docs/animations/nav-morphing-menu",
+      "detailPath": "/ai/components/nav-morphing-menu.json",
+      "markdownPath": "/ai/components/nav-morphing-menu.md",
+      "previewPath": "/assets/components/nav-morphing-menu.webp",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "双栏变形菜单",
+          "点击右上角的双点，悬停或点按 Leathers 展开左侧图文栏。",
+          "The two dots expand into a menu. Point to Leathers to reveal the second panel."
+        ],
+        "searchTerms": [
+          "Morphing Menu",
+          "双栏变形菜单",
+          "导航栏",
+          "菜单",
+          "动效",
+          "navigation",
+          "menu",
+          "Morphing",
+          "Menu",
+          "primeasialeather.com",
+          "koppkev"
+        ],
+        "visualTags": [
+          "menu",
+          "navigation",
+          "morphing-menu"
+        ],
+        "interactions": [
+          "click",
+          "touch",
+          "keyboard",
+          "open",
+          "dismiss"
+        ],
+        "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+        "designReference": "https://x.com/koppkev/status/2132780215038571005/video/1",
+        "designAuthor": "@koppkev",
+        "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "nav-bouncy-bar",
+      "name": {
+        "en": "Bouncy Bar",
+        "zh": "回弹导航条"
+      },
+      "description": {
+        "en": "Open the centered bar to reveal five links and a story preview with a soft bounce.",
+        "zh": "点击顶部居中的菜单键，导航条回弹展开，露出五个链接与故事预览。"
+      },
+      "keywords": "回弹导航条 导航栏 菜单 动效 navigation menu Bouncy Bar sunday.ai koppkev",
+      "docsPath": "/docs/animations/nav-bouncy-bar",
+      "detailPath": "/ai/components/nav-bouncy-bar.json",
+      "markdownPath": "/ai/components/nav-bouncy-bar.md",
+      "previewPath": "/assets/components/nav-bouncy-bar.webp",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "回弹导航条",
+          "点击顶部居中的菜单键，导航条回弹展开，露出五个链接与故事预览。",
+          "Open the centered bar to reveal five links and a story preview with a soft bounce."
+        ],
+        "searchTerms": [
+          "Bouncy Bar",
+          "回弹导航条",
+          "导航栏",
+          "菜单",
+          "动效",
+          "navigation",
+          "menu",
+          "Bouncy",
+          "Bar",
+          "sunday.ai",
+          "koppkev"
+        ],
+        "visualTags": [
+          "menu",
+          "navigation",
+          "bouncy-bar"
+        ],
+        "interactions": [
+          "click",
+          "touch",
+          "keyboard",
+          "open",
+          "dismiss"
+        ],
+        "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+        "designReference": "https://x.com/koppkev/status/2132780215038571005/video/2",
+        "designAuthor": "@koppkev",
+        "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "nav-layered-drawer",
+      "name": {
+        "en": "Layered Drawer",
+        "zh": "叠色下拉导航"
+      },
+      "description": {
+        "en": "Open the cream bar to send bands of color down over the aircraft.",
+        "zh": "点按左上角，色带从导航条下方依次落下，展开蓝色菜单。"
+      },
+      "keywords": "叠色下拉导航 导航栏 菜单 动效 navigation menu Layered Drawer jobyaviation.com koppkev",
+      "docsPath": "/docs/animations/nav-layered-drawer",
+      "detailPath": "/ai/components/nav-layered-drawer.json",
+      "markdownPath": "/ai/components/nav-layered-drawer.md",
+      "previewPath": "/assets/components/nav-layered-drawer.webp",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "叠色下拉导航",
+          "点按左上角，色带从导航条下方依次落下，展开蓝色菜单。",
+          "Open the cream bar to send bands of color down over the aircraft."
+        ],
+        "searchTerms": [
+          "Layered Drawer",
+          "叠色下拉导航",
+          "导航栏",
+          "菜单",
+          "动效",
+          "navigation",
+          "menu",
+          "Layered",
+          "Drawer",
+          "jobyaviation.com",
+          "koppkev"
+        ],
+        "visualTags": [
+          "menu",
+          "navigation",
+          "layered-drawer"
+        ],
+        "interactions": [
+          "click",
+          "touch",
+          "keyboard",
+          "open",
+          "dismiss"
+        ],
+        "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+        "designReference": "https://x.com/koppkev/status/2132780215038571005/video/3",
+        "designAuthor": "@koppkev",
+        "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "nav-side-push",
+      "name": {
+        "en": "Side Push",
+        "zh": "侧推导航"
+      },
+      "description": {
+        "en": "Menu pushes the coastline aside. Move through the links to shift the lime marker.",
+        "zh": "点击 Menu 将海岸推向左侧，在各链接之间移动以切换荧光标记。"
+      },
+      "keywords": "侧推导航 导航栏 菜单 动效 navigation menu Side Push inversa.com koppkev",
+      "docsPath": "/docs/animations/nav-side-push",
+      "detailPath": "/ai/components/nav-side-push.json",
+      "markdownPath": "/ai/components/nav-side-push.md",
+      "previewPath": "/assets/components/nav-side-push.webp",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "侧推导航",
+          "点击 Menu 将海岸推向左侧，在各链接之间移动以切换荧光标记。",
+          "Menu pushes the coastline aside. Move through the links to shift the lime marker."
+        ],
+        "searchTerms": [
+          "Side Push",
+          "侧推导航",
+          "导航栏",
+          "菜单",
+          "动效",
+          "navigation",
+          "menu",
+          "Side",
+          "Push",
+          "inversa.com",
+          "koppkev"
+        ],
+        "visualTags": [
+          "menu",
+          "navigation",
+          "side-push"
+        ],
+        "interactions": [
+          "click",
+          "touch",
+          "keyboard",
+          "open",
+          "dismiss"
+        ],
+        "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+        "designReference": "https://x.com/koppkev/status/2132780215038571005/video/4",
+        "designAuthor": "@koppkev",
+        "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "nav-bottom-bar",
+      "name": {
+        "en": "Bottom Bar",
+        "zh": "底部伸展菜单"
+      },
+      "description": {
+        "en": "Tap the left end of the floating bar to stretch it into a compact menu.",
+        "zh": "点击悬浮底栏左端，展开分组菜单，点击下方叉号收起。"
+      },
+      "keywords": "底部伸展菜单 导航栏 菜单 动效 navigation menu Bottom Bar flowty.co koppkev",
+      "docsPath": "/docs/animations/nav-bottom-bar",
+      "detailPath": "/ai/components/nav-bottom-bar.json",
+      "markdownPath": "/ai/components/nav-bottom-bar.md",
+      "previewPath": "/assets/components/nav-bottom-bar.webp",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "底部伸展菜单",
+          "点击悬浮底栏左端，展开分组菜单，点击下方叉号收起。",
+          "Tap the left end of the floating bar to stretch it into a compact menu."
+        ],
+        "searchTerms": [
+          "Bottom Bar",
+          "底部伸展菜单",
+          "导航栏",
+          "菜单",
+          "动效",
+          "navigation",
+          "menu",
+          "Bottom",
+          "Bar",
+          "flowty.co",
+          "koppkev"
+        ],
+        "visualTags": [
+          "menu",
+          "navigation",
+          "bottom-bar"
+        ],
+        "interactions": [
+          "click",
+          "touch",
+          "keyboard",
+          "open",
+          "dismiss"
+        ],
+        "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+        "designReference": "https://x.com/koppkev/status/2132780215038571005/video/5",
+        "designAuthor": "@koppkev",
+        "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "nav-serif-drawer",
+      "name": {
+        "en": "Serif Drawer",
+        "zh": "衬线侧抽屉"
+      },
+      "description": {
+        "en": "Open the left drawer to bring the serif links into focus over a blurred hillside.",
+        "zh": "点击左上角菜单，山景逐渐失焦，衬线字链接依次显现。"
+      },
+      "keywords": "衬线侧抽屉 导航栏 菜单 动效 navigation menu Serif Drawer brunellocucinelli.com koppkev",
+      "docsPath": "/docs/animations/nav-serif-drawer",
+      "detailPath": "/ai/components/nav-serif-drawer.json",
+      "markdownPath": "/ai/components/nav-serif-drawer.md",
+      "previewPath": "/assets/components/nav-serif-drawer.webp",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "衬线侧抽屉",
+          "点击左上角菜单，山景逐渐失焦，衬线字链接依次显现。",
+          "Open the left drawer to bring the serif links into focus over a blurred hillside."
+        ],
+        "searchTerms": [
+          "Serif Drawer",
+          "衬线侧抽屉",
+          "导航栏",
+          "菜单",
+          "动效",
+          "navigation",
+          "menu",
+          "Serif",
+          "Drawer",
+          "brunellocucinelli.com",
+          "koppkev"
+        ],
+        "visualTags": [
+          "menu",
+          "navigation",
+          "serif-drawer"
+        ],
+        "interactions": [
+          "click",
+          "touch",
+          "keyboard",
+          "open",
+          "dismiss"
+        ],
+        "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+        "designReference": "https://x.com/koppkev/status/2132780215038571005/video/6",
+        "designAuthor": "@koppkev",
+        "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "nav-diagonal-slide",
+      "name": {
+        "en": "Diagonal Slide",
+        "zh": "斜切导航"
+      },
+      "description": {
+        "en": "Slide the dark menu over the page and hover Studio to change the portrait.",
+        "zh": "点按 Menu 让深色菜单斜切入场，悬停 Studio 切换左侧影像。"
+      },
+      "keywords": "斜切导航 导航栏 菜单 动效 navigation menu Diagonal Slide exoape.com koppkev",
+      "docsPath": "/docs/animations/nav-diagonal-slide",
+      "detailPath": "/ai/components/nav-diagonal-slide.json",
+      "markdownPath": "/ai/components/nav-diagonal-slide.md",
+      "previewPath": "/assets/components/nav-diagonal-slide.webp",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "斜切导航",
+          "点按 Menu 让深色菜单斜切入场，悬停 Studio 切换左侧影像。",
+          "Slide the dark menu over the page and hover Studio to change the portrait."
+        ],
+        "searchTerms": [
+          "Diagonal Slide",
+          "斜切导航",
+          "导航栏",
+          "菜单",
+          "动效",
+          "navigation",
+          "menu",
+          "Diagonal",
+          "Slide",
+          "exoape.com",
+          "koppkev"
+        ],
+        "visualTags": [
+          "menu",
+          "navigation",
+          "diagonal-slide"
+        ],
+        "interactions": [
+          "click",
+          "touch",
+          "keyboard",
+          "open",
+          "dismiss"
+        ],
+        "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+        "designReference": "https://x.com/koppkev/status/2132780215038571005/video/7",
+        "designAuthor": "@koppkev",
+        "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "nav-expanding-pill",
+      "name": {
+        "en": "Expanding Pill",
+        "zh": "胶囊展开导航"
+      },
+      "description": {
+        "en": "Open Menu inside the pill. Switch the theme while the product photos orbit the upload target.",
+        "zh": "点击胶囊内的 Menu 展开分组，月亮键切换主题，商品图围绕上传区转动。"
+      },
+      "keywords": "胶囊展开导航 导航栏 菜单 动效 navigation menu Expanding Pill fourmula.ai koppkev",
+      "docsPath": "/docs/animations/nav-expanding-pill",
+      "detailPath": "/ai/components/nav-expanding-pill.json",
+      "markdownPath": "/ai/components/nav-expanding-pill.md",
+      "previewPath": "/assets/components/nav-expanding-pill.webp",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "胶囊展开导航",
+          "点击胶囊内的 Menu 展开分组，月亮键切换主题，商品图围绕上传区转动。",
+          "Open Menu inside the pill. Switch the theme while the product photos orbit the upload target."
+        ],
+        "searchTerms": [
+          "Expanding Pill",
+          "胶囊展开导航",
+          "导航栏",
+          "菜单",
+          "动效",
+          "navigation",
+          "menu",
+          "Expanding",
+          "Pill",
+          "fourmula.ai",
+          "koppkev"
+        ],
+        "visualTags": [
+          "menu",
+          "navigation",
+          "expanding-pill"
+        ],
+        "interactions": [
+          "click",
+          "touch",
+          "keyboard",
+          "open",
+          "dismiss"
+        ],
+        "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+        "designReference": "https://x.com/koppkev/status/2132780215038571005/video/8",
+        "designAuthor": "@koppkev",
+        "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "nav-page-drop",
+      "name": {
+        "en": "Page Drop",
+        "zh": "整页下沉导航"
+      },
+      "description": {
+        "en": "Choose Our Selection to drop the page below four property cards. Click the miniature page to return.",
+        "zh": "点击 Our Selection，下沉的页面露出四张房产卡，点击缩小的页面返回。"
+      },
+      "keywords": "整页下沉导航 导航栏 菜单 动效 navigation menu Page Drop realevate.agency koppkev",
+      "docsPath": "/docs/animations/nav-page-drop",
+      "detailPath": "/ai/components/nav-page-drop.json",
+      "markdownPath": "/ai/components/nav-page-drop.md",
+      "previewPath": "/assets/components/nav-page-drop.webp",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "整页下沉导航",
+          "点击 Our Selection，下沉的页面露出四张房产卡，点击缩小的页面返回。",
+          "Choose Our Selection to drop the page below four property cards. Click the miniature page to return."
+        ],
+        "searchTerms": [
+          "Page Drop",
+          "整页下沉导航",
+          "导航栏",
+          "菜单",
+          "动效",
+          "navigation",
+          "menu",
+          "Page",
+          "Drop",
+          "realevate.agency",
+          "koppkev"
+        ],
+        "visualTags": [
+          "menu",
+          "navigation",
+          "page-drop"
+        ],
+        "interactions": [
+          "click",
+          "touch",
+          "keyboard",
+          "open",
+          "dismiss"
+        ],
+        "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+        "designReference": "https://x.com/koppkev/status/2132780215038571005/video/9",
+        "designAuthor": "@koppkev",
+        "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "nav-push-down-drawer",
+      "name": {
+        "en": "Push-down Drawer",
+        "zh": "下推式抽屉"
+      },
+      "description": {
+        "en": "Open the orange menu button to push the mine scene below three columns of links.",
+        "zh": "点击右上角按钮，矿区画面下移，露出三列导航和语言切换。"
+      },
+      "keywords": "下推式抽屉 导航栏 菜单 动效 navigation menu Push-down Drawer cominvi.com.mx koppkev",
+      "docsPath": "/docs/animations/nav-push-down-drawer",
+      "detailPath": "/ai/components/nav-push-down-drawer.json",
+      "markdownPath": "/ai/components/nav-push-down-drawer.md",
+      "previewPath": "/assets/components/nav-push-down-drawer.webp",
+      "discovery": {
+        "category": "navigation",
+        "useCases": [
+          "下推式抽屉",
+          "点击右上角按钮，矿区画面下移，露出三列导航和语言切换。",
+          "Open the orange menu button to push the mine scene below three columns of links."
+        ],
+        "searchTerms": [
+          "Push-down Drawer",
+          "下推式抽屉",
+          "导航栏",
+          "菜单",
+          "动效",
+          "navigation",
+          "menu",
+          "Push-down",
+          "Drawer",
+          "cominvi.com.mx",
+          "koppkev"
+        ],
+        "visualTags": [
+          "menu",
+          "navigation",
+          "push-down-drawer"
+        ],
+        "interactions": [
+          "click",
+          "touch",
+          "keyboard",
+          "open",
+          "dismiss"
+        ],
+        "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+        "designReference": "https://x.com/koppkev/status/2132780215038571005/video/10",
+        "designAuthor": "@koppkev",
+        "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
       },
       "distribution": {
         "canRedistributeSource": true,

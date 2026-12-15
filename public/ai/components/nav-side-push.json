@@ -1,0 +1,165 @@
+{
+  "slug": "nav-side-push",
+  "name": {
+    "en": "Side Push",
+    "zh": "侧推导航"
+  },
+  "description": {
+    "en": "Menu pushes the coastline aside. Move through the links to shift the lime marker.",
+    "zh": "点击 Menu 将海岸推向左侧，在各链接之间移动以切换荧光标记。"
+  },
+  "keywords": "侧推导航 导航栏 菜单 动效 navigation menu Side Push inversa.com koppkev",
+  "docsPath": "/docs/animations/nav-side-push",
+  "detailPath": "/ai/components/nav-side-push.json",
+  "markdownPath": "/ai/components/nav-side-push.md",
+  "previewPath": "/assets/components/nav-side-push.webp",
+  "discovery": {
+    "category": "navigation",
+    "useCases": [
+      "侧推导航",
+      "点击 Menu 将海岸推向左侧，在各链接之间移动以切换荧光标记。",
+      "Menu pushes the coastline aside. Move through the links to shift the lime marker."
+    ],
+    "searchTerms": [
+      "Side Push",
+      "侧推导航",
+      "导航栏",
+      "菜单",
+      "动效",
+      "navigation",
+      "menu",
+      "Side",
+      "Push",
+      "inversa.com",
+      "koppkev"
+    ],
+    "visualTags": [
+      "menu",
+      "navigation",
+      "side-push"
+    ],
+    "interactions": [
+      "click",
+      "touch",
+      "keyboard",
+      "open",
+      "dismiss"
+    ],
+    "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+    "designReference": "https://x.com/koppkev/status/2132780215038571005/video/4",
+    "designAuthor": "@koppkev",
+    "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/nav-side-push/react.json",
+      "component": "NavSidePush",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { NavSidePush } from \"./NavSidePush\";\n\nexport default function App() {\n  return <NavSidePush />;\n}",
+      "files": [
+        "NavSidePush.tsx",
+        "NavSidePushEngine.js",
+        "motion-runtime.ts",
+        "NavSidePushEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/nav-side-push/vue.json",
+      "component": "NavSidePush",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport NavSidePush from \"./NavSidePush.vue\";\n</script>\n<template><NavSidePush /></template>",
+      "files": [
+        "NavSidePush.vue",
+        "NavSidePushEngine.js",
+        "motion-runtime.ts",
+        "NavSidePushEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/nav-side-push/svelte.json",
+      "component": "NavSidePush",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport NavSidePush from \"./NavSidePush.svelte\";\n</script>\n<NavSidePush />",
+      "files": [
+        "NavSidePush.svelte",
+        "NavSidePushEngine.js",
+        "motion-runtime.ts",
+        "NavSidePushEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/nav-side-push/solid.json",
+      "component": "NavSidePush",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { NavSidePush } from \"./NavSidePush.solid\";\n\nexport default function App() {\n  return <NavSidePush />;\n}",
+      "files": [
+        "NavSidePush.solid.tsx",
+        "NavSidePushEngine.js",
+        "motion-runtime.ts",
+        "NavSidePushEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/nav-side-push/preact.json",
+      "component": "NavSidePush",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { NavSidePush } from \"./NavSidePush.preact\";\n\nexport default function App() {\n  return <NavSidePush />;\n}",
+      "files": [
+        "NavSidePush.preact.tsx",
+        "NavSidePushEngine.js",
+        "motion-runtime.ts",
+        "NavSidePushEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/nav-side-push/vanilla.json",
+      "component": "NavSidePush",
+      "dependencies": [],
+      "usage": "import { mount } from \"./NavSidePush\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "NavSidePush.ts",
+        "NavSidePushEngine.js",
+        "motion-runtime.ts",
+        "NavSidePushEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "",
+    "zh": ""
+  }
+}

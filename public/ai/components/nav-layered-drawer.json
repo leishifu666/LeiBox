@@ -1,0 +1,165 @@
+{
+  "slug": "nav-layered-drawer",
+  "name": {
+    "en": "Layered Drawer",
+    "zh": "叠色下拉导航"
+  },
+  "description": {
+    "en": "Open the cream bar to send bands of color down over the aircraft.",
+    "zh": "点按左上角，色带从导航条下方依次落下，展开蓝色菜单。"
+  },
+  "keywords": "叠色下拉导航 导航栏 菜单 动效 navigation menu Layered Drawer jobyaviation.com koppkev",
+  "docsPath": "/docs/animations/nav-layered-drawer",
+  "detailPath": "/ai/components/nav-layered-drawer.json",
+  "markdownPath": "/ai/components/nav-layered-drawer.md",
+  "previewPath": "/assets/components/nav-layered-drawer.webp",
+  "discovery": {
+    "category": "navigation",
+    "useCases": [
+      "叠色下拉导航",
+      "点按左上角，色带从导航条下方依次落下，展开蓝色菜单。",
+      "Open the cream bar to send bands of color down over the aircraft."
+    ],
+    "searchTerms": [
+      "Layered Drawer",
+      "叠色下拉导航",
+      "导航栏",
+      "菜单",
+      "动效",
+      "navigation",
+      "menu",
+      "Layered",
+      "Drawer",
+      "jobyaviation.com",
+      "koppkev"
+    ],
+    "visualTags": [
+      "menu",
+      "navigation",
+      "layered-drawer"
+    ],
+    "interactions": [
+      "click",
+      "touch",
+      "keyboard",
+      "open",
+      "dismiss"
+    ],
+    "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+    "designReference": "https://x.com/koppkev/status/2132780215038571005/video/3",
+    "designAuthor": "@koppkev",
+    "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/nav-layered-drawer/react.json",
+      "component": "NavLayeredDrawer",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { NavLayeredDrawer } from \"./NavLayeredDrawer\";\n\nexport default function App() {\n  return <NavLayeredDrawer />;\n}",
+      "files": [
+        "NavLayeredDrawer.tsx",
+        "NavLayeredDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavLayeredDrawerEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/nav-layered-drawer/vue.json",
+      "component": "NavLayeredDrawer",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport NavLayeredDrawer from \"./NavLayeredDrawer.vue\";\n</script>\n<template><NavLayeredDrawer /></template>",
+      "files": [
+        "NavLayeredDrawer.vue",
+        "NavLayeredDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavLayeredDrawerEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/nav-layered-drawer/svelte.json",
+      "component": "NavLayeredDrawer",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport NavLayeredDrawer from \"./NavLayeredDrawer.svelte\";\n</script>\n<NavLayeredDrawer />",
+      "files": [
+        "NavLayeredDrawer.svelte",
+        "NavLayeredDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavLayeredDrawerEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/nav-layered-drawer/solid.json",
+      "component": "NavLayeredDrawer",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { NavLayeredDrawer } from \"./NavLayeredDrawer.solid\";\n\nexport default function App() {\n  return <NavLayeredDrawer />;\n}",
+      "files": [
+        "NavLayeredDrawer.solid.tsx",
+        "NavLayeredDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavLayeredDrawerEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/nav-layered-drawer/preact.json",
+      "component": "NavLayeredDrawer",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { NavLayeredDrawer } from \"./NavLayeredDrawer.preact\";\n\nexport default function App() {\n  return <NavLayeredDrawer />;\n}",
+      "files": [
+        "NavLayeredDrawer.preact.tsx",
+        "NavLayeredDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavLayeredDrawerEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/nav-layered-drawer/vanilla.json",
+      "component": "NavLayeredDrawer",
+      "dependencies": [],
+      "usage": "import { mount } from \"./NavLayeredDrawer\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "NavLayeredDrawer.ts",
+        "NavLayeredDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavLayeredDrawerEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "",
+    "zh": ""
+  }
+}

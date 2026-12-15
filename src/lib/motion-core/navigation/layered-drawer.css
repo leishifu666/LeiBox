@@ -1,0 +1,51 @@
+.stage{color:#f6f2d9;background:#201d19}
+main h1{top:40%;left:14px;font-size:18px;font-weight:500}
+main p{left:81%;top:40%;font-size:6px;line-height:1.5;text-shadow:0 1px 3px #121212,0 0 4px #000}
+main button{position:absolute;top:calc(40% + 46px);left:14px;border-radius:15px;padding:4px 10px;background:#f6f2d9;color:#201c17;font-size:6px}
+header{inset:6px 7px auto;height:24px;color:#211a11;padding:0 6px;font-size:6px;transition:color .25s}
+header:before{content:"";position:absolute;inset:0;background:#f3f0d7;border-radius:30px;transition:opacity .22s,scale .4s var(--out)}
+.open header:before{opacity:0;scale:.978}
+.open header{color:#fff}
+header strong{position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:15px;font-weight:500;display:flex;align-items:center}
+header strong svg{transform:rotate(22deg)}
+header strong span{width:0;overflow:hidden;transition:width .5s var(--out)}
+.open header strong span{width:36px}
+header button:last-child{margin-left:auto}
+.toggle{height:100%;width:49px;left:12px}
+.toggle>span{justify-content:flex-start;gap:8px}
+.open .toggle .closed{transition-duration:.08s}
+.open .toggle .opened{transition-delay:.3s}
+.toggle .burger{width:13px;height:3px;--stroke:.65}
+.burger:before,.burger:after{transition:translate .3s var(--out)}
+.toggle:hover .burger:before{translate:0 1px}
+.toggle:hover .burger:after{translate:0 -1px}
+.opened i{width:13px;height:1px;transform:scaleY(.65);background:currentColor}
+.mobile .toggle{width:60px}
+.mobile .opened i{width:15px;transform:none}
+nav{bottom:38.7%;color:#fffdef}
+.bands,.bands i{position:absolute;inset:0;overflow:hidden}
+.bands i{background:#ffd3c1;transform:translateY(-101%);transition:transform .48s var(--smooth)}
+.bands i:nth-child(2){background:#e85a0c;--t:.23s}
+.bands i:nth-child(3){background:#006fe2;--t:.29s}
+.bands i:nth-child(4){background:#19358a;--t:.49s}
+.bands i:nth-child(5){background:#006fdf;--t:.55s;bottom:2%}
+.open .bands i{transform:none;transition:transform .34s cubic-bezier(.36,.05,.28,1) var(--t,0s)}
+.open .bands i:first-child{transition:transform .64s linear(0,.18 26%,.4 46%,.9 74%,1)}
+.open .shade{transition-delay:.33s}
+nav>div:not(.bands){position:absolute;left:4.8%;top:36%;--wait:.7s;--step:.074s}
+nav .links{left:44.5%!important;font-size:24px;line-height:1.13;letter-spacing:-.04em}
+.connect{font-size:8px;line-height:1.42}
+nav .legal{font-size:4.6px;top:auto!important;bottom:12%;line-height:1.65}
+.row button{opacity:0}
+.open .row button{opacity:1;transition-delay:calc(var(--wait) + var(--step)*var(--i))}
+.open .row button:hover{opacity:.7;transition-delay:0s}
+.mobile header{height:42px;font-size:11px;top:12px}
+.mobile nav{bottom:8%}
+.mobile nav .links{left:5%!important;top:17%!important;font-size:36px}
+.mobile nav .connect{top:auto!important;bottom:5%;font-size:14px;line-height:1.6}
+.mobile nav .legal{bottom:5%;left:52%!important;font-size:10px;line-height:2}
+.mobile main h1{font-size:30px;text-shadow:0 1px 6px #000}
+.mobile main:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(80deg,#0005,transparent)}
+.mobile main :is(h1,button,p){z-index:2}
+.mobile main p{top:auto;bottom:6%;left:14px;font-size:12px}
+.mobile main button{top:calc(40% + 82px);font-size:12px;padding:9px 16px}

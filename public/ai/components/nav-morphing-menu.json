@@ -1,0 +1,165 @@
+{
+  "slug": "nav-morphing-menu",
+  "name": {
+    "en": "Morphing Menu",
+    "zh": "双栏变形菜单"
+  },
+  "description": {
+    "en": "The two dots expand into a menu. Point to Leathers to reveal the second panel.",
+    "zh": "点击右上角的双点，悬停或点按 Leathers 展开左侧图文栏。"
+  },
+  "keywords": "双栏变形菜单 导航栏 菜单 动效 navigation menu Morphing Menu primeasialeather.com koppkev",
+  "docsPath": "/docs/animations/nav-morphing-menu",
+  "detailPath": "/ai/components/nav-morphing-menu.json",
+  "markdownPath": "/ai/components/nav-morphing-menu.md",
+  "previewPath": "/assets/components/nav-morphing-menu.webp",
+  "discovery": {
+    "category": "navigation",
+    "useCases": [
+      "双栏变形菜单",
+      "点击右上角的双点，悬停或点按 Leathers 展开左侧图文栏。",
+      "The two dots expand into a menu. Point to Leathers to reveal the second panel."
+    ],
+    "searchTerms": [
+      "Morphing Menu",
+      "双栏变形菜单",
+      "导航栏",
+      "菜单",
+      "动效",
+      "navigation",
+      "menu",
+      "Morphing",
+      "Menu",
+      "primeasialeather.com",
+      "koppkev"
+    ],
+    "visualTags": [
+      "menu",
+      "navigation",
+      "morphing-menu"
+    ],
+    "interactions": [
+      "click",
+      "touch",
+      "keyboard",
+      "open",
+      "dismiss"
+    ],
+    "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+    "designReference": "https://x.com/koppkev/status/2132780215038571005/video/1",
+    "designAuthor": "@koppkev",
+    "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/nav-morphing-menu/react.json",
+      "component": "NavMorphingMenu",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { NavMorphingMenu } from \"./NavMorphingMenu\";\n\nexport default function App() {\n  return <NavMorphingMenu />;\n}",
+      "files": [
+        "NavMorphingMenu.tsx",
+        "NavMorphingMenuEngine.js",
+        "motion-runtime.ts",
+        "NavMorphingMenuEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/nav-morphing-menu/vue.json",
+      "component": "NavMorphingMenu",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport NavMorphingMenu from \"./NavMorphingMenu.vue\";\n</script>\n<template><NavMorphingMenu /></template>",
+      "files": [
+        "NavMorphingMenu.vue",
+        "NavMorphingMenuEngine.js",
+        "motion-runtime.ts",
+        "NavMorphingMenuEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/nav-morphing-menu/svelte.json",
+      "component": "NavMorphingMenu",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport NavMorphingMenu from \"./NavMorphingMenu.svelte\";\n</script>\n<NavMorphingMenu />",
+      "files": [
+        "NavMorphingMenu.svelte",
+        "NavMorphingMenuEngine.js",
+        "motion-runtime.ts",
+        "NavMorphingMenuEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/nav-morphing-menu/solid.json",
+      "component": "NavMorphingMenu",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { NavMorphingMenu } from \"./NavMorphingMenu.solid\";\n\nexport default function App() {\n  return <NavMorphingMenu />;\n}",
+      "files": [
+        "NavMorphingMenu.solid.tsx",
+        "NavMorphingMenuEngine.js",
+        "motion-runtime.ts",
+        "NavMorphingMenuEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/nav-morphing-menu/preact.json",
+      "component": "NavMorphingMenu",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { NavMorphingMenu } from \"./NavMorphingMenu.preact\";\n\nexport default function App() {\n  return <NavMorphingMenu />;\n}",
+      "files": [
+        "NavMorphingMenu.preact.tsx",
+        "NavMorphingMenuEngine.js",
+        "motion-runtime.ts",
+        "NavMorphingMenuEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/nav-morphing-menu/vanilla.json",
+      "component": "NavMorphingMenu",
+      "dependencies": [],
+      "usage": "import { mount } from \"./NavMorphingMenu\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "NavMorphingMenu.ts",
+        "NavMorphingMenuEngine.js",
+        "motion-runtime.ts",
+        "NavMorphingMenuEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "",
+    "zh": ""
+  }
+}

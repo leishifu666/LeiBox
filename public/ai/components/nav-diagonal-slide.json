@@ -1,0 +1,165 @@
+{
+  "slug": "nav-diagonal-slide",
+  "name": {
+    "en": "Diagonal Slide",
+    "zh": "斜切导航"
+  },
+  "description": {
+    "en": "Slide the dark menu over the page and hover Studio to change the portrait.",
+    "zh": "点按 Menu 让深色菜单斜切入场，悬停 Studio 切换左侧影像。"
+  },
+  "keywords": "斜切导航 导航栏 菜单 动效 navigation menu Diagonal Slide exoape.com koppkev",
+  "docsPath": "/docs/animations/nav-diagonal-slide",
+  "detailPath": "/ai/components/nav-diagonal-slide.json",
+  "markdownPath": "/ai/components/nav-diagonal-slide.md",
+  "previewPath": "/assets/components/nav-diagonal-slide.webp",
+  "discovery": {
+    "category": "navigation",
+    "useCases": [
+      "斜切导航",
+      "点按 Menu 让深色菜单斜切入场，悬停 Studio 切换左侧影像。",
+      "Slide the dark menu over the page and hover Studio to change the portrait."
+    ],
+    "searchTerms": [
+      "Diagonal Slide",
+      "斜切导航",
+      "导航栏",
+      "菜单",
+      "动效",
+      "navigation",
+      "menu",
+      "Diagonal",
+      "Slide",
+      "exoape.com",
+      "koppkev"
+    ],
+    "visualTags": [
+      "menu",
+      "navigation",
+      "diagonal-slide"
+    ],
+    "interactions": [
+      "click",
+      "touch",
+      "keyboard",
+      "open",
+      "dismiss"
+    ],
+    "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+    "designReference": "https://x.com/koppkev/status/2132780215038571005/video/7",
+    "designAuthor": "@koppkev",
+    "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/nav-diagonal-slide/react.json",
+      "component": "NavDiagonalSlide",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { NavDiagonalSlide } from \"./NavDiagonalSlide\";\n\nexport default function App() {\n  return <NavDiagonalSlide />;\n}",
+      "files": [
+        "NavDiagonalSlide.tsx",
+        "NavDiagonalSlideEngine.js",
+        "motion-runtime.ts",
+        "NavDiagonalSlideEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/nav-diagonal-slide/vue.json",
+      "component": "NavDiagonalSlide",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport NavDiagonalSlide from \"./NavDiagonalSlide.vue\";\n</script>\n<template><NavDiagonalSlide /></template>",
+      "files": [
+        "NavDiagonalSlide.vue",
+        "NavDiagonalSlideEngine.js",
+        "motion-runtime.ts",
+        "NavDiagonalSlideEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/nav-diagonal-slide/svelte.json",
+      "component": "NavDiagonalSlide",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport NavDiagonalSlide from \"./NavDiagonalSlide.svelte\";\n</script>\n<NavDiagonalSlide />",
+      "files": [
+        "NavDiagonalSlide.svelte",
+        "NavDiagonalSlideEngine.js",
+        "motion-runtime.ts",
+        "NavDiagonalSlideEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/nav-diagonal-slide/solid.json",
+      "component": "NavDiagonalSlide",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { NavDiagonalSlide } from \"./NavDiagonalSlide.solid\";\n\nexport default function App() {\n  return <NavDiagonalSlide />;\n}",
+      "files": [
+        "NavDiagonalSlide.solid.tsx",
+        "NavDiagonalSlideEngine.js",
+        "motion-runtime.ts",
+        "NavDiagonalSlideEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/nav-diagonal-slide/preact.json",
+      "component": "NavDiagonalSlide",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { NavDiagonalSlide } from \"./NavDiagonalSlide.preact\";\n\nexport default function App() {\n  return <NavDiagonalSlide />;\n}",
+      "files": [
+        "NavDiagonalSlide.preact.tsx",
+        "NavDiagonalSlideEngine.js",
+        "motion-runtime.ts",
+        "NavDiagonalSlideEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/nav-diagonal-slide/vanilla.json",
+      "component": "NavDiagonalSlide",
+      "dependencies": [],
+      "usage": "import { mount } from \"./NavDiagonalSlide\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "NavDiagonalSlide.ts",
+        "NavDiagonalSlideEngine.js",
+        "motion-runtime.ts",
+        "NavDiagonalSlideEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "",
+    "zh": ""
+  }
+}

@@ -1,0 +1,61 @@
+.stage{--paper:#fff;--ink:#060509;--soft:#d3d3d4;background:var(--paper);color:var(--ink);transition:background .42s,color .42s}
+.stage.dark{--paper:#101013;--ink:#fafafa;--soft:#343438}
+main header{inset:9px 10px auto;font-size:6px;gap:6px}
+main header strong{margin-right:auto;font-weight:950;font-size:27px;line-height:.85;letter-spacing:-.08em;transform:scaleX(1.3);transform-origin:left}
+main header button:last-child{padding:5px 10px;background:var(--ink);color:var(--paper);border-radius:30px}
+.catalog{position:absolute;left:50%;top:49.5%;translate:-50% -50%;display:grid;place-items:center}
+.orbit{position:absolute;width:1px;height:1px;animation:spin 66s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.orbit div{position:absolute;top:0;left:0;width:48px;height:57px;translate:-50% -50%;border-radius:14px;overflow:hidden;transform:rotate(calc(var(--i)*45deg + 3deg)) translateY(-92px)}
+.orbit img{object-fit:contain;object-position:center center;background:#fff}
+.upload{border-radius:10px;border:1px solid #8a8a8a55;width:50px;height:50px;text-align:center;color:var(--ink)}
+.upload span{position:absolute;left:50%;translate:-50% 0;bottom:-14px;font-size:5px;white-space:nowrap;max-width:83px;text-overflow:ellipsis;overflow:hidden}
+.styles{position:absolute;right:12px;top:50%;translate:0 -50%;display:grid;gap:4px;font-size:5.5px}
+.styles .row{justify-content:end}
+.styles .row button{transform:none;padding:3px 6px;border:1px solid #87878733;border-radius:2px}
+.styles .row:first-child button,.styles .row:last-child button{opacity:.5;border-color:transparent}
+aside{position:absolute;top:50%;right:0;translate:0 -50%;background:#070707;color:white;font-size:8px;font-weight:800;padding:5px 4px;pointer-events:none}
+aside b{display:block;writing-mode:vertical-rl;rotate:180deg;font-size:5px;margin-top:6px;font-weight:500}
+h1{left:11px;bottom:5.5%;font-size:32px;letter-spacing:-.06em;line-height:.99}
+h1 span{opacity:.62}
+main footer{bottom:5.5%;left:49%;right:10px;font-size:4px}
+main footer button{text-transform:uppercase}
+.capsule{top:11px;left:50%;translate:-50%;width:95px;height:18px;border-radius:50px;padding:0 4px 0 47px;background:#050409;color:#fff;font-size:6px}
+.toggle{left:6px;top:0;height:100%;width:35px}
+.toggle>span{justify-content:flex-start}
+.toggle:after{right:1px}
+.label{display:grid;overflow:hidden}
+.label span{grid-area:1/1;transition:translate .32s var(--smooth)}
+.label span:last-child{translate:0 100%}
+.open .label span:first-child{translate:0 -100%}
+.open .label span:last-child{translate:0 0}
+.theme{width:14px;height:14px;border:1px solid #ffffff26;border-radius:50%;text-align:center}
+.theme[aria-pressed=false] svg+svg,.theme[aria-pressed=true] svg:first-child{display:none}
+.capsule button:last-child{background:#302f35;padding:2px 6px;border-radius:20px}
+nav{inset:5px auto auto 50%;translate:-50%;border-radius:12px;background:var(--soft);width:111px;height:239px;padding:39px 8px 10px;clip-path:inset(7px 9px calc(100% - 23px) 9px round 12px);transition:clip-path .41s cubic-bezier(.45,.09,.23,1);font-size:5.5px;font-weight:500}
+.open nav{clip-path:inset(0 round 12px)}
+nav>*{opacity:0;transition:opacity .14s}
+.open nav>*{opacity:1;transition-delay:.23s}
+nav small{display:block;color:#505055;line-height:2;margin-bottom:3px}
+.dark nav small{color:#ddd}
+.links{font-size:9px;line-height:1.65;letter-spacing:-.042em;padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid #7773;--wait:.18s}
+.links button:before{content:'↳';margin-left:-1em;display:inline-block;width:1em;transition:margin .3s}
+.links button:hover:before{margin-left:0}
+.minor{line-height:1.6;--wait:.26s}
+nav footer{bottom:10px;display:block}
+.mobile .capsule{width:158px;height:36px;top:16px;padding:0 7px 0 82px;font-size:11px}
+.mobile .toggle{width:65px;left:10px}
+.mobile .theme{width:23px;height:23px}
+.mobile .orbit{animation-duration:76s}
+.mobile main header{top:18px;font-size:9px}
+.mobile main header button:last-child{padding:8px}
+.mobile .catalog{top:44%}
+.mobile .upload span{font-size:8px;bottom:-19px;max-width:96px}
+.mobile .styles{top:auto;bottom:26%;right:0;width:100%;display:flex;justify-content:center;font-size:9px;translate:none}
+.mobile h1{font-size:39px;bottom:7%}
+.mobile main footer{font-size:8px;bottom:2%}
+.mobile nav{top:9px;width:174px;height:410px;font-size:11px;padding:62px 17px 20px;clip-path:inset(9px 11px calc(100% - 40px) 11px round 18px)}
+.mobile.open nav{clip-path:inset(0 round 20px)}
+.mobile nav .links{font-size:17px;line-height:1.85}
+.mobile nav .minor{line-height:2}
+.mobile nav footer{bottom:20px}

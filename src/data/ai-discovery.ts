@@ -1,3 +1,4 @@
+import { navigationEntries, navigationTranslations } from "./navigation-ideas.ts";
 import { librariesDevDiscovery } from "./libraries-dev.ts";
 import { LIQUID_GLASS_COMPONENTS } from "./liquid-glass.ts";
 
@@ -12,6 +13,12 @@ export type Discovery = {
 };
 
 export const AI_DISCOVERY: Record<string, Discovery> = {
+  ...Object.fromEntries(navigationEntries.map(({slug, name, description, keywords}) => [slug, {
+    category: "navigation", useCases: [navigationTranslations[name], navigationTranslations[description], description],
+    searchTerms: [name, ...keywords.split(" ")], visualTags: ["menu", "navigation", slug.slice(4)],
+    interactions: ["click", "touch", "keyboard", "open", "dismiss"],
+    caveat: "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。",
+  }])),
   ...Object.fromEntries(LIQUID_GLASS_COMPONENTS.map(([id,name,zh,category,description]) => [`liquid-glass-${id}`, {
     category: category === 'controls' ? 'input' : category === 'transitions' ? 'layout' : category,
     useCases: [zh, description], searchTerms: [id,name,zh,'Liquid Glass UI','液态玻璃'],

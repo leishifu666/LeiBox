@@ -1,0 +1,165 @@
+{
+  "slug": "nav-bottom-bar",
+  "name": {
+    "en": "Bottom Bar",
+    "zh": "底部伸展菜单"
+  },
+  "description": {
+    "en": "Tap the left end of the floating bar to stretch it into a compact menu.",
+    "zh": "点击悬浮底栏左端，展开分组菜单，点击下方叉号收起。"
+  },
+  "keywords": "底部伸展菜单 导航栏 菜单 动效 navigation menu Bottom Bar flowty.co koppkev",
+  "docsPath": "/docs/animations/nav-bottom-bar",
+  "detailPath": "/ai/components/nav-bottom-bar.json",
+  "markdownPath": "/ai/components/nav-bottom-bar.md",
+  "previewPath": "/assets/components/nav-bottom-bar.webp",
+  "discovery": {
+    "category": "navigation",
+    "useCases": [
+      "底部伸展菜单",
+      "点击悬浮底栏左端，展开分组菜单，点击下方叉号收起。",
+      "Tap the left end of the floating bar to stretch it into a compact menu."
+    ],
+    "searchTerms": [
+      "Bottom Bar",
+      "底部伸展菜单",
+      "导航栏",
+      "菜单",
+      "动效",
+      "navigation",
+      "menu",
+      "Bottom",
+      "Bar",
+      "flowty.co",
+      "koppkev"
+    ],
+    "visualTags": [
+      "menu",
+      "navigation",
+      "bottom-bar"
+    ],
+    "interactions": [
+      "click",
+      "touch",
+      "keyboard",
+      "open",
+      "dismiss"
+    ],
+    "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+    "designReference": "https://x.com/koppkev/status/2132780215038571005/video/5",
+    "designAuthor": "@koppkev",
+    "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/nav-bottom-bar/react.json",
+      "component": "NavBottomBar",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { NavBottomBar } from \"./NavBottomBar\";\n\nexport default function App() {\n  return <NavBottomBar />;\n}",
+      "files": [
+        "NavBottomBar.tsx",
+        "NavBottomBarEngine.js",
+        "motion-runtime.ts",
+        "NavBottomBarEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/nav-bottom-bar/vue.json",
+      "component": "NavBottomBar",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport NavBottomBar from \"./NavBottomBar.vue\";\n</script>\n<template><NavBottomBar /></template>",
+      "files": [
+        "NavBottomBar.vue",
+        "NavBottomBarEngine.js",
+        "motion-runtime.ts",
+        "NavBottomBarEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/nav-bottom-bar/svelte.json",
+      "component": "NavBottomBar",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport NavBottomBar from \"./NavBottomBar.svelte\";\n</script>\n<NavBottomBar />",
+      "files": [
+        "NavBottomBar.svelte",
+        "NavBottomBarEngine.js",
+        "motion-runtime.ts",
+        "NavBottomBarEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/nav-bottom-bar/solid.json",
+      "component": "NavBottomBar",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { NavBottomBar } from \"./NavBottomBar.solid\";\n\nexport default function App() {\n  return <NavBottomBar />;\n}",
+      "files": [
+        "NavBottomBar.solid.tsx",
+        "NavBottomBarEngine.js",
+        "motion-runtime.ts",
+        "NavBottomBarEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/nav-bottom-bar/preact.json",
+      "component": "NavBottomBar",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { NavBottomBar } from \"./NavBottomBar.preact\";\n\nexport default function App() {\n  return <NavBottomBar />;\n}",
+      "files": [
+        "NavBottomBar.preact.tsx",
+        "NavBottomBarEngine.js",
+        "motion-runtime.ts",
+        "NavBottomBarEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/nav-bottom-bar/vanilla.json",
+      "component": "NavBottomBar",
+      "dependencies": [],
+      "usage": "import { mount } from \"./NavBottomBar\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "NavBottomBar.ts",
+        "NavBottomBarEngine.js",
+        "motion-runtime.ts",
+        "NavBottomBarEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "",
+    "zh": ""
+  }
+}

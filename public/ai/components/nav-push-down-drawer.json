@@ -1,0 +1,165 @@
+{
+  "slug": "nav-push-down-drawer",
+  "name": {
+    "en": "Push-down Drawer",
+    "zh": "下推式抽屉"
+  },
+  "description": {
+    "en": "Open the orange menu button to push the mine scene below three columns of links.",
+    "zh": "点击右上角按钮，矿区画面下移，露出三列导航和语言切换。"
+  },
+  "keywords": "下推式抽屉 导航栏 菜单 动效 navigation menu Push-down Drawer cominvi.com.mx koppkev",
+  "docsPath": "/docs/animations/nav-push-down-drawer",
+  "detailPath": "/ai/components/nav-push-down-drawer.json",
+  "markdownPath": "/ai/components/nav-push-down-drawer.md",
+  "previewPath": "/assets/components/nav-push-down-drawer.webp",
+  "discovery": {
+    "category": "navigation",
+    "useCases": [
+      "下推式抽屉",
+      "点击右上角按钮，矿区画面下移，露出三列导航和语言切换。",
+      "Open the orange menu button to push the mine scene below three columns of links."
+    ],
+    "searchTerms": [
+      "Push-down Drawer",
+      "下推式抽屉",
+      "导航栏",
+      "菜单",
+      "动效",
+      "navigation",
+      "menu",
+      "Push-down",
+      "Drawer",
+      "cominvi.com.mx",
+      "koppkev"
+    ],
+    "visualTags": [
+      "menu",
+      "navigation",
+      "push-down-drawer"
+    ],
+    "interactions": [
+      "click",
+      "touch",
+      "keyboard",
+      "open",
+      "dismiss"
+    ],
+    "caveat": "选择事件由 onNavigate 接入。示例图片由 AI 生成，机器人短片由三维模型渲染。可通过 images 替换素材。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox DOM and CSS implementation. Lucide icons and Geist font retain their licenses.",
+    "designReference": "https://x.com/koppkev/status/2132780215038571005/video/10",
+    "designAuthor": "@koppkev",
+    "license": "The design references belong to their respective authors. This demo uses separately created media and does not include the source recording."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/nav-push-down-drawer/react.json",
+      "component": "NavPushDownDrawer",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { NavPushDownDrawer } from \"./NavPushDownDrawer\";\n\nexport default function App() {\n  return <NavPushDownDrawer />;\n}",
+      "files": [
+        "NavPushDownDrawer.tsx",
+        "NavPushDownDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavPushDownDrawerEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/nav-push-down-drawer/vue.json",
+      "component": "NavPushDownDrawer",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport NavPushDownDrawer from \"./NavPushDownDrawer.vue\";\n</script>\n<template><NavPushDownDrawer /></template>",
+      "files": [
+        "NavPushDownDrawer.vue",
+        "NavPushDownDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavPushDownDrawerEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/nav-push-down-drawer/svelte.json",
+      "component": "NavPushDownDrawer",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport NavPushDownDrawer from \"./NavPushDownDrawer.svelte\";\n</script>\n<NavPushDownDrawer />",
+      "files": [
+        "NavPushDownDrawer.svelte",
+        "NavPushDownDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavPushDownDrawerEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/nav-push-down-drawer/solid.json",
+      "component": "NavPushDownDrawer",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { NavPushDownDrawer } from \"./NavPushDownDrawer.solid\";\n\nexport default function App() {\n  return <NavPushDownDrawer />;\n}",
+      "files": [
+        "NavPushDownDrawer.solid.tsx",
+        "NavPushDownDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavPushDownDrawerEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/nav-push-down-drawer/preact.json",
+      "component": "NavPushDownDrawer",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { NavPushDownDrawer } from \"./NavPushDownDrawer.preact\";\n\nexport default function App() {\n  return <NavPushDownDrawer />;\n}",
+      "files": [
+        "NavPushDownDrawer.preact.tsx",
+        "NavPushDownDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavPushDownDrawerEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/nav-push-down-drawer/vanilla.json",
+      "component": "NavPushDownDrawer",
+      "dependencies": [],
+      "usage": "import { mount } from \"./NavPushDownDrawer\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "NavPushDownDrawer.ts",
+        "NavPushDownDrawerEngine.js",
+        "motion-runtime.ts",
+        "NavPushDownDrawerEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "",
+    "zh": ""
+  }
+}

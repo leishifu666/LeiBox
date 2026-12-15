@@ -1,3 +1,5 @@
+import { buildNavigationSource, navigationTypes } from "./build-navigation-source.mjs";
+import { navigationSlugs } from "../src/data/navigation-ideas.ts";
 import { buildGlassBadgeUpgradeSource, glassBadgeUpgradeTypes } from "./build-glass-badge-upgrade-source.mjs";
 import { buildWindowShadeThemeSource } from "./build-window-shade-theme-source.mjs";
 import { buildBeliefCardDeckSource, beliefCardDeckTypes } from "./build-belief-card-deck-source.mjs";
@@ -160,7 +162,10 @@ for(const entry of INTERACTION_COMPONENTS){
  const library = librariesDev[entry.slug];
  const scene = entry.slug === "metaball-menu" ? metaballMenu : library;
  let engine:string;
- if(entry.slug === "glass-badge-upgrade"){
+ const navigation = navigationSlugs.includes(entry.slug);
+ if(navigation){
+  engine=await buildNavigationSource(entry, name);
+ }else if(entry.slug === "glass-badge-upgrade"){
   engine=await buildGlassBadgeUpgradeSource();
  }else if(entry.slug === "belief-card-deck"){
   engine=await buildBeliefCardDeckSource();
@@ -303,6 +308,10 @@ for(const entry of INTERACTION_COMPONENTS){
    {id:"motion-runtime.ts",label:"motion-runtime.ts",fileName:"motion-runtime.ts",source:runtime},
    {id:`${name}Engine.d.ts`,label:`${name}Engine.d.ts`,fileName:`${name}Engine.d.ts`,source:`import type { MotionOptions, MotionController } from "./motion-runtime";\nexport type ${name}Options = MotionOptions${optionsExtra};\nexport function mount${name}(target: HTMLElement, options?: ${name}Options): ${scene||entry.slug==="liquid-glass-navigation"||entry.slug==="optical-glass-cards"||entry.slug==="perforated-stamp-cards"||entry.slug==="elemental-card-carousel"||entry.slug==="image-dust-disintegration"||entry.slug==="glass-ripple-onboarding"||entry.slug==="liquid-call-cta"||entry.slug==="hanging-art-gallery"||entry.slug==="account-burn"||entry.slug==="genie-menu"||entry.slug==="status-picker"||entry.slug==="distortion-waves"||entry.slug==="focus-switch"||entry.slug==="blister-dropdown"||entry.slug==="pixel-toggle"||entry.slug==="image-accordion"||entry.slug==="image-compare"||entry.slug==="card-swap"||entry.slug==="multi-cursor-builder"||entry.slug==="album-cover-tunnel"||entry.slug==="stacked-metadata"||entry.slug==="transfer-glow"||entry.slug==="shader-flood"||entry.slug==="ascii-sharks"||entry.slug==="ink-spread-carousel"||entry.slug==="particle-texture-trio"||entry.slug==="matcha-powder-reveal"||entry.slug==="folded-emoji-scroll"||entry.slug==="gradient-ring-cards"||deepAgent||(entry.slug==="brand-poster-cards"||entry.slug==="ai-brand-cover-cards")||entry.slug==="collection-layout-morph"||(entry.slug==="spider-music-player"||entry.slug==="fluid-tooltip")?`Omit<MotionController, "update"> & { update(options: ${name}Options): void }`:"MotionController"};\n`},
   ];
+  if (navigation) {
+    files[3].source = navigationTypes(name);
+    if (framework.id === "vanilla") files[0].source = files[0].source.replace("): MotionController {", "): ReturnType<typeof mount" + name + "> {");
+  }
   if (entry.slug === "glass-badge-upgrade") {
     files[3].source = glassBadgeUpgradeTypes;
     if (framework.id === "vanilla") files[0].source = files[0].source.replace("): MotionController {", "): ReturnType<typeof mountGlassBadgeUpgrade> {");
@@ -337,6 +346,7 @@ for(const entry of INTERACTION_COMPONENTS){
   const originalPrompt=entry.slug==="share-invite"?SHARE_INVITE_PROMPT:entry.slug==="otp-verification"?OTP_PROMPT:entry.prompt!;
   let prompt=`${originalPrompt}\n\n独立实现与六框架交付\n- 仅凭本文从零生成可运行的实现。尺寸、颜色、文案、图形和运动算法均以上述文字为准；所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。\n- 当前交付重点为 ${framework.label}，组件名称 ${name}。从零创建四个文件：${fileName}、${name}Engine.js、motion-runtime.ts、${name}Engine.d.ts；分别实现框架入口、完整交互核心、实例生命周期和类型声明。文件名是需要生成的产物，不假定接收者已经拥有任何文件。\n- 同时提供 React、Vue、Svelte、Solid、Preact、Vanilla 原生生命周期入口，共享框架无关核心。DOM 仅在挂载后访问，支持同页多实例；更新时保持状态，销毁时清理动画、计时器、观察器及监听器。不要用 iframe 代替组件实现。\n- 依赖安装说明：${install}。若使用依赖，只使用其公开API；组件的布局、样式、图形和算法必须在本次生成的文件中完整实现，不引用现成效果组件。\n- 实现 options.height 以调整场景高度，options.reducedMotion 覆盖系统偏好；减少动态效果仍保留完整交互状态。${entry.slug==="share-invite"?'options.locale 为 en 或 zh，默认 en。':entry.slug==="otp-verification"?'options.autoPlay 控制自动演示，options.onReplayComplete 在演示完成时回调。':''}\n- 给出每个文件的完整内容、安装和运行步骤、以下使用示例所需的全部实现。不得留省略号、待补素材或“自行补齐核心”的占位。\n- 验收：375 / 768 / 1440px 无横向溢出；鼠标、键盘及相关触屏状态可用；成功、错误、快速中断、复制成功与失败均有反馈；多实例互不干扰，卸载后停止所有任务。\n\n生成完成后的使用示例\n${example}`;
   if(entry.slug === "album-cover-tunnel")prompt=prompt.replace("所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。","使用Three.js实现完整三维场景；在制作阶段检索真实专辑封面并内嵌在本次产物，运行时不依赖远程素材。调用者可通过images参数替换封面。");
+  if (navigation) prompt = prompt.replace("所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。", "图标使用 Lucide，字体和演示媒体打包离线使用，通过 images 和 labels 替换素材和文案。");
   if (deepAgent) prompt = prompt.replace("共享框架无关核心", "共享 Deep Agent 原版 React UI 核心");
   if (entry.slug === "deadwax-vinyl-shelf") prompt = prompt.replace("共享框架无关核心", "共享 React 唱片交互核心").replace("所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。", "唱片、封套、纸张纹理和唱针用 CSS 与内嵌 SVG 绘制，字体内嵌；示例封面与可选 Spotify 播放器可加载外部专辑资源，也支持本地封面与音频。");
   if (entry.slug === "model-ring-lookbook") prompt = prompt.replace("所有装饰用 CSS、内嵌 SVG 或 Canvas 绘制，不加载远程图片、字体、视频或素材。", "界面用 CSS 和原生 DOM 绘制，人物与商品图片由 looks 数据传入；提供自包含的内嵌 SVG 占位数据，生产可替换自己的透明抠图和阴影，不依赖指定网址或固定资源。");

@@ -1,3 +1,4 @@
+import { navigationSlugs } from './navigation-ideas';
 import { LIQUID_GLASS_IDS } from './liquid-glass-ids';
 
 export const COMPONENT_CATEGORIES = [
@@ -8,7 +9,7 @@ export const COMPONENT_CATEGORIES = [
   },
   {
     id: "navigation", label: "Menus and Navigation",
-    components: ["liquid-glass-navigation", "metaball-menu", "genie-menu", "knoll-morph-menu", "blister-dropdown", "soft-action-wheel", "staggered-radial-menu", "glass-tab-menu", "sailing-toc"],
+    components: [...navigationSlugs, "liquid-glass-navigation", "metaball-menu", "genie-menu", "knoll-morph-menu", "blister-dropdown", "soft-action-wheel", "staggered-radial-menu", "glass-tab-menu", "sailing-toc"],
   },
   {
     id: "galleries", label: "Galleries and Carousels",

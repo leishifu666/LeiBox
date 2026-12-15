@@ -18,6 +18,7 @@ import { DEEP_AGENT_API, DEEP_AGENT_COMPOSER_API } from "@/data/deep-agent.mjs";
 import { DEADWAX_API } from "@/data/deadwax-vinyl-shelf";
 import { MODEL_RING_LOOKBOOK_API } from "@/data/model-ring-lookbook";
 import { DOT_STATUS_API } from "@/data/dot-status";
+import { navigationApi, navigationSlugs } from "@/data/navigation-ideas";
 import { GLASS_BADGE_UPGRADE_API } from "@/data/glass-badge-upgrade";
 import { BELIEF_CARD_DECK_API } from "@/data/belief-card-deck.mjs";
 import { liquidGlassApi } from "@/lib/liquid-glass/docs";
@@ -64,6 +65,7 @@ export default async function MotionPage({params}:Props){
       </div></>}
       apiReference={[
         ...liquidGlassApi(slug),
+        ...(navigationSlugs.includes(slug) ? navigationApi : []),
         ...(slug === "glass-badge-upgrade" ? GLASS_BADGE_UPGRADE_API.map(({key,type,en,defaultValue}) => ({name:`options.${key}`,type,description:en,defaultValue})) : []),
         ...(slug === "belief-card-deck" ? BELIEF_CARD_DECK_API.map(({key,type,en,defaultValue}) => ({name:`options.${key}`,type,description:en,defaultValue})) : []),
         ...(slug === "dot-status" ? DOT_STATUS_API.map(({key,type,en,defaultValue}) => ({name:key.startsWith('controller.') ? key : `options.${key}`,type,description:en,defaultValue})) : []),

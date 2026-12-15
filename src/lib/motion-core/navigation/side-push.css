@@ -1,0 +1,38 @@
+.stage{color:#f6f6ed;background:#11120d}
+main,nav{transition:transform .61s cubic-bezier(.54,.02,.23,1)}
+main>img{object-position:50% 100%}
+main:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1714110d,#0c191e3d);transition:background .55s;pointer-events:none}
+main h1,main i,main button{z-index:1}
+main h1{font-size:31px;left:6px;bottom:31px;line-height:.97}
+main i{transition:opacity .3s;position:absolute;right:23px;top:41%;height:18%;width:1px;background:#fbff8591}
+.open main{transform:translateX(-50%)}
+.open main i{opacity:0}
+.open main:after{background:#08080aa8}
+header{top:6px;left:6px;right:6px;letter-spacing:0;font-size:6.5px;text-shadow:0 1px 3px black}
+.toggle{right:0;top:0}
+.toggle>span{justify-content:flex-end;gap:4px;transition-duration:.12s}
+.sight{width:1.08em;aspect-ratio:1;display:grid;place-items:center;transition:rotate .4s var(--out)}
+.sight:before,.sight:after{content:"";grid-area:1/1;width:100%;height:13%;background:linear-gradient(to right,currentColor 30%,transparent 30% 70%,currentColor 70%)}
+.sight:after{rotate:90deg}
+.open .sight{rotate:45deg}
+.chip{color:#151607;background:#effc68;clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%);padding:6px 9px;text-transform:uppercase;font:5.6px monospace;letter-spacing:0}
+main .chip{position:absolute;left:6px;bottom:6px}
+nav{background:#11120d;left:50%;transform:translateX(100%);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-left:12.5%;border-left:1px solid #ffffff12}
+.open nav{transform:none}
+.links{font-size:32px;letter-spacing:-.045em;line-height:1.18;--wait:.22s;--step:.108s}
+.links .row{margin-left:-15px;padding-left:15px}
+.links button:before{content:"";position:absolute;top:49%;left:-12px;width:3px;height:3px;background:currentColor;border-radius:50%;opacity:0}
+.links:not(:has(button:is(:hover,:focus-visible))) .row:first-child button,.links button:is(:hover,:focus-visible){color:#effc68;opacity:1}
+.links button:is(:hover,:focus-visible):before{opacity:1}
+.minor{font:6px/1.7 monospace;text-transform:uppercase;margin:20px 0}
+.minor button{text-transform:inherit}
+footer{bottom:6px;left:6px;right:6px;font:5px monospace;color:#999}
+.mobile header{top:16px;inset-inline:14px;font-size:12px}
+.mobile main h1{left:14px;bottom:85px;font-size:35px}
+.mobile .chip{font-size:11px;padding:12px 15px}
+.mobile main .chip{left:14px;bottom:24px}
+.mobile nav{left:15%;padding-left:13%}
+.mobile.open main{transform:translateX(-85%)}
+.mobile .links{font-size:37px;line-height:1.3}
+.mobile .minor{font-size:11px;line-height:2}
+.mobile footer{font-size:9px;inset-inline:12px;bottom:12px}
