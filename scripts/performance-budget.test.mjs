@@ -163,3 +163,15 @@ test('concurrent code reads share one fetch and failed requests remain retryable
   assert.equal(recentCalls,41,'old source requests should leave the bounded cache');
  }finally{globalThis.fetch=previous;}
 });
+
+test('the client and exported delivery manifests resolve the same preview documents', async () => {
+  const client = JSON.parse(await read('src/data/site-motion.json'));
+  const exported = JSON.parse(await read('out/site-motion-manifest.json'));
+  assert.deepEqual(Object.keys(client.components).sort(), Object.keys(exported.components).sort());
+  for (const [slug, item] of Object.entries(client.components)) {
+    for (const key of ['documentUrl', 'previewUrl']) {
+      assert.equal(item[key], exported.components[slug][key], slug + ' ' + key + ' is stale. Run npm run motion:site before building.');
+      await fs.access(path.join(root, 'out', item[key]));
+    }
+  }
+});

@@ -27,7 +27,7 @@
 | --- | --- | --- |
 | `scripts/build-site-motion.mjs` | 生成独立的网站演示，HTML、JS、CSS、字体使用内容哈希；图片按场景尺寸生成 WebP | 减少首次流量，并让后续访客复用 CDN 缓存 |
 | `src/lib/motion-document.ts` | 消费者计数、共享请求、10 秒导航交接、取消、重试、4 个空闲文档缓存 | 消除卡片与详情的重复文档下载，避免遗留请求 |
-| `scripts/serve-local.mjs` | 哈希资源一年 immutable，普通静态资源一小时，ETag、Last-Modified、304、字体 MIME 与 CORS | 让真实响应头与缓存策略一致 |
+| `scripts/serve-local.mjs` | 哈希资源七天 immutable，普通静态资源一小时，ETag、Last-Modified、304、字体 MIME 与 CORS | 让真实响应头与缓存策略一致 |
 | `src/components/common/github-stars.tsx` | 焦点刷新尊重已有缓存，失败退避并参考 Retry-After / rate-limit-reset | 避免截图中反复的 GitHub 403 请求 |
 
 40 个 HTML 演示使用新交付流程；分享邀请和验证码的两个原生 React 预览保留原入口。原始 HTML 和六框架源码包保留，网站编译器不会回写它们。MiSans 原字体和声明没有裁剪、重编码；被拆出的其他字体保留原字节及许可。旧弹性权限组件的 Google Fonts 依赖换为仓库已有的带 OFL 声明的 Inter。
@@ -108,7 +108,7 @@ Path P-001：悬停卡片 → 获取哈希文档 → 点击时保留有时限的
 
 | 路径 | 节点策略 | 说明 |
 | --- | --- | --- |
-| `/assets/motion/` | 遵循源站或缓存一年，强制缓存关闭 | 源站应返回 `public,max-age=31536000,immutable`；名字含内容哈希 |
+| `/assets/motion/` | 遵循源站或缓存七天，强制缓存关闭 | 源站应返回 `public,max-age=604800,immutable`；名字含内容哈希 |
 | `/_next/static/`、`/assets/optimized/`、`/fonts/misans/` | 保留现有长期缓存 | 原先已命中的资源不必改为短缓存 |
 | `/motion/`、`/landing/`、`/fonts/misans.css` | 遵循源站的一小时缓存 | 兼容下载和非哈希资源 |
 | 普通页面、RSC、AI 目录与 Skill 发现文件 | 遵循源站的重新验证策略 | 不把所有 HTML / JSON 全站强制缓存 |

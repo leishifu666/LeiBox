@@ -17,29 +17,39 @@ export function createMotionDocumentLoader({ fetch: fetcher = (...args) => fetch
     }
     prune();
   };
+  const getOrCreate = (url: string) => {
+    let entry = entries.get(url);
+    if (!entry) {
+      const controller = new AbortController();
+      const promise = fetcher(url, { signal: controller.signal }).then(response => {
+        if (!response.ok) throw new Error(`Preview unavailable (${response.status})`);
+        return response.text();
+      });
+      entry = { promise, controller, users: 0, settled: false };
+      entries.set(url, entry);
+      const current = entry;
+      promise.then(() => { current.settled = true; prune(); }, () => {
+        current.settled = true;
+        clearTimeout(current.navigation);
+        if (entries.get(url) === current) entries.delete(url);
+      });
+    }
+    return entry;
+  };
   return {
     prepareNavigation(url: string) {
-      const entry = entries.get(url);
-      if (!entry) return;
+      const entry = getOrCreate(url);
       clearTimeout(entry.navigation);
       entry.navigation = setTimeout(() => { entry.navigation = undefined; cancelUnused(url, entry); }, handoffMs);
     },
-    acquire(url: string): Lease {
-      let entry = entries.get(url);
-      if (!entry) {
-        const controller = new AbortController();
-        const promise = fetcher(url, { signal: controller.signal }).then(response => {
-          if (!response.ok) throw new Error(`Preview unavailable (${response.status})`);
-          return response.text();
-        });
-        entry = { promise, controller, users: 0, settled: false };
-        const current = entry;
-        promise.then(() => { current.settled = true; prune(); }, () => {
-          current.settled = true;
-          if (entries.get(url) === current) entries.delete(url);
-        });
+    acquire(url: string, { preview = false } = {}): Lease {
+      const entry = getOrCreate(url);
+      // A focus-triggered card can mount between pointerdown and the detail.
+      // Only the detail takes ownership of the navigation reservation.
+      if (!preview) {
+        clearTimeout(entry.navigation);
+        entry.navigation = undefined;
       }
-      clearTimeout(entry.navigation); entry.navigation = undefined;
       entries.delete(url); entries.set(url, entry); entry.users++;
       let released = false;
       return {

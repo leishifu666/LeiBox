@@ -7,6 +7,7 @@ import { optimizedImage } from "@/lib/optimized-image";
 import { sendMotionRenderSize } from "@/lib/motion-render-size";
 import { SiteNativePreview, hasSiteNativePreview, type SitePreviewSlug } from "./site-native-preview";
 import { motionDocuments } from "@/lib/motion-document";
+import { saveDataEnabled } from "@/lib/component-navigation";
 import { useLanguage } from "./language-provider";
 import { siteMotionUrl, usesViewportMotionPlayback } from "@/lib/site-motion";
 import { useTheme } from "next-themes";
@@ -158,13 +159,6 @@ export function InteractionPreview({ slug, poster, source, width, height, active
     const blur = (event: FocusEvent) => {
       if (!card.contains(event.relatedTarget as Node | null)) { focused = false; update(); }
     };
-    const navigate = (event: MouseEvent | KeyboardEvent) => {
-      if (event instanceof KeyboardEvent && event.key !== "Enter") return;
-      if (event instanceof MouseEvent && event.button !== 0) return;
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
-      if (link && link.origin === location.origin && link.pathname.endsWith(`/${slug}`)) motionDocuments.prepareNavigation(siteMotionUrl(slug));
-    };
     const intersection = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: .05 });
     const resize = new ResizeObserver(([entry]) => setSize({ width: entry.contentRect.width, height: entry.contentRect.height }));
     const visibility = () => setPageVisible(!window.document.hidden);
@@ -174,8 +168,6 @@ export function InteractionPreview({ slug, poster, source, width, height, active
     card.addEventListener("pointerleave", leave);
     card.addEventListener("focusin", focus);
     card.addEventListener("focusout", blur);
-    card.addEventListener("pointerdown", navigate, true);
-    card.addEventListener("keydown", navigate, true);
     return () => {
       window.clearTimeout(hoverTimer);
       if (releaseFeaturedPreview === release) releaseFeaturedPreview = undefined;
@@ -185,8 +177,6 @@ export function InteractionPreview({ slug, poster, source, width, height, active
       card.removeEventListener("pointerleave", leave);
       card.removeEventListener("focusin", focus);
       card.removeEventListener("focusout", blur);
-      card.removeEventListener("pointerdown", navigate, true);
-      card.removeEventListener("keydown", navigate, true);
     };
   }, [slug, viewportPlayback]);
 
@@ -197,9 +187,9 @@ export function InteractionPreview({ slug, poster, source, width, height, active
   }, [active, native, slug]);
 
   useEffect(() => {
-    if (!active || !source || siteSlug) return;
+    if (!active || !source || siteSlug || saveDataEnabled()) return;
     let current = true;
-    const lease = motionDocuments.acquire(siteMotionUrl(slug, true));
+    const lease = motionDocuments.acquire(siteMotionUrl(slug, true), { preview: true });
     lease.promise.then(
       text => { if (current) setHtml(text); },
       () => { /* Retain the poster if the source cannot be loaded. */ },

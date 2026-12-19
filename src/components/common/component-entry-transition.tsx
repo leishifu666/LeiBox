@@ -1,5 +1,6 @@
 "use client";
 
+import { watchComponentNavigation } from "@/lib/component-navigation";
 import { gsap } from "gsap";
 import { ChevronDown, LoaderCircle } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
@@ -183,25 +184,46 @@ function snapshot(source: HTMLElement): HTMLElement {
   source.querySelectorAll("video").forEach((video, index) => {
     const target = videos[index];
     if (!target) return;
+    const filter = getComputedStyle(video).filter;
+    if (video.readyState >= 2 && video.videoWidth) {
+      try {
+        // Keep the frame on a canvas. Encoding a full WebP synchronously on
+        // pointer activation delays the first transition frame.
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+        const context = canvas.getContext("2d");
+        if (context) {
+          context.drawImage(video, 0, 0);
+          canvas.className = target.className;
+          canvas.style.filter = filter;
+          canvas.dataset.entryVideoFrame = "";
+          target.replaceWith(canvas);
+          return;
+        }
+      } catch { /* The decoder may have released the frame. Use its poster. */ }
+    }
     const image = document.createElement("img");
     image.className = target.className;
     image.alt = "";
-    image.style.filter = getComputedStyle(video).filter;
-    if (video.readyState >= 2 && video.videoWidth) {
-      try {
-        const canvas = document.createElement("canvas");
-        canvas.width = video.videoWidth; canvas.height = video.videoHeight;
-        canvas.getContext("2d")?.drawImage(video, 0, 0);
-        image.src = canvas.toDataURL("image/webp");
-      } catch { if (video.poster) image.src = video.poster; }
-    } else if (video.poster) image.src = video.poster;
-    if (!image.getAttribute("src")) image.style.visibility = "hidden";
+    image.style.filter = filter;
+    if (video.poster) image.src = video.poster;
+    else image.style.visibility = "hidden";
     target.replaceWith(image);
   });
-  copy.querySelectorAll("[data-scene-ready], iframe, canvas").forEach(node => node.remove());
+  copy.querySelectorAll("[data-scene-ready], iframe, canvas:not([data-entry-video-frame])").forEach(node => node.remove());
   copy.inert = true;
   copy.setAttribute("aria-hidden", "true");
   copy.style.animation = "none";
+  return copy;
+}
+
+function cloneCarrier(source: HTMLElement) {
+  const copy = source.cloneNode(true) as HTMLElement;
+  // cloneNode copies canvas attributes but leaves its pixels transparent.
+  const frames = source.querySelectorAll<HTMLCanvasElement>("canvas[data-entry-video-frame]");
+  copy.querySelectorAll<HTMLCanvasElement>("canvas[data-entry-video-frame]").forEach((canvas, index) => {
+    canvas.getContext("2d")?.drawImage(frames[index], 0, 0);
+  });
   return copy;
 }
 
@@ -212,6 +234,36 @@ function freezeArticle(article: HTMLElement, layer: HTMLElement, excludedHref?: 
   });
   Object.assign(frozen.style, { position: "absolute", left: origin.x + "px", top: origin.y + "px", width: origin.width + "px", margin: "0" });
   layer.replaceChildren(frozen);
+}
+
+// The catalogue is a row-major grid. Walk outwards from the clicked cell and
+// stop beyond the painted rows, including partially visible neighbours.
+function freezeCollection(card: HTMLElement, section: HTMLElement, layer: HTMLElement) {
+  const viewport = document.createDocumentFragment();
+  const height = window.innerHeight;
+  const freeze = (node: HTMLElement, rect: DOMRect) => {
+    if (rect.bottom <= 0 || rect.top >= height || !rect.width || !rect.height) return;
+    const copy = snapshot(node);
+    Object.assign(copy.style, {
+      position: "absolute", margin: "0", left: rect.left + "px", top: rect.top + "px",
+      width: rect.width + "px", height: rect.height + "px",
+    });
+    viewport.append(copy);
+  };
+  const label = section.querySelector<HTMLElement>("#components-category-title");
+  if (label) freeze(label, label.getBoundingClientRect());
+  for (const direction of ["previousElementSibling", "nextElementSibling"] as const) {
+    for (let node = card[direction]; node instanceof HTMLElement; node = node[direction]) {
+      const rect = node.getBoundingClientRect();
+      if (direction === "previousElementSibling" ? rect.bottom <= 0 : rect.top >= height) break;
+      freeze(node, rect);
+    }
+  }
+  layer.replaceChildren(viewport);
+}
+
+function findCard(root: HTMLElement, href: string) {
+  return root.querySelector<HTMLElement>(`[data-component-card="${CSS.escape(href)}"]`);
 }
 
 function demoPanel(article: HTMLElement) {
@@ -262,7 +314,7 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
       if (focus) {
         if (completed?.direction === "return") {
           restore.current = null;
-          [...main.current.querySelectorAll<HTMLElement>("[data-component-card]")].find(node => node.dataset.componentCard === completed.componentHref)?.querySelector("a")?.focus({ preventScroll: true });
+          findCard(main.current, completed.componentHref)?.querySelector("a")?.focus({ preventScroll: true });
           return;
         }
         if (completed?.quick) return;
@@ -305,14 +357,13 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
       if (frozenTitle) frozenTitle.style.visibility = "hidden";
       backdrop.current.style.display = "block";
     }
-    const proxy = visit.template.cloneNode(true) as HTMLElement;
+    const proxy = cloneCarrier(visit.template);
     const media = proxy.firstElementChild as HTMLElement;
     const caption = proxy.querySelector<HTMLElement>("[data-component-caption], a")!;
     const title = visit.titleTemplate.cloneNode(true) as HTMLElement;
-    floating.current.append(proxy);
-    floating.current.append(title);
-    applyTitle(title, fromTitle);
+    floating.current.append(proxy, title);
     floating.current.style.display = "block";
+    applyTitle(title, fromTitle);
     gsap.set(proxy, { x: from.x, y: from.y, width: from.width, height: from.height, borderRadius: pose?.cardRadius ?? 12, autoAlpha: 1 });
     const fromMedia = pose?.media ?? from;
     gsap.set(media, { x: fromMedia.x - from.x, y: fromMedia.y - from.y, width: fromMedia.width, height: fromMedia.height, borderRadius: pose?.mediaRadius ?? 12 });
@@ -384,9 +435,12 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
 
       main.current = slot;
       const from = box(card), mediaBox = box(media), captionBox = box(sourceCaption);
+      const fromTitle = titleState(heading);
+      const captionOpacity = getComputedStyle(sourceCaption).opacity;
+      const { backgroundColor, borderColor } = getComputedStyle(card);
       if (!quick || !reduced.matches) {
-        freezeArticle(article, backdrop.current, href);
-        backdrop.current.style.display = "block";
+        if (quick) freezeCollection(card, article, backdrop.current);
+        else freezeArticle(article, backdrop.current, href);
       }
 
       const proxy = snapshot(card);
@@ -396,29 +450,27 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
       // A cloned carousel card is no longer hovered; preserve the actual overlay
       // until the shared transition begins instead of abruptly dropping it.
       if (card.hasAttribute("data-component-home-card")) {
-        caption.style.opacity = getComputedStyle(sourceCaption).opacity;
+        caption.style.opacity = captionOpacity;
         caption.style.transition = "none";
       }
       const title = document.createElement("span");
       title.className = styles.title;
       title.setAttribute("data-component-entry-title", "");
       gsap.set(proxyHeading, { autoAlpha: 0 });
-      const css = getComputedStyle(card);
-      Object.assign(proxy.style, { position: "absolute", left: "0", top: "0", margin: "0", padding: "0", display: "block", overflow: "hidden", backgroundColor: css.backgroundColor, borderColor: css.borderColor });
+      Object.assign(proxy.style, { position: "absolute", left: "0", top: "0", margin: "0", padding: "0", display: "block", overflow: "hidden", backgroundColor, borderColor });
       Object.assign(proxyMedia.style, { position: "absolute", left: "0", top: "0", margin: "0" });
       if (!card.hasAttribute("data-component-home-card")) Object.assign(caption.style, { position: "absolute", left: (captionBox.x - from.x) + "px", top: (captionBox.y - from.y) + "px", width: captionBox.width + "px", margin: "0" });
-      floating.current.append(proxy);
-      floating.current.append(title);
-      const fromTitle = titleState(heading);
-      applyTitle(title, fromTitle);
-      gsap.set(title, { autoAlpha: Number(getComputedStyle(sourceCaption).opacity) });
+      if (!quick || !reduced.matches) backdrop.current.style.display = "block";
+      floating.current.append(proxy, title);
       floating.current.style.display = "block";
+      applyTitle(title, fromTitle);
+      gsap.set(title, { autoAlpha: Number(captionOpacity) });
       gsap.set(proxy, { x: from.x, y: from.y, width: from.width, height: from.height });
       gsap.set(proxyMedia, { x: mediaBox.x - from.x, y: mediaBox.y - from.y, width: mediaBox.width, height: mediaBox.height });
       const entry: Entry = { direction: "enter", href, componentHref: href, scrollY: window.scrollY, from, card: proxy, media: proxyMedia, caption, title, fromTitle, quick };
       pending.current = entry;
       const returnHref = quick ? collectionHref + location.search : collectionHref;
-      previous.current = { href, returnHref, scrollY: entry.scrollY, origin: pathname, template: proxy.cloneNode(true) as HTMLElement, titleTemplate: title.cloneNode(true) as HTMLElement };
+      previous.current = { href, returnHref, scrollY: entry.scrollY, origin: pathname, template: cloneCarrier(proxy), titleTemplate: title.cloneNode(false) as HTMLElement };
       sourceMain.current = slot;
       slot.classList.add(styles.main);
       if (quick) {
@@ -525,45 +577,7 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
   }, [finish, beginReturn, closeOpening, router]);
 
   useEffect(() => {
-    if (pathname !== collectionHref) return;
-    const warmed = new Set<string>();
-    let intentTimer: number | undefined;
-    let mobileTimer: number | undefined;
-    const warm = (card: Element | null) => {
-      const href = card?.getAttribute("data-component-card");
-      if (openingRef.current || warmed.size >= 2 || !href?.startsWith("/docs/") || warmed.has(href)) return;
-      warmed.add(href);
-      router.prefetch(href);
-    };
-    const intent = (event: PointerEvent | FocusEvent) => {
-      const card = event.target instanceof Element ? event.target.closest("[data-component-card]") : null;
-      if (!card || (event.relatedTarget instanceof Node && card.contains(event.relatedTarget))) return;
-      window.clearTimeout(intentTimer);
-      intentTimer = window.setTimeout(() => warm(card), 80);
-    };
-    const leave = (event: PointerEvent) => {
-      const card = event.target instanceof Element ? event.target.closest("[data-component-card]") : null;
-      if (card && !(event.relatedTarget instanceof Node && card.contains(event.relatedTarget))) window.clearTimeout(intentTimer);
-    };
-    if (window.matchMedia("(hover: hover)").matches) {
-      document.addEventListener("pointerover", intent);
-      document.addEventListener("pointerout", leave);
-    } else {
-      mobileTimer = window.setTimeout(() => {
-        for (const card of document.querySelectorAll("[data-component-card]")) {
-          const rect = card.getBoundingClientRect();
-          if (rect.bottom > 0 && rect.top < window.innerHeight && card.querySelector("img")?.complete) warm(card);
-        }
-      }, 1200);
-    }
-    document.addEventListener("focusin", intent);
-    return () => {
-      document.removeEventListener("pointerover", intent);
-      document.removeEventListener("pointerout", leave);
-      document.removeEventListener("focusin", intent);
-      window.clearTimeout(intentTimer);
-      window.clearTimeout(mobileTimer);
-    };
+    return watchComponentNavigation(pathname, href => router.prefetch(href), () => Boolean(openingRef.current));
   }, [pathname, router]);
 
   useLayoutEffect(() => {
@@ -578,7 +592,7 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
       const duration = fastEnter ? .42 : .72;
       const titleArrival = duration - .1;
       slot.dataset.componentEntryState = returning ? "returning" : "entering";
-      const targetCard = returning ? [...article.querySelectorAll<HTMLElement>("[data-component-card]")].find(node => node.dataset.componentCard === entry.componentHref) : null;
+      const targetCard = returning ? findCard(article, entry.componentHref) : null;
       if (returning && !targetCard) { finish(); return; }
       const panel = returning ? targetCard! : demoPanel(article);
       const to = box(panel ?? article);
@@ -680,7 +694,7 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
       });
       if (pathname === "/components" && restore.current && entry?.direction !== "return") {
         const saved = restore.current;
-        const link = [...slot.querySelectorAll<HTMLElement>("[data-component-card]")].find(node => node.dataset.componentCard === saved.href)?.querySelector("a");
+        const link = findCard(slot, saved.href)?.querySelector("a");
         if (!link) return false;
         if (window.location.pathname === collectionHref) {
           restore.current = null;
@@ -701,12 +715,12 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
         slot.dataset.componentEntryState = "waiting";
       }
       if (returning && previous.current?.origin === "/") {
-        const target = [...article.querySelectorAll<HTMLElement>("[data-component-card]")].find(node => node.dataset.componentCard === entry.componentHref);
+        const target = findCard(article, entry.componentHref);
         target?.scrollIntoView({ block: "center", behavior: "instant" });
       } else if (entry.quick) restoreCollectionScroll(returning ? entry.scrollY : 0);
       else window.scrollTo(0, returning ? entry.scrollY : 0);
       if (returning && entry.quick) {
-        const card = [...article.querySelectorAll<HTMLElement>("[data-component-card]")].find(node => node.dataset.componentCard === entry.componentHref);
+        const card = findCard(article, entry.componentHref);
         card?.querySelector("a")?.focus({ preventScroll: true });
       }
       slot.querySelectorAll<HTMLElement>(".page-enter").forEach(node => node.setAttribute("data-component-entry-page", ""));

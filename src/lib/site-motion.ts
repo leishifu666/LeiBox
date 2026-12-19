@@ -10,3 +10,7 @@ export function siteMotionUrl(slug: string, preview = false): string {
 export function usesViewportMotionPlayback(slug: string): boolean {
   return components[slug]?.viewportPlayback === true;
 }
+
+export function hasNativeMotionDetail(slug: string) {
+  return slug === "liquid-glass-menu" || slug === "liquid-glass-toast" || slug === "liquid-glass-theme-toggle";
+}

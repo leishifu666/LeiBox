@@ -8,6 +8,6 @@
 
 网站元数据注明使用 MiSans，随附使用声明和官方许可原文位于 `public/fonts/misans/NOTICE.txt`。[官方许可及下载页](https://hyperos.mi.com/font/zh/download/)，[使用说明](https://hyperos.mi.com/font/zh/faq/)。
 
-性能优化保留上述原始字体文件。带哈希的自托管分片已配置一年 immutable 缓存，本地预览、Netlify 和静态资源 headers 保持一致；没有为减小体积而裁剪、修改或重新编码 MiSans。
+性能优化保留上述原始字体文件。带哈希的自托管分片已配置七天 immutable 缓存，本地预览、Netlify 和静态资源 headers 保持一致；没有为减小体积而裁剪、修改或重新编码 MiSans。
 
 验证覆盖项目源码中 1,217 个不同汉字。实际浏览器通过字体渲染信息确认中文来自自托管 MiSans，英文来自 Geist；首页、组件列表和安装文档完成 375 / 768 / 1440 宽度截图检查，另检查搜索输入、深色主题与中英文切换。未在实体苹果或安卓设备逐台验证。

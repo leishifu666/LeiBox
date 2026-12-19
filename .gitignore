@@ -138,3 +138,4 @@ __pycache__/
 /public/motion/belief-card-deck.html
 /public/motion/glass-badge-upgrade.html
 /public/motion/nav-*.html
+.tmp/

@@ -61,3 +61,45 @@ test('a same-commit handoff does not abort, failures retry and the settled cache
   const bad = retry.acquire('/retry'); await assert.rejects(bad.promise); bad.release();
   const good = retry.acquire('/retry'); assert.equal(await good.promise, 'ok'); good.release();
 });
+
+test('a cold press starts the document before route completion and focus cannot cancel it', async () => {
+  const create = await factory();
+  let finish, signal, calls = 0;
+  const loader = create({ handoffMs: 500, fetch: (_url, options) => {
+    calls++; signal = options.signal;
+    return new Promise(resolve => { finish = () => resolve(new Response('early')); });
+  } });
+  loader.prepareNavigation('/cold');
+  assert.equal(calls, 1);
+  loader.prepareNavigation('/cold');
+  const card = loader.acquire('/cold', { preview: true });
+  card.release();
+  await tick();
+  assert.equal(signal.aborted, false);
+  const detail = loader.acquire('/cold');
+  finish();
+  assert.equal(await detail.promise, 'early');
+  detail.release();
+  assert.equal(calls, 1);
+});
+
+test('abandoned cold presses expire and failed speculative downloads can be retried', async () => {
+  const create = await factory();
+  let calls = 0, signal;
+  const loader = create({ handoffMs: 15, fetch: (_url, options) => {
+    calls++;
+    if (calls === 2) return Promise.resolve(new Response('failed', { status: 503 }));
+    if (calls === 3) return Promise.resolve(new Response('retried'));
+    signal = options.signal;
+    return new Promise((_resolve, reject) => signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError'))));
+  } });
+  loader.prepareNavigation('/cold');
+  await new Promise(resolve => setTimeout(resolve, 40));
+  assert(signal.aborted);
+  loader.prepareNavigation('/cold');
+  await tick();
+  const retry = loader.acquire('/cold');
+  assert.equal(await retry.promise, 'retried');
+  retry.release();
+  assert.equal(calls, 3);
+});

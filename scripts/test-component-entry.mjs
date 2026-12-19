@@ -43,7 +43,9 @@ async function pageFor(width=1440,options={}){
       // Absolute glyph boxes and their text ranges have different tops. Only
       // compare painted text, allowing subpixel rounding within the same line.
       const titleLines=tops.sort((a,b)=>a-b).reduce((rows,top)=>{if(!rows.length||top-rows.at(-1)>1)rows.push(top);return rows},[]).length;
-      const article=main?.querySelector('[data-component-document]');
+      // During the handoff the real document may already have layout so its
+      // iframe can initialise. Measure the intro that is actually on screen.
+      const article=main?.querySelector('[data-component-entry-preview]') ?? main?.querySelector('[data-component-document]');
       const intro=article&&[...article.children].find(n=>n.tagName==='P');
       const d=intro?.getBoundingClientRect(),ds=intro&&getComputedStyle(intro);
       window.__entryFrames.push({time:performance.now(),state:main?.dataset.componentEntryState,clip:main?getComputedStyle(main).clipPath:undefined,x:r?.x,y:r?.y,width:r?.width,height:r?.height,mediaX:media?.x,mediaY:media?.y,mediaWidth:media?.width,mediaHeight:media?.height,titleX:t?.x,titleY:t?.y,titleWidth:t?.width,titleHeight:t?.height,titleSize:ts?parseFloat(ts.fontSize)*new DOMMatrix(ts.transform).a:undefined,titleOpacity:ts?Number(ts.opacity):undefined,titleColor:ts?.color,titleLines,introX:d?.x,introY:d?.y,introWidth:d?.width,introHeight:d?.height,introOpacity:ds?Number(ds.opacity):undefined,chromeX:c?.x,chromeY:c?.y});

@@ -24,6 +24,12 @@ const exportedRouteCacheSeconds = Number(process.env.EXPORTED_ROUTE_CACHE_SECOND
 if (!Number.isInteger(exportedRouteCacheSeconds) || exportedRouteCacheSeconds < 0 || exportedRouteCacheSeconds > 60) {
  throw new Error('EXPORTED_ROUTE_CACHE_SECONDS must be an integer from 0 to 60');
 }
+// Independently opt in only static Flight files. Preserve the older switch for existing deployments.
+const rscCacheSeconds = Number(process.env.EXPORTED_RSC_CACHE_SECONDS ?? exportedRouteCacheSeconds);
+if (!Number.isInteger(rscCacheSeconds) || rscCacheSeconds < 0 || rscCacheSeconds > 60) {
+ throw new Error('EXPORTED_RSC_CACHE_SECONDS must be an integer from 0 to 60');
+}
+const allowEdgeCookie = process.env.EXPORTED_RSC_ALLOW_SL_SESSION === 'true';
 const representationHeaders = ['rsc', 'next-router-state-tree', 'next-router-prefetch', 'next-url'];
 const gzipAccepted = (header = '') => {
  const encodings = header.toLowerCase().split(',').map(value => value.trim().split(';'));
@@ -90,19 +96,24 @@ const server=http.createServer(async(req,res)=>{
   const immutable=runtime||relative.startsWith('_next/static/')||relative.startsWith('assets/optimized/')||relative.startsWith('fonts/misans/')||/^doc-assets\/[a-f0-9]{24}\.json$/.test(relative);
   const mutableStatic=/^(?:assets|landing|motion|fonts)\//.test(relative)||/\.(?:svg|ico|png|webmanifest)$/.test(relative);
   const route = (path.extname(file)==='.html'||exportedRsc) && !immutable && !mutableStatic;
-  const privateRequest = !!(req.headers.authorization || req.headers.cookie);
   const explicitRsc = pathname.endsWith('.txt') && exportedRsc;
   const explicitHtml = pathname.endsWith('.html') && path.extname(file)==='.html';
   const explicitDocument = explicitRsc || explicitHtml;
+  // This exception is only for disk-backed route data. Never share a response
+  // when another cookie, a duplicate, or an Authorization header is present.
+  const edgeCookieOnly = allowEdgeCookie && rscCacheSeconds > 0 && explicitRsc &&
+   /^sl-session=[^;,\s]+$/.test(req.headers.cookie ?? '');
+  const privateRequest = req.headers.authorization !== undefined ||
+   (req.headers.cookie !== undefined && !edgeCookieOnly);
   const headerVariant = !explicitDocument && representationHeaders.some(name => req.headers[name] !== undefined);
   // Explicit exported .txt files have their own URL. Header-selected representations
   // and arbitrary queries stay uncacheable even when route caching is enabled.
   const routeCacheable = route && !headerVariant && [...url.searchParams.keys()].every(key => key === '_rsc') &&
    (!url.search || explicitRsc);
-  const cacheSeconds = explicitDocument ? exportedRouteCacheSeconds : routeCacheSeconds;
+  const cacheSeconds = explicitRsc ? rscCacheSeconds : explicitHtml ? exportedRouteCacheSeconds : routeCacheSeconds;
   res.setHeader('vary', route && !explicitDocument ? 'Accept-Encoding, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url' : 'Accept-Encoding');
   res.setHeader('cache-control',res.statusCode===404||(route&&(privateRequest||headerVariant||req.headers.range))?'no-store':
-   immutable?'public,max-age=31536000,immutable':mutableStatic?'public,max-age=3600':
+   immutable?'public,max-age=604800,immutable':mutableStatic?'public,max-age=3600':
    routeCacheable&&cacheSeconds?`public,max-age=0,s-maxage=${cacheSeconds},must-revalidate`:
    !route||routeCacheable?'no-cache':'no-store');
   if(runtime)res.setHeader('access-control-allow-origin','*');

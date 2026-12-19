@@ -30,6 +30,18 @@ npm run deploy:server:check
 
 ## 过期资源和备份
 
+### 路由缓存刷新
+
+准备和发布都会在发布目录写入 `route-purge.json`。其中的 `origin`、`release` 和 `paths` 分别标识站点、版本及新增、变化或退役的导出 RSC 路径。清单包含 Next 的平铺和嵌套路径，排除哈希资源和普通文本文件。
+
+如果站点使用腾讯云 CDN，先确认显式 RSC 路径的缓存键已忽略 `_rsc`，其他查询参数仍然绕过缓存。验证无参数刷新能让同一路径的预取请求失效后，在本机配置 [TCCLI](https://cloud.tencent.com/document/product/440/129328)，为发布账号授予该域名的 [PurgeUrlsCache](https://cloud.tencent.com/document/api/228/37870) 权限。将 `"routePurgeScript": "scripts/deploy/purge-tencent-cdn.mjs"` 加入本机 `.deploy/server.json`。此程序只接受 `https://leibox.pantoria.cn`，不能用于 EdgeOne 或其他供应商。不要把凭据写入仓库。
+
+发布器在保存服务器回执后、核对公网前运行 `node <routePurgeScript> <清单绝对路径>`。内置程序分批提交 URL 并打印任务 ID。提交成功只表示服务端已受理，仍需检查公网版本是否收敛。程序失败或超过 120 秒会中止后续验证并保留发布回执。只检查和只准备模式均不会提交刷新任务。其他 CDN 可提供遵守相同清单格式的独立程序。
+
+未配置刷新程序时仅生成清单，保持线上 RSC 缓存关闭，直至完成[过期与隔离验证](../../docs/ROUTE-CACHE.md)。发布密钥只更新静态文件，Node 服务脚本和 CDN 缓存上限需单独应用。
+
+### 资源保留
+
 新版清理器还识别 `assets/motion/` 中带 24 位内容哈希的 HTML、JS、CSS 和字体。须通过管理员通道更新服务器的 `leibox-release-cleanup.py` 后才会退休这些文件；同样保留 24 小时宽限、当前清单和两份可回滚备份。
 
 `cleanup.py` 默认只预览；`--apply` 才删除。规则为：构建资源保留至少 24 小时，已识别的发布备份保留最近两次。当前清单和这两次备份恢复时需要的全部文件始终保留，不因文件年龄被删除。只清理 `_next/static` 中已识别的构建文件、`doc-assets` 中的哈希源码包、`assets/optimized` 中已退出清单的哈希 WebP，以及发布历史中已记录并退出清单的 `motion-frameworks` 文件；上传文件、环境配置、证书、管理配置备份和无法识别的文件不纳入清理。

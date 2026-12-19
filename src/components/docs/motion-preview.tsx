@@ -7,7 +7,7 @@ import { MotionDemoFrame } from "@/components/docs/component-doc-chrome";
 import { motionDocuments } from "@/lib/motion-document";
 import { sendMotionRenderSize } from "@/lib/motion-render-size";
 import { optimizedImage } from "@/lib/optimized-image";
-import { siteMotionUrl, usesViewportMotionPlayback } from "@/lib/site-motion";
+import { hasNativeMotionDetail, siteMotionUrl, usesViewportMotionPlayback } from "@/lib/site-motion";
 import { isolatedPreviewDocument } from "@/lib/isolated-preview-document";
 import { useTheme } from "next-themes";
 import { isLiquidGlass } from "@/data/liquid-glass-ids";
@@ -20,7 +20,7 @@ type MotionPreviewProps = {
 };
 
 export function MotionPreview(props: MotionPreviewProps) {
-  if (props.slug === "liquid-glass-menu" || props.slug === "liquid-glass-toast" || props.slug === "liquid-glass-theme-toggle") return <NativeGlassPreview key={props.slug} slug={props.slug} />;
+  if (hasNativeMotionDetail(props.slug)) return <NativeGlassPreview key={props.slug} slug={props.slug} />;
   return <IframeMotionPreview {...props} />;
 }
 
@@ -113,7 +113,7 @@ function IframeMotionPreview({ slug, name, width, height, responsive = false, po
     return () => window.removeEventListener("message", receive);
   }, [explicitReady, poster, slug, key]);
   return (
-    <div>
+    <div data-motion-iframe-preview>
       <MotionDemoFrame width={width} height={previewHeight} responsive={responsive} viewportRef={ref} borderless={viewportPlayback}>
         {poster && (!started || loadedKey !== key) && !failed && (
           // Use the card's image sizes to reuse its decoded cover through the handoff.

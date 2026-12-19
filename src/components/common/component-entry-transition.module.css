@@ -5,6 +5,20 @@
   display: none;
 }
 
+/* Only stage iframe previews. Native WebGL demos must not compete with the
+   card animation for the first frame of a new graphics context. */
+.main[data-component-entry-preview-active] { position: relative; }
+.main[data-component-entry-preview-active] > :global(.page-enter):has([data-motion-iframe-preview]) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  overflow: clip;
+  visibility: hidden;
+  pointer-events: none;
+  animation: none;
+}
+
 .main[data-component-entry-state="entering"],
 .main[data-component-entry-state="returning"] {
   position: relative;
@@ -26,6 +40,7 @@
   inset: 0;
   display: none;
   overflow: hidden;
+  contain: layout paint;
   pointer-events: none;
 }
 

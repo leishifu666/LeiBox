@@ -20,6 +20,7 @@ import {
   type ComponentEntry,
 } from "@/data/components";
 import { cn } from "@/lib/utils";
+import { saveDataEnabled } from "@/lib/component-navigation";
 import { INTERACTION_PREVIEWS, type InteractionPreviewEntry } from "@/data/interaction-previews";
 import { InteractionPreview } from "@/components/common/interaction-preview";
 import { COMPONENT_CATALOG_GROUPS } from "@/data/component-catalog";
@@ -146,9 +147,11 @@ export function DocsNavList({
         <Link
           prefetch={false}
           href={href}
+          data-doc-nav={href}
           aria-current={active ? "page" : undefined}
           onNavigate={() => { clearPreview(); onNavigate?.(); }}
           onPointerEnter={entry ? (event) => {
+            if (saveDataEnabled()) return;
             clearTimeout(hoverTimer.current);
             place(event, !activeRef.current);
             const switching = activeRef.current;
@@ -159,6 +162,7 @@ export function DocsNavList({
           onPointerMove={entry ? (event) => place(event, false) : undefined}
           onPointerLeave={entry ? clearPreview : undefined}
           onFocus={entry ? (event) => {
+            if (saveDataEnabled()) return;
             clearTimeout(hoverTimer.current);
             const rect = event.currentTarget.getBoundingClientRect();
             const px = Math.min(rect.right + 12, window.innerWidth - PREVIEW_W - 12);
