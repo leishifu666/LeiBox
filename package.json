@@ -13,6 +13,7 @@
     "test:navigation": "node scripts/navigation-performance.mjs",
     "test:intent": "node scripts/test-component-intent.mjs",
     "test:entry-performance": "node scripts/entry-performance.mjs",
+    "test:folder-style": "node scripts/test-glass-folder-style.mjs",
     "motion:build": "node --experimental-strip-types scripts/build-motion-components.mts && npm run motion:site",
     "motion:site": "node scripts/build-site-motion.mjs",
     "test:delivery": "node --test scripts/resource-cache.test.mjs scripts/motion-document.test.mjs scripts/site-motion.test.mjs",

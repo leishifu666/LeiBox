@@ -37,6 +37,15 @@ export async function buildSiteMotion({ root = process.cwd(), slugs } = {}) {
     const deferredResources = new Set();
     let modelPortrait = 0;
     let html = source;
+    if (slug === 'glass-folder') {
+      // Keep the original driver, CSS and the downloadable builds independent
+      // of the website's card-to-detail transition.
+      const staging = await fs.readFile(new URL('./glass-folder-paint.js', import.meta.url), 'utf8');
+      const hook = 'enter.observe(root);';
+      if (!html.includes(hook) || !html.includes('<script>')) throw new Error('Missing glass folder entry hook');
+      html = html.replace(hook, 'whenFolderVisible(() => enter.observe(root));')
+        .replace('<script>', () => `<script data-leibox-staged-paint>\n${staging}\n`);
+    }
     if (slug === 'blister-dropdown') {
       // Ship the original Tailwind utilities without a blocking Play CDN script.
       const utilities = await fs.readFile(path.join(root, 'src/lib/motion-core/blister-dropdown-tailwind.css'), 'utf8');

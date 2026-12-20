@@ -43,6 +43,23 @@ function IframeMotionPreview({ slug, name, width, height, responsive = false, po
     return isolatedPreviewDocument(html, new URL(url, window.location.href).href);
   }, [html, slug, url]);
   const library = html.includes("data-leibox-library");
+  const stagedPaint = html.includes("data-leibox-staged-paint");
+  useEffect(() => {
+    const frame = iframe.current;
+    if (!stagedPaint || !frame || loadedKey !== key) return;
+    // The entry animation lays out the real detail under a hidden parent.
+    // A sandbox cannot read that parent, and intersection alone fires too early.
+    const reveal = () => frame.contentWindow?.postMessage({ type: "leibox-preview-visible" }, "*");
+    const slot = frame.closest("[data-component-entry-preview-active]");
+    if (!slot) return reveal();
+    const observer = new MutationObserver(() => {
+      if (slot.hasAttribute("data-component-entry-preview-active")) return;
+      observer.disconnect();
+      reveal();
+    });
+    observer.observe(slot, { attributes: true, attributeFilter: ["data-component-entry-preview-active"] });
+    return () => observer.disconnect();
+  }, [stagedPaint, loadedKey, key]);
   useEffect(() => {
     if (isLiquidGlass(slug)) iframe.current?.contentWindow?.postMessage({type:"leibox-liquid-glass-theme",theme:resolvedTheme},"*");
   }, [slug, resolvedTheme, html, version]);
@@ -123,6 +140,7 @@ function IframeMotionPreview({ slug, name, width, height, responsive = false, po
         {html ? (
           <iframe
             ref={iframe}
+            name={stagedPaint ? "leibox-staged-preview" : undefined}
             key={key}
             src={isolatedDocument}
             srcDoc={isolatedDocument ? undefined : html}
@@ -130,7 +148,7 @@ function IframeMotionPreview({ slug, name, width, height, responsive = false, po
               sendMotionRenderSize(iframe.current, slug);
               if (isLiquidGlass(slug)) iframe.current?.contentWindow?.postMessage({type:"leibox-liquid-glass-theme",theme:resolvedTheme},"*");
               if (library) iframe.current?.contentWindow?.postMessage({ type: "leibox-library-locale", locale }, "*");
-              if (poster && !explicitReady) setLoadedKey(key);
+              if ((poster || stagedPaint) && !explicitReady) setLoadedKey(key);
             }}
             title={t(name)}
             // data: keeps this document opaque; allow-same-origin preserves Spotify's own child origin.

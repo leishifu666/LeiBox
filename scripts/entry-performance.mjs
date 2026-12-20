@@ -5,15 +5,18 @@ import { mkdir, writeFile } from 'node:fs/promises';
 const base = new URL(process.env.TEST_BASE_URL || 'http://127.0.0.1:3000');
 const label = process.env.ENTRY_RUN || 'current';
 assert(/^[a-z0-9-]+$/.test(label));
-const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' });
+const cold = process.env.ENTRY_COLD === '1';
+let browser;
 const results = [];
 try {
   for (const width of [1440, 390]) {
     const slug = process.env.ENTRY_SLUG || 'glass-folder';
     assert(/^[a-z0-9-]+$/.test(slug));
     for (let run = 0; run < 3; run++) {
+      // New pages alone still share the browser process's GPU caches.
+      browser ??= await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' });
       const page = await browser.newPage({ viewport: { width, height: 900 } });
-      await page.addInitScript(() => {
+      await page.addInitScript(observationMs => {
         if (window !== top) return;
         let active, start, frame, previous;
         const tasks = [];
@@ -25,11 +28,14 @@ try {
           if (!card) return;
           start = performance.now();
           previous = start;
-          const trace = window.entryTrace = { slug: card.dataset.componentCard.split('/').pop(), maxFrame: 0, maxAnimationFrame: 0 };
+          const trace = window.entryTrace = { slug: card.dataset.componentCard.split('/').pop(), maxFrame: 0, maxAnimationFrame: 0, maxPreviewFrame: 0, gaps: [] };
           active = true;
           function sample() {
             const time = performance.now();
-            trace.maxFrame = Math.max(trace.maxFrame, Math.round(time - previous));
+            const gap = Math.round(time - previous);
+            if (gap > 80) trace.gaps.push([Math.round(time - start), gap]);
+            if (trace.uncovered) trace.maxPreviewFrame = Math.max(trace.maxPreviewFrame, gap);
+            trace.maxFrame = Math.max(trace.maxFrame, gap);
             if (!trace.end) trace.maxAnimationFrame = trace.maxFrame;
             previous = time;
             if (document.querySelector('main [data-component-entry-preview]')) trace.cover ??= Math.round(time - start);
@@ -46,7 +52,7 @@ try {
             if (trace.iframe && !document.querySelector('main [data-component-demo-poster], main [data-component-entry-preview]')) {
               trace.uncovered ??= Math.round(time - start);
             }
-            if (trace.end && trace.uncovered && time - start > trace.end + 100) {
+            if (trace.end && trace.uncovered && time - start > Math.max(trace.end, trace.uncovered) + observationMs) {
               trace.longTasks = tasks.filter(t => t.at >= start - 10 && t.at < start + trace.end).map(t => t.ms);
               trace.done = true;
               return;
@@ -65,7 +71,7 @@ try {
           trace.cards = layer.querySelectorAll('[data-component-card]').length;
           trace.nodes = layer.querySelectorAll('*').length;
         });
-      });
+      }, cold ? 3000 : 100);
       await page.goto(new URL('/components', base).href, { waitUntil: 'load' });
       await page.waitForSelector('main[data-component-entry-state="idle"]');
       await page.mouse.move(0, 0);
@@ -92,8 +98,12 @@ try {
       console.log(JSON.stringify({width, ...trace}));
       results.push({width, ...trace});
       await page.close();
+      if (cold) {
+        await browser.close();
+        browser = undefined;
+      }
     }
   }
   await mkdir('.tmp', { recursive: true });
   await writeFile('.tmp/entry-' + label + '.json', JSON.stringify(results, null, 2));
-} finally { await browser.close(); }
+} finally { await browser?.close(); }
