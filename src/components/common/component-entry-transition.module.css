@@ -5,16 +5,17 @@
   display: none;
 }
 
+/* Both page layers stay below the persistent docs rail (z-index: 30). */
 .main[data-component-entry-state="entering"],
 .main[data-component-entry-state="returning"] {
   position: relative;
-  z-index: 31;
-  background: var(--background);
+  z-index: 29;
+  background: var(--paper);
   will-change: opacity;
 }
 
 /* On return the outgoing snapshot covers the collection until its fade starts. */
-.main[data-component-entry-state="returning"] { z-index: 29; }
+.main[data-component-entry-state="returning"] { z-index: 27; }
 
 /* Keep the selected route from replaying its ordinary page-in after handoff. */
 .main :global([data-component-entry-page]) { animation: none !important; }
@@ -29,7 +30,7 @@
   pointer-events: none;
 }
 
-.backdrop { z-index: 30; background: var(--background); }
+.backdrop { z-index: 28; background: var(--paper); }
 .floating { z-index: 35; }
 
 .title {

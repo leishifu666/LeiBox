@@ -9,17 +9,14 @@ import { InteractionPreview } from "@/components/common/interaction-preview";
 import { PreviewVideo } from "@/components/common/preview-video";
 import { COMPONENT_CATALOG, type CatalogEntry } from "@/data/component-catalog";
 
-const MID = Math.ceil(COMPONENT_CATALOG.length / 2);
-const FIRST_ROW = COMPONENT_CATALOG.slice(0, MID);
-const SECOND_ROW = COMPONENT_CATALOG.slice(MID);
-// Duration scales with the item count so the scroll speed stays constant as the collection grows.
-const ROWS: {
-  items: CatalogEntry[];
-  direction?: "reverse";
-  duration: string;
-}[] = [
-  { items: FIRST_ROW, duration: `${FIRST_ROW.length * 16}s` },
-  { items: SECOND_ROW, direction: "reverse", duration: `${SECOND_ROW.length * 24}s` },
+const ROW_HEIGHT = "h-[212px] sm:h-[340px]";
+const highlights = ["cosmic-panels", "brand-poster-cards", "gradient-cover-wall", "dot-matrix-trio", "glass-folder", "image-accordion"];
+const priority = (item: CatalogEntry) => {
+  const index = item.kind === "interaction" ? highlights.indexOf(item.slug) : -1;
+  return index < 0 ? highlights.length : index;
+};
+const ROWS: { items: CatalogEntry[]; duration: string }[] = [
+  { items: [...COMPONENT_CATALOG].sort((a, b) => priority(a) - priority(b)), duration: `${COMPONENT_CATALOG.length * 12}s` },
 ];
 
 function GalleryCard({
@@ -38,30 +35,29 @@ function GalleryCard({
       data-preview-card
       data-component-card={component.href}
       data-component-home-card
-      className="group block w-64 shrink-0 rounded-2xl border border-border/60 bg-muted/30 p-2 transition-colors duration-150 hover:bg-muted/50 sm:w-72"
+      className="group relative block h-full w-[270px] shrink-0 rounded-2xl sm:w-[444px]"
     >
-      <div className="relative flex aspect-4/3 items-center justify-center overflow-hidden rounded-lg border border-dashed border-border/70 bg-background/60">
-        {mediaActive && (component.kind === "interaction" ? (
-          <InteractionPreview
-            slug={component.slug}
-            poster={component.preview}
-            source={component.sourceFile ? `/motion/${component.slug}.html` : undefined}
-            width={component.canvasWidth}
-            height={component.canvasHeight}
-          />
-        ) : (
-          <PreviewVideo
-            src={component.video}
-            className="absolute inset-0 size-full object-cover"
-          />
-        ))}
-        <div data-component-caption className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/75 via-black/35 to-transparent p-4 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">
-          <h3 className="text-[15px] font-medium tracking-tight text-white">
+      <div className="marquee-card relative flex h-full items-center justify-center overflow-hidden rounded-[inherit]">
+        <div className="marquee-art">
+          {mediaActive && (component.kind === "interaction" ? (
+            <InteractionPreview
+              slug={component.slug}
+              poster={component.preview}
+              source={component.sourceFile ? `/motion/${component.slug}.html` : undefined}
+              width={component.canvasWidth}
+              height={component.canvasHeight}
+            />
+          ) : (
+            <PreviewVideo
+              src={component.video}
+              className="absolute inset-0 size-full object-cover"
+            />
+          ))}
+        </div>
+        <div data-component-caption className="marquee-caption">
+          <h3 className="text-sm font-medium tracking-tight">
             <T>{component.name}</T>
           </h3>
-          <p className="mt-1 line-clamp-2 text-[13px] leading-5 text-pretty text-white/70">
-            <T>{component.description}</T>
-          </p>
         </div>
       </div>
     </Link>
@@ -71,11 +67,12 @@ function GalleryCard({
 function MarqueeRow({ row, near }: { row: typeof ROWS[number]; near: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const [window, setWindow] = useState({ start: 0, end: 1, pitch: 272 });
+  const [window, setWindow] = useState({ start: 0, end: 1, pitch: 286 });
   const [focused, setFocused] = useState<number>();
   const pendingFocus = useRef<number | undefined>(undefined);
   const movingFocus = useRef(false);
   const pointerFocus = useRef(false);
+  const drag = useRef<{ x: number; offset: number; moved: boolean } | null>(null);
 
   useEffect(() => {
     const pointer = () => { pointerFocus.current = true; };
@@ -129,22 +126,24 @@ function MarqueeRow({ row, near }: { row: typeof ROWS[number]; near: boolean }) 
     }
   });
 
+  // Drag and keyboard navigation seek the existing loop so it resumes from the same card.
+  const seek = (offset: number) => {
+    const belt = track.current;
+    if (!belt) return;
+    const animation = belt.getAnimations()[0];
+    if (animation) {
+      const duration = Number(animation.effect?.getTiming().duration);
+      animation.currentTime = offset / (count * window.pitch) * duration;
+    } else belt.style.transform = `translateX(${-offset}px)`;
+  };
+
   const focusItem = (index: number) => {
     const belt = track.current;
     const element = root.current;
     if (!belt || !element) return;
     const slot = Math.max(0, Math.min(count - 1, index));
     const offset = Math.max(0, slot * window.pitch - (element.clientWidth - window.pitch) / 2);
-    const animation = belt.getAnimations()[0];
-    if (animation) {
-      const duration = Number(animation.effect?.getTiming().duration);
-      const fraction = offset / (count * window.pitch);
-      // At an exact reverse iteration boundary CSS jumps to the duplicate
-      // track. Stay just inside the iteration so the focused first copy stays visible.
-      animation.currentTime = row.direction === "reverse"
-        ? Math.max(0, (1 - fraction) * duration - .001)
-        : fraction * duration;
-    } else belt.style.transform = `translateX(${-offset}px)`;
+    seek(offset);
     pendingFocus.current = slot;
     setFocused(slot);
     setWindow(previous => ({ ...previous,
@@ -157,7 +156,30 @@ function MarqueeRow({ row, near }: { row: typeof ROWS[number]; near: boolean }) 
   if (focused !== undefined && !slots.includes(focused)) slots.push(focused);
   slots.sort((a, b) => a - b);
 
-  return <div ref={root} className="marquee" onKeyDown={event => {
+  return <div ref={root} className="marquee"
+    onDragStart={event => event.preventDefault()}
+    onPointerDown={event => {
+      const belt = track.current;
+      if (!event.isPrimary || event.button !== 0 || !belt) return;
+      const offset = -new DOMMatrixReadOnly(getComputedStyle(belt).transform).m41;
+      drag.current = { x: event.clientX, offset, moved: false };
+    }}
+    onPointerMove={event => {
+      const start = drag.current;
+      if (!start || !event.isPrimary || !(event.buttons & 1)) return;
+      const delta = start.x - event.clientX;
+      if (Math.abs(delta) < 6 && !start.moved) return;
+      if (!start.moved) event.currentTarget.setPointerCapture(event.pointerId);
+      start.moved = true;
+      const length = count * window.pitch;
+      seek((start.offset + delta + length) % length);
+    }}
+    onPointerCancel={() => { drag.current = null; }}
+    onClickCapture={event => {
+      if (drag.current?.moved && event.detail) event.preventDefault();
+      drag.current = null;
+    }}
+    onKeyDown={event => {
     if (focused === undefined) return;
     const index = focused % count;
     const delta = event.key === "ArrowRight" || (event.key === "Tab" && !event.shiftKey) ? 1
@@ -175,11 +197,11 @@ function MarqueeRow({ row, near }: { row: typeof ROWS[number]; near: boolean }) 
       focusItem(fromAfter ? count - 1 : 0);
     } else setFocused(Number(slot.dataset.marqueeSlot));
   }} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(undefined); }}>
-    <div ref={track} className="marquee-track [--marquee-pitch:272px] sm:[--marquee-pitch:304px]" data-direction={row.direction} data-ready="" data-in-view={near ? "" : undefined}
+    <div ref={track} className="marquee-track [--marquee-pitch:286px] sm:[--marquee-pitch:460px]" data-ready="" data-in-view={near ? "" : undefined}
       style={{ "--marquee-duration": row.duration, width: `calc(var(--marquee-pitch) * ${count * 2})` } as React.CSSProperties}>
-      <ul className="relative" style={{ width: `calc(var(--marquee-pitch) * ${count * 2})`, height: "calc((var(--marquee-pitch) - 34px) * .75 + 18px)" }}>
+      <ul className={`relative ${ROW_HEIGHT}`} style={{ width: `calc(var(--marquee-pitch) * ${count * 2})` }}>
         {slots.map(slot => <li key={slot} data-marquee-slot={slot}
-          className="absolute top-0" style={{ left: `calc(var(--marquee-pitch) * ${slot})` }}>
+          className="absolute inset-y-0" style={{ left: `calc(var(--marquee-pitch) * ${slot})` }}>
           <GalleryCard component={row.items[slot % count]}
             focusable={focused === undefined ? slot === window.start + (window.start > 0 ? 1 : 0) : slot === focused}
             mediaActive={near} />
@@ -218,13 +240,7 @@ export function GalleryMarquee() {
     <div ref={hostRef} className="flex flex-col gap-4">
       {ROWS.map((row, rowIndex) => (
         ready ? <MarqueeRow key={rowIndex} row={row} near={inView && pageVisible} /> : (
-            <div
-              key={rowIndex}
-              aria-hidden
-              className="w-64 rounded-2xl border border-transparent p-2 sm:w-72"
-            >
-              <div className="aspect-4/3 rounded-lg border border-transparent" />
-            </div>
+            <div key={rowIndex} aria-hidden className={ROW_HEIGHT} />
           )
       ))}
     </div>

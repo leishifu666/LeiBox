@@ -47,6 +47,15 @@ async function pageFor(width=1440,options={}){
       const intro=article&&[...article.children].find(n=>n.tagName==='P');
       const d=intro?.getBoundingClientRect(),ds=intro&&getComputedStyle(intro);
       window.__entryFrames.push({time:performance.now(),state:main?.dataset.componentEntryState,clip:main?getComputedStyle(main).clipPath:undefined,x:r?.x,y:r?.y,width:r?.width,height:r?.height,mediaX:media?.x,mediaY:media?.y,mediaWidth:media?.width,mediaHeight:media?.height,titleX:t?.x,titleY:t?.y,titleWidth:t?.width,titleHeight:t?.height,titleSize:ts?parseFloat(ts.fontSize)*new DOMMatrix(ts.transform).a:undefined,titleOpacity:ts?Number(ts.opacity):undefined,titleColor:ts?.color,titleLines,introX:d?.x,introY:d?.y,introWidth:d?.width,introHeight:d?.height,introOpacity:ds?Number(ds.opacity):undefined,chromeX:c?.x,chromeY:c?.y});
+      const frame=window.__entryFrames.at(-1);
+      if(frame.state==='entering'||frame.state==='returning'){
+        const shell=main.closest('.docs-shell');
+        const rail=shell.querySelector('.docs-rail');
+        const layers=[main,document.querySelector('[data-component-entry-backdrop]')];
+        const paper=getComputedStyle(shell).backgroundColor;
+        frame.backgroundMismatch=layers.some(layer=>getComputedStyle(layer).backgroundColor!==paper);
+        frame.railCovered=rail.offsetWidth>0&&layers.some(layer=>Number(getComputedStyle(layer).zIndex)>=Number(getComputedStyle(rail).zIndex));
+      }
       if(window.__entryFrames.length>1000)window.__entryFrames.shift();
       requestAnimationFrame(sample);
     };requestAnimationFrame(sample);
@@ -59,6 +68,8 @@ async function collection(page){
 }
 async function clean(page){
   await expect(page.locator('main')).toHaveAttribute('data-component-entry-state','idle');
+  const flash=await page.evaluate(()=>window.__entryFrames.find(f=>f.backgroundMismatch||f.railCovered));
+  assert(!flash,`Component transition changed the page background or covered the sidebar: ${JSON.stringify(flash)}`);
   assert.equal(await page.locator('main').evaluate(n=>n.inert),false);
   assert.equal(await page.locator('main').getAttribute('aria-busy'),null);
   assert.equal(await page.locator('main').evaluate(n=>n.style.clipPath),'');
@@ -122,6 +133,20 @@ async function back(page,{link=false,menu=false,screenshot=false,slug='spider-mu
   return{via:menu?'mobile Browse all':link?'Browse all':'browser back',movingFrames:frames.length,shrinks:first.mediaWidth-last.mediaWidth>8||first.mediaHeight-last.mediaHeight>8,landsInCard:true};
 }
 try{
+  {
+    const page=await pageFor();
+    await collection(page);
+    const card=page.locator('main [data-component-card$="/share-invite"]');
+    await card.hover();
+    // Wait for a full replay so both synthetic clicks pass through the real link.
+    const replay=card.locator('.share-morph');
+    await expect(replay).toHaveAttribute('aria-expanded','false');
+    await expect(replay).toHaveAttribute('aria-expanded','true');
+    assert.equal(new URL(page.url()).pathname,'/components');
+    await card.click();
+    await expect(page).toHaveURL(base+'/docs/components/share-invite');
+    await page.close();
+  }
   for(const width of [1440,768,375]){
     const page=await pageFor(width);await collection(page);
     await page.screenshot({path:path.join(output,`${width}-listing.png`)});

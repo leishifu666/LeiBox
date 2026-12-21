@@ -1,0 +1,174 @@
+{
+  "slug": "country-menu",
+  "name": {
+    "en": "Landmark Language Menu",
+    "zh": "地标语言切换菜单"
+  },
+  "description": {
+    "en": "Switch languages to see the menu rewrite itself letter by letter as a miniature landscape rises above the divider.",
+    "zh": "切换语言时，菜单文字逐字翻转，对应的地标从分隔线上升起。"
+  },
+  "keywords": "语言切换 地标 选择器 国际化 多语言 国家 菜单 风景 城市 逐字 翻译 country language menu picker i18n globe landmarks",
+  "docsPath": "/docs/animations/country-menu",
+  "detailPath": "/ai/components/country-menu.json",
+  "markdownPath": "/ai/components/country-menu.md",
+  "previewPath": "/assets/components/country-menu.png",
+  "discovery": {
+    "category": "navigation",
+    "useCases": [
+      "在设置菜单切换语言时展示当地地标。",
+      "Show a miniature landscape as a visitor changes languages."
+    ],
+    "searchTerms": [
+      "地标",
+      "多语言",
+      "语言切换",
+      "翻译",
+      "国际化",
+      "language menu",
+      "locale picker",
+      "landmark",
+      "i18n"
+    ],
+    "visualTags": [
+      "svg",
+      "landscape",
+      "dropdown",
+      "typography"
+    ],
+    "interactions": [
+      "click",
+      "hover",
+      "touch",
+      "keyboard",
+      "select"
+    ],
+    "caveat": "内置七种语言，景观由三维模型分层渲染。通过回调连接页面设置，原代码再分发许可尚未核实。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Adapted from submitted React menu code. The seven scenes combine newly rendered 3D models with animated SVG sprite sheets.",
+    "designReference": null,
+    "designAuthor": null,
+    "license": "Submitted React source. Upstream author and redistribution rights have not been verified."
+  },
+  "distribution": {
+    "canRedistributeSource": false,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Source packages preserve the supplied material. Redistribution rights have not been verified.",
+      "zh": "代码包保留提交的素材，再分发许可尚未核实。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/country-menu/react.json",
+      "component": "CountryMenu",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { CountryMenu } from \"./CountryMenu\";\n\nexport default function App() {\n  return <CountryMenu />;\n}",
+      "files": [
+        "CountryMenu.tsx",
+        "CountryMenuEngine.js",
+        "motion-runtime.ts",
+        "CountryMenuEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/country-menu/vue.json",
+      "component": "CountryMenu",
+      "dependencies": [
+        "vue",
+        "react",
+        "react-dom"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport CountryMenu from \"./CountryMenu.vue\";\n</script>\n<template><CountryMenu /></template>",
+      "files": [
+        "CountryMenu.vue",
+        "CountryMenuEngine.js",
+        "motion-runtime.ts",
+        "CountryMenuEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/country-menu/svelte.json",
+      "component": "CountryMenu",
+      "dependencies": [
+        "svelte",
+        "react",
+        "react-dom"
+      ],
+      "usage": "<script lang=\"ts\">\nimport CountryMenu from \"./CountryMenu.svelte\";\n</script>\n<CountryMenu />",
+      "files": [
+        "CountryMenu.svelte",
+        "CountryMenuEngine.js",
+        "motion-runtime.ts",
+        "CountryMenuEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/country-menu/solid.json",
+      "component": "CountryMenu",
+      "dependencies": [
+        "solid-js",
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { CountryMenu } from \"./CountryMenu.solid\";\n\nexport default function App() {\n  return <CountryMenu />;\n}",
+      "files": [
+        "CountryMenu.solid.tsx",
+        "CountryMenuEngine.js",
+        "motion-runtime.ts",
+        "CountryMenuEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/country-menu/preact.json",
+      "component": "CountryMenu",
+      "dependencies": [
+        "preact",
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { CountryMenu } from \"./CountryMenu.preact\";\n\nexport default function App() {\n  return <CountryMenu />;\n}",
+      "files": [
+        "CountryMenu.preact.tsx",
+        "CountryMenuEngine.js",
+        "motion-runtime.ts",
+        "CountryMenuEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/country-menu/vanilla.json",
+      "component": "CountryMenu",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { mount } from \"./CountryMenu\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "CountryMenu.ts",
+        "CountryMenuEngine.js",
+        "motion-runtime.ts",
+        "CountryMenuEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Open the language picker at the bottom and select a language. Use ↑ and ↓ to browse, Enter to select and Esc to close. Try the theme and column switches too.",
+    "zh": "点击底部的语言选项切换语言，也可用上下键浏览、回车选择、Esc 关闭。试试切换主题和列数。"
+  }
+}

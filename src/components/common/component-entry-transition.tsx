@@ -9,6 +9,7 @@ import { T } from "@/components/common/language-provider";
 import { syncScrollHeaderEvent } from "@/components/common/scroll-hide-header";
 import { ComponentDocHeader, MotionDemoFrame, MotionDemoSection } from "@/components/docs/component-doc-chrome";
 import { captureTitleLayout, mountTitleLayout, tweenTitleLayout, type TitleLayout } from "@/lib/component-title-motion";
+import { isHomeRoute } from "@/lib/home-route";
 import type { MotionDocLayout } from "@/lib/motion-doc-layout";
 
 import styles from "./component-entry-transition.module.css";
@@ -337,6 +338,8 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
     const click = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = event.target instanceof Element ? event.target : null;
+      // The document capture listener runs before a playing preview can stop bubbling.
+      if (target?.closest("[data-motion-preview]")) return;
       const navigation = target?.closest<HTMLAnchorElement>("a[href]");
       const destination = navigation ? new URL(navigation.href) : null;
       const collectionTarget = destination?.origin === location.origin && destination.pathname === collectionHref
@@ -367,7 +370,7 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
         return;
       }
       const quick = pathname === collectionHref;
-      if ((!quick && (pathname !== "/" || reduced.matches)) || document.documentElement.dataset.themeTransition) return;
+      if ((!quick && (!isHomeRoute(pathname) || reduced.matches)) || document.documentElement.dataset.themeTransition) return;
       const card = target?.closest<HTMLElement>("[data-component-card]");
       const link = card instanceof HTMLAnchorElement ? card : card?.querySelector<HTMLAnchorElement>("a[href]");
       const article = card?.closest<HTMLElement>("article, section");
@@ -396,6 +399,11 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
       // A cloned carousel card is no longer hovered; preserve the actual overlay
       // until the shared transition begins instead of abruptly dropping it.
       if (card.hasAttribute("data-component-home-card")) {
+        proxyMedia.style.backgroundColor = getComputedStyle(media).backgroundColor;
+        const artwork = media.querySelector(".marquee-art");
+        const frozenArtwork = proxyMedia.querySelector<HTMLElement>(".marquee-art");
+        if (artwork && frozenArtwork) frozenArtwork.style.scale = getComputedStyle(artwork).scale;
+        caption.style.color = getComputedStyle(sourceCaption).color;
         caption.style.opacity = getComputedStyle(sourceCaption).opacity;
         caption.style.transition = "none";
       }
@@ -589,7 +597,7 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
       if (returning) {
         const caption = targetCard!.querySelector("a")!;
         const position = box(caption);
-        if (previous.current?.origin === "/") {
+        if (isHomeRoute(previous.current?.origin)) {
           entry.caption.remove();
           entry.caption = snapshot(caption);
           entry.card.append(entry.caption);
@@ -666,7 +674,7 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
         if (entry.direction === "return" && pathname === entry.componentHref) return true;
         finish(); return true;
       }
-      const selector = pathname === "/components" ? "#components-title" : pathname.startsWith("/docs/") ? "[data-component-document]" : pathname === "/" ? "#gallery-heading" : "main";
+      const selector = pathname === "/components" ? "#components-title" : pathname.startsWith("/docs/") ? "[data-component-document]" : isHomeRoute(pathname) ? "#gallery-heading" : "main";
       const marker = [...document.querySelectorAll<HTMLElement>(selector)].find(node => {
         const candidate = node.closest<HTMLElement>("main");
         return candidate && node.getBoundingClientRect().width > 0 && (getComputedStyle(candidate).visibility !== "hidden" || (candidate === sourceMain.current && entry?.href === pathname));
@@ -685,7 +693,7 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
         if (window.location.pathname === collectionHref) {
           restore.current = null;
           marker?.closest(".page-enter")?.setAttribute("data-component-entry-page", collectionHref);
-          if (saved.origin === "/") link.scrollIntoView({ block: "center", behavior: "instant" });
+          if (isHomeRoute(saved.origin)) link.scrollIntoView({ block: "center", behavior: "instant" });
           else restoreCollectionScroll(saved.scrollY);
           link.focus({ preventScroll: true });
         }
@@ -700,7 +708,7 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
         slot.setAttribute("aria-busy", "true");
         slot.dataset.componentEntryState = "waiting";
       }
-      if (returning && previous.current?.origin === "/") {
+      if (returning && isHomeRoute(previous.current?.origin)) {
         const target = [...article.querySelectorAll<HTMLElement>("[data-component-card]")].find(node => node.dataset.componentCard === entry.componentHref);
         target?.scrollIntoView({ block: "center", behavior: "instant" });
       } else if (entry.quick) restoreCollectionScroll(returning ? entry.scrollY : 0);

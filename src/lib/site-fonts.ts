@@ -10,7 +10,7 @@ type FontConnection = EventTarget & {
   rtt?: number;
 };
 
-/** Keep the original Chinese font out of navigation and active browsing traffic. */
+/** UI glyphs ship with globals.css. Defer only the extra characters for user input. */
 export function loadChineseFonts(document: Document): () => void {
   const window = document.defaultView;
   if (!window || document.getElementById(FONT_STYLESHEET_ID)) return () => {};
@@ -70,5 +70,5 @@ export function loadChineseFonts(document: Document): () => void {
   return cleanup;
 }
 
-// Locale must be known before first paint; optional fonts start only after hydration.
+// Resolve the locale before first paint so English visits skip the Chinese UI subset.
 export const FONT_BOOTSTRAP_SCRIPT = `(function(){var locale="zh";try{locale=localStorage.getItem("leibox:locale")==="en"?"en":"zh";}catch{}document.documentElement.lang=locale==="en"?"en":"zh-CN";document.documentElement.dataset.locale=locale;})();`;

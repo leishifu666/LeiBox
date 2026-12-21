@@ -156,16 +156,16 @@ try {
   results.push({ networkFailure: true, keyboardSubmit: true, reducedMotionDuringSending: true });
 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  getMode = 'unconfigured';
-  await open();
-  await state('unavailable');
-  assert(await button.isDisabled());
-  assert.equal((await button.evaluate(sample)).loader.opacity, 0);
-  assert(await dialog.getByText('网站发信服务尚未配置，暂时无法直接提交。您可以使用下方邮件链接联系我。').isVisible());
-  getMode = 'abort';
-  await open();
-  await state('unavailable');
-  assert(await button.isDisabled());
+  for (const mode of ['unconfigured', 'abort']) {
+    getMode = mode;
+    await open();
+    await button.waitFor({ state: 'detached' });
+    const draft = dialog.locator('a[href^="mailto:"]');
+    await draft.waitFor({ state: 'visible' });
+    await dialog.locator('textarea').fill('组件 & motion');
+    const url = new URL(await draft.getAttribute('href'));
+    assert.equal(url.searchParams.get('body'), '组件 & motion');
+  }
   results.push({ serviceUnavailableStopsLoading: true, emailFallbackRetained: true });
 
   getMode = 'ready';

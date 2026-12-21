@@ -56,6 +56,7 @@
     "geist": "^1.7.2",
     "gsap": "3.12.7",
     "hanging-gallery-three": "npm:three@0.128.0",
+    "lenis": "^1.3.32",
     "lucide-react": "^1.24.0",
     "metal-fx": "2.0.11",
     "motion": "^12.42.2",

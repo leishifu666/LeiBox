@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 import { ThemeFavicon } from "@/components/common/theme-favicon";
+import { SmoothScroll } from "@/components/common/smooth-scroll";
 import { ThemeProvider } from "@/components/common/theme-provider";
 import { UrlStateProvider } from "@/components/common/url-state-provider";
 import { LanguageProvider } from "@/components/common/language-provider";
@@ -61,12 +62,16 @@ export const metadata: Metadata = {
     images: ["/leibox-og.png?v=ei-20261023"],
   },
   icons: {
-    icon: [{ url: "/favicon.svg?v=leibox-white-20261022", type: "image/svg+xml" }],
+    // Separate static marks prevent the browser from reusing the opposite theme's cached pixels.
+    icon: [
+      { url: "/logo-icon.svg?v=leibox-dark-20261222", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+      { url: "/leibox-mark.svg?v=leibox-light-20261222", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+    ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   manifest: "/site.webmanifest",
   other: {
-    "font-attribution": "Chinese typeface: MiSans VF by Xiaomi. https://hyperos.mi.com/font/zh/",
+    "font-attribution": "LeiBox Han Sans, a web subset of Adobe Source Han Sans CN VF. SIL OFL 1.1. /fonts/han-sans/OFL.txt",
   },
 };
 
@@ -95,6 +100,7 @@ export default function RootLayout({
         <ThemeProvider>
           <ThemeFavicon />
           <LanguageProvider><UrlStateProvider><LogoTransitionProvider><ComponentEntryTransition>{children}</ComponentEntryTransition></LogoTransitionProvider></UrlStateProvider></LanguageProvider>
+          <SmoothScroll />
         </ThemeProvider>
       </body>
     </html>

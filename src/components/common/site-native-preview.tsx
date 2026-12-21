@@ -30,8 +30,11 @@ export function SiteNativePreview({ slug, height, onReady }: { slug: SitePreview
       const css = document.createElement("style");
       css.textContent = interactionPreviewCss(slug).replace(/\bhtml\b|\bbody\b/g, ".motion-body")
         // The tutorial scales a desktop scene even on a narrow parent page.
-        + ".glass-folder-demo{grid-template-columns:repeat(3,minmax(0,1fr));padding:95px 45px 65px;gap:28px}.gf-demo-slot{padding-top:30px}";
+        + ".glass-folder-demo{min-height:var(--motion-height);grid-template-columns:repeat(3,minmax(0,1fr));padding:95px 45px 65px;gap:28px}.gf-demo-slot{padding-top:30px}"
+        + "canvas.gf-art{transition-property:transform}";
       root.append(css);
+      // Start at the poster pose. The full demo assembles each folder on entry.
+      root.querySelectorAll(".gf-root").forEach(folder => folder.setAttribute("data-entered", ""));
       const click = (selector: string) => root.querySelector<HTMLElement>(selector)?.click();
       const replay = () => {
         click(".gf-root .gf-hit");

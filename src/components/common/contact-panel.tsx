@@ -1,9 +1,11 @@
 "use client";
 
 import { gsap } from "gsap";
-import { X } from "lucide-react";
+import { ArrowUpRight, Box, MessageSquare, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
+import { CopyButton } from "@/components/docs/copy-button";
+import styles from "./contact-panel.module.css";
 import { GrowingPanel } from "@/components/common/growing-panel";
 import { ClassicSubmitButton, type SubmissionButtonState } from "@/components/common/classic-submit-button";
 import { getContactTrigger, setContactOpen, useContactOpen } from "@/components/common/contact-button";
@@ -15,10 +17,6 @@ type Delivery = "checking" | "ready" | "unconfigured" | "unavailable";
 type Fields = { name: string; email: string; topic: "message" | "submission"; message: string; url: string; website: string };
 type FieldErrors = Partial<Record<"message" | "email" | "url", string>>;
 const EMPTY_FIELDS: Fields = { name: "", email: "", topic: "message", message: "", url: "", website: "" };
-const INPUT_CLASS = "w-full rounded-lg border border-border bg-background/50 px-3.5 py-2.5 text-sm leading-[21px] text-foreground outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-foreground/35 focus:border-foreground focus:ring-1 focus:ring-foreground disabled:opacity-60 dark:border-white/35 dark:bg-white/[0.045] dark:hover:border-white/40 dark:focus:border-foreground aria-invalid:border-destructive aria-invalid:bg-destructive/5 aria-invalid:focus:ring-destructive dark:aria-invalid:border-destructive max-[500px]:text-base motion-reduce:transition-none";
-const FIELD_CLASS = "flex items-baseline justify-between gap-2 text-[13px] leading-5 font-medium";
-const GROUP_CLASS = "mb-5 flex flex-col gap-2 last:mb-0";
-
 function errorCopy(status: number, error: unknown) {
   if (status === 503) return "Email is unavailable. Please use email instead.";
   if (status === 429) return "Too many messages. Try again later.";
@@ -50,6 +48,8 @@ export function ContactPanel() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [validationAttempt, setValidationAttempt] = useState(0);
   const busy = status === "loading";
+  const emailOnly = delivery === "unconfigured" || delivery === "unavailable";
+  const submission = fields.topic === "submission";
   const submitState: SubmissionButtonState = delivery === "checking" ? "checking" : delivery !== "ready" ? "unavailable"
     : busy ? "loading" : status === "success" ? "success" : Object.keys(fieldErrors).length ? "invalid" : status;
   const submitLabel = submitState === "checking" ? "Checking…" : busy ? "Sending…" : status === "success" ? "Submitted"
@@ -133,6 +133,16 @@ export function ContactPanel() {
     if (status === "error" || status === "success") { setStatus("idle"); setError(""); }
   };
 
+  // A direct submission entry selects the right tab without discarding a draft.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open && !busy && status !== "success") {
+      const topic = getContactTrigger()?.dataset.contactTopic === "submission" ? "submission" : "message";
+      if (topic !== fields.topic) update("topic", topic);
+    }
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy || status === "success" || delivery !== "ready") return;
@@ -152,7 +162,8 @@ export function ContactPanel() {
     setFieldErrors(next);
     if (Object.keys(next).length) {
       setValidationAttempt(current => current + 1);
-      if (next.message) messageRef.current?.focus();
+      if (submission && next.url) urlRef.current?.focus();
+      else if (next.message) messageRef.current?.focus();
       else if (next.url) urlRef.current?.focus();
       else emailRef.current?.focus();
       return;
@@ -178,9 +189,21 @@ export function ContactPanel() {
     }
   }
 
-  const subject = fields.topic === "submission" ? "UI component submission" : "Website message";
-  const mailBody = [fields.name && `Name: ${fields.name}`, fields.email && `Reply to: ${fields.email}`, fields.url && `Link: ${fields.url}`, "", fields.message].join("\n");
+  const subject = submission ? "UI component submission" : "Website message";
+  const details = [fields.name && `Name: ${fields.name}`, fields.email && `Reply to: ${fields.email}`, fields.url && `Link: ${fields.url}`].filter(Boolean);
+  const mailBody = [...details, "", fields.message].join("\n").trim();
   const mailto = `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+
+  const linkField = (
+    <div className={styles.field}>
+      <label htmlFor={`${id}-url`}>
+        <span>{t(submission ? "Link to the demo or source" : "Reference link")}</span>
+        {fields.topic === "message" ? <span className={styles.optional}>{t("Optional")}</span> : null}
+      </label>
+      <input ref={urlRef} id={`${id}-url`} name="url" type="url" inputMode="url" required={submission} placeholder="https://" maxLength={2048} value={fields.url} disabled={busy} onChange={(event) => update("url", event.target.value)} aria-invalid={fieldErrors.url ? true : undefined} aria-describedby={fieldErrors.url ? `${id}-url-error` : undefined} />
+      {fieldErrors.url ? <p id={`${id}-url-error`} role="alert" className="text-xs leading-5 text-destructive">{t(fieldErrors.url)}</p> : null}
+    </div>
+  );
 
   return (
     <GrowingPanel
@@ -193,51 +216,43 @@ export function ContactPanel() {
       kind="contact"
       labelledBy={id + "-title"}
     >
-      <header className="flex shrink-0 items-center justify-between border-b border-border/60 px-6 py-[18px] dark:border-white/12">
-        <h2 ref={titleRef} id={`${id}-title`} tabIndex={-1} className="text-base leading-5 font-semibold outline-none">{t("Contact and submissions")}</h2>
-        <button type="button" onClick={() => closeRef.current()} aria-label={t("Close contact form")}
-          className="-m-2 grid size-9 place-items-center rounded-[8px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none">
-          <X aria-hidden className="size-5" strokeWidth={1.75} />
-        </button>
-      </header>
-
-      <form onSubmit={submit} noValidate className="flex min-h-0 flex-col">
-        <div className="scrollbar-none min-h-0 flex-1 overflow-y-auto overscroll-contain p-6">
-          <fieldset ref={topicTrackRef} className="relative isolate mb-6 flex gap-1 rounded-lg bg-muted/80 p-1 dark:bg-white/[0.055]">
+      <h2 ref={titleRef} id={id + "-title"} tabIndex={-1} className="sr-only">{t("Contact and submissions")}</h2>
+      <form onSubmit={submit} noValidate className={styles.form}>
+        <div className={styles.header}>
+          <fieldset ref={topicTrackRef}>
             <legend className="sr-only">{t("Message type")}</legend>
-            <span ref={topicIndicatorRef} aria-hidden="true" className="pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-6px)] rounded-[6px] bg-background/90 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.02)] dark:bg-white/[0.16] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_4px_rgba(0,0,0,0.25)]" />
-            {([ ["message", "Message"], ["submission", "Recommend"] ] as const).map(([value, label]) => (
-              <label key={value} className="relative z-10 flex-1 cursor-pointer text-center">
-                <input type="radio" name="topic" value={value} checked={fields.topic === value} disabled={busy} onChange={() => update("topic", value)} className="peer sr-only" />
-                <span className="block rounded-[6px] py-1.5 text-[13.5px] leading-5 font-medium text-muted-foreground transition-colors peer-checked:text-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground peer-disabled:opacity-60 motion-reduce:transition-none">{t(label)}</span>
+            <span ref={topicIndicatorRef} className={styles.indicator} aria-hidden />
+            {([["message", "Message", MessageSquare], ["submission", "Recommend", Box]] as const).map(([value, label, Icon]) => (
+              <label key={value}>
+                <input type="radio" name="topic" value={value} checked={fields.topic === value} disabled={busy}
+                  onChange={() => update("topic", value)} className="sr-only" />
+                <span><Icon aria-hidden size={17} strokeWidth={1.75} />{t(label)}</span>
               </label>
             ))}
           </fieldset>
-
-          <div className={GROUP_CLASS}>
-            <label htmlFor={`${id}-message`} className={FIELD_CLASS}>{t(fields.topic === "submission" ? "Recommendation" : "Your message")}</label>
-            <textarea ref={messageRef} id={`${id}-message`} name="message" rows={3} required minLength={10} maxLength={6000} value={fields.message} disabled={busy} onChange={(event) => update("message", event.target.value)} aria-invalid={fieldErrors.message ? true : undefined} aria-describedby={fieldErrors.message ? `${id}-message-error` : undefined} className={`${INPUT_CLASS} scrollbar-none min-h-[100px] max-h-80 resize-y`} />
+          <button type="button" onClick={() => closeRef.current()} aria-label={t("Close contact form")} className={styles.close}>
+            <X aria-hidden size={18} strokeWidth={1.75} />
+          </button>
+        </div>
+        <div className={styles.body}>
+          {submission && linkField}
+          <div className={styles.field}>
+            <label htmlFor={`${id}-message`}>{t(submission ? "Recommendation" : "Your message")}</label>
+            <textarea ref={messageRef} id={`${id}-message`} name="message" rows={4}
+              placeholder={t(submission ? "What makes this interaction worth trying?" : "What would you like to share?")}
+              required minLength={10} maxLength={6000} value={fields.message} disabled={busy} onChange={(event) => update("message", event.target.value)} aria-invalid={fieldErrors.message ? true : undefined} aria-describedby={fieldErrors.message ? `${id}-message-error` : undefined} />
             {fieldErrors.message ? <p id={`${id}-message-error`} role="alert" className="text-xs leading-5 text-destructive">{t(fieldErrors.message)}</p> : null}
           </div>
-
-          <div className={GROUP_CLASS}>
-            <label htmlFor={`${id}-url`} className={FIELD_CLASS}>
-              <span>{t(fields.topic === "submission" ? "Component link" : "Reference link")}</span>
-              {fields.topic === "message" ? <span className="text-xs font-normal text-muted-foreground">{t("Optional")}</span> : null}
-            </label>
-            <input ref={urlRef} id={`${id}-url`} name="url" type="url" inputMode="url" required={fields.topic === "submission"} placeholder="https://" maxLength={2048} value={fields.url} disabled={busy} onChange={(event) => update("url", event.target.value)} aria-invalid={fieldErrors.url ? true : undefined} aria-describedby={fieldErrors.url ? `${id}-url-error` : undefined} className={INPUT_CLASS} />
-            {fieldErrors.url ? <p id={`${id}-url-error`} role="alert" className="text-xs leading-5 text-destructive">{t(fieldErrors.url)}</p> : null}
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 max-[500px]:grid-cols-1 max-[500px]:gap-0">
-            <div className={GROUP_CLASS}>
-              <label htmlFor={`${id}-email`} className={FIELD_CLASS}>{t("Your email")}</label>
-              <input ref={emailRef} id={`${id}-email`} name="email" type="email" inputMode="email" autoComplete="email" required maxLength={254} placeholder="name@example.com" value={fields.email} disabled={busy} onChange={(event) => update("email", event.target.value)} aria-invalid={fieldErrors.email ? true : undefined} aria-describedby={fieldErrors.email ? `${id}-email-error` : undefined} className={INPUT_CLASS} />
+          {!submission && linkField}
+          <div className={styles.details}>
+            <div className={styles.field}>
+              <label htmlFor={`${id}-email`}>{t("Your email")}</label>
+              <input ref={emailRef} id={`${id}-email`} name="email" type="email" inputMode="email" autoComplete="email" required maxLength={254} placeholder="name@example.com" value={fields.email} disabled={busy} onChange={(event) => update("email", event.target.value)} aria-invalid={fieldErrors.email ? true : undefined} aria-describedby={fieldErrors.email ? `${id}-email-error` : undefined} />
               {fieldErrors.email ? <p id={`${id}-email-error`} role="alert" className="text-xs leading-5 text-destructive">{t(fieldErrors.email)}</p> : null}
             </div>
-            <div className={GROUP_CLASS}>
-              <label htmlFor={`${id}-name`} className={FIELD_CLASS}><span>{t("Your name")}</span><span className="text-xs font-normal text-muted-foreground">{t("Optional")}</span></label>
-              <input id={`${id}-name`} name="name" autoComplete="name" maxLength={80} value={fields.name} disabled={busy} onChange={(event) => update("name", event.target.value)} className={INPUT_CLASS} />
+            <div className={styles.field}>
+              <label htmlFor={`${id}-name`}><span>{t("Your name")}</span><span className={styles.optional}>{t("Optional")}</span></label>
+              <input id={`${id}-name`} name="name" autoComplete="name" placeholder={t("How should I address you?")} maxLength={80} value={fields.name} disabled={busy} onChange={(event) => update("name", event.target.value)} />
             </div>
           </div>
 
@@ -245,16 +260,25 @@ export function ContactPanel() {
             <label htmlFor={`${id}-website`}>Website</label>
             <input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" value={fields.website} onChange={(event) => update("website", event.target.value)} />
           </div>
-          {error ? <p role="alert" className="mt-3 text-xs leading-5 text-destructive">{t(error)}</p> : null}
-          {delivery === "unconfigured" ? <p role="status" className="mt-3 text-xs leading-5 text-muted-foreground">{t("Contact email is not configured yet. Please use the email link below.")}</p> : null}
-          {delivery === "unavailable" ? <p role="status" className="mt-3 text-xs leading-5 text-muted-foreground">{t("Email is unavailable. Please use email instead.")}</p> : null}
+          {error ? <p role="alert" className="text-xs leading-5 text-destructive">{t(error)}</p> : null}
         </div>
-
-        <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-border/60 bg-background/20 px-6 py-4 dark:border-white/12 dark:bg-white/[0.025] max-[500px]:pb-[calc(1rem+env(safe-area-inset-bottom))]">
-          <a href={mailto} className="rounded-lg text-[13px] text-muted-foreground transition-colors hover:text-foreground hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none">{t("Use email")}</a>
+        <footer className={styles.footer}>
           <span role="status" aria-live="polite" className="sr-only">{busy ? t("Sending…") : status === "success" ? t("Message submitted") : ""}</span>
-          <ClassicSubmitButton type="submit" state={submitState} feedbackVersion={validationAttempt} active={open}
-            disabled={busy || status === "success" || delivery !== "ready"}>{t(submitLabel)}</ClassicSubmitButton>
+          {emailOnly ? (
+            <>
+              <div className={styles.address}>
+                <span>{RECIPIENT}</span>
+                <CopyButton text={RECIPIENT} className="shrink-0 px-1.5" />
+              </div>
+              <a className={styles.compose} href={mailto}>{t("Open email")}<ArrowUpRight aria-hidden size={16} /></a>
+            </>
+          ) : (
+            <>
+              <a className={styles.alt} href={mailto}>{t("Use email")}</a>
+              <ClassicSubmitButton type="submit" state={submitState} feedbackVersion={validationAttempt} active={open}
+                disabled={busy || status === "success" || delivery !== "ready"}>{t(submitLabel)}</ClassicSubmitButton>
+            </>
+          )}
         </footer>
       </form>
     </GrowingPanel>

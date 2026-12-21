@@ -1,0 +1,27 @@
+/* The button is whatever its page makes it; this only adds what the cat needs. Inside the disc the cat is a hole
+   in it, as in the mark. Whatever of it is outside the disc is drawn over the button in the button's ink, with its
+   eyes and a thin edge in `--cat`, which has to be the button's own ground at that moment. */
+.button { position: relative; isolation: isolate; overflow: hidden; --cat: var(--stage-plain, #f4f4f4); }
+@media (hover: hover) and (pointer: fine) {
+  .button:not(:disabled):hover { --cat: color-mix(in oklab, var(--ul-fg, #000) 6%, var(--stage-plain, #f4f4f4)); }
+}
+
+.mark { display: block; flex: none; }
+.mark svg { display: block; }
+
+/* At rest it is GitHub's mark and nothing else. Once the cat stirs, the mark is a plain disc and the cat is ours. */
+.disc { display: none; }
+.button[data-alive] .whole { display: none; }
+.button[data-alive] .disc { display: block; }
+
+.cat { position: absolute; inset: 0; display: none; width: 100%; height: 100%; max-width: none; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.button[data-alive] .cat { display: block; }
+.ink { color: currentColor; fill: currentColor; stroke: currentColor; }
+.ground { color: var(--cat); fill: var(--cat); stroke: var(--cat); transition: color var(--ul-dur-fast, 150ms) var(--ul-ease-out, ease-out), fill var(--ul-dur-fast, 150ms) var(--ul-ease-out, ease-out), stroke var(--ul-dur-fast, 150ms) var(--ul-ease-out, ease-out); }
+
+/* The button when its page gives it no class of its own: the sign-in page's gray pill. */
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 186px; height: 48px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--stage-plain, #f4f4f4); color: var(--ul-fg, #000); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color var(--ul-dur-fast, 150ms) var(--ul-ease-out, ease-out), transform var(--ul-dur-fast, 150ms) var(--ul-ease-out, ease-out); }
+.pill:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.pill:disabled { opacity:.5; cursor:default; }
+.pill:not(:disabled):active { transform: scale(.985); }
+@media (hover: hover) and (pointer: fine) { .pill:not(:disabled):hover { background: color-mix(in oklab, var(--ul-fg, #000) 6%, var(--stage-plain, #f4f4f4)); } }

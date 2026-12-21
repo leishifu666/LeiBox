@@ -15,13 +15,20 @@ export const warmThemeSweep = () => { void loadThemeSweep().catch(() => {}); };
 export type GlassTheme = 'light' | 'dark';
 
 /** The callback commits the host's theme inside the engine's view transition. */
-export function turnGlassTheme(next: GlassTheme, control: HTMLElement | undefined, change: () => void) {
+export function turnGlassTheme(next: GlassTheme, control: HTMLElement | undefined, change: (theme: GlassTheme) => void) {
+  const commit = () => change(next);
   if (!control || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    change();
+    commit();
     return;
   }
-  void loadThemeSweep().then(({sweepFrom, sweepPage}) => {
+  void loadThemeSweep().then(({sweepFrom, sweepPage, reverseBand}) => {
+    if (reverseBand()) return;
     const {at,keep,above}=sweepFrom(control,'center');
-    if (!sweepPage({at,keep,above,from:'top',colors:null,tune:{...THEME_TURN,palette:THEME_PALETTE[next]},work:Promise.resolve(),change})) change();
-  },change);
+    if (!sweepPage({
+      at, keep, above, from: 'top', colors: null, leanPageUnderBand: false,
+      tune: { ...THEME_TURN, palette: THEME_PALETTE[next] },
+      work: Promise.resolve(), change: commit,
+      restore: () => change(next === 'dark' ? 'light' : 'dark'),
+    })) commit();
+  }, commit);
 }

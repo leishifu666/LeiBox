@@ -8,6 +8,7 @@ import { DISTORTION_WAVES_PROMPT } from "./distortion-waves.mjs";
 import { librariesDevEntries } from "./libraries-dev.ts";
 import { THINKING_ORB_ENTRY } from "./thinking-orb.ts";
 import { UPLOAD_TILE_ENTRY } from "./upload-tile.ts";
+import { menuCatEntries } from "./menu-cat.ts";
 import { METABALL_MENU_ENTRY } from "./metaball-menu.ts";
 import { FOCUS_SWITCH_PROMPT } from "./focus-switch.mjs";
 import { BLISTER_DROPDOWN_PROMPT } from "./blister-dropdown.mjs";
@@ -99,6 +100,7 @@ export interface MotionEntry {
 }
 
 export const INTERACTION_COMPONENTS: MotionEntry[] = [
+  ...menuCatEntries,
   ...LIQUID_GLASS_ENTRIES,
   ...navigationEntries,
   GLASS_BADGE_UPGRADE_ENTRY,

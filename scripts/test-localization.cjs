@@ -65,8 +65,14 @@ async function run() {
     check('Chinese search finds Glass', await result.count(), 1);
     await search.fill('glass');
     check('English search works in Chinese locale', await result.count(), 1);
+    const glassObject = page.getByRole('dialog').getByRole('button', { name: '玻璃物体', exact: true });
+    check('Glass Object appears once alongside Glass', await glassObject.count(), 1);
+    await search.fill('玻璃透镜 magnify');
+    check('Extra keywords still find the catalog result', await result.count(), 1);
+    check('Changing the query removes unrelated results', await glassObject.count(), 0);
     await search.fill('zzzz-unknown-component');
     check('No-result text is Chinese', (await page.getByRole('dialog').innerText()).includes('没有找到'), true);
+    check('Empty search leaves no stale results', await page.getByRole('dialog').locator('button[data-active]').count(), 0);
     await search.fill('玻璃透镜');
     await result.click();
     await page.waitForURL('**/docs/components/glass');

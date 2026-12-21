@@ -22,7 +22,7 @@ export function useThemeToggle() {
     const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
     const control = source ?? Array.from(document.querySelectorAll<HTMLElement>("[data-theme-toggle]"))
       .find(element => element.getClientRects().length > 0);
-    turnGlassTheme(next, control, () => changeTheme(next));
+    turnGlassTheme(next, control, changeTheme);
   }, [changeTheme]);
   return { resolvedTheme, toggleTheme, changeTheme };
 }

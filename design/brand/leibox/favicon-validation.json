@@ -1,11 +1,39 @@
 {
+  "tabs": {
+    "light": {
+      "size": 32,
+      "cornerAlpha": 0,
+      "letterAlpha": 0,
+      "opaque": 425,
+      "wrongColor": 0,
+      "pass": true
+    },
+    "dark": {
+      "size": 32,
+      "cornerAlpha": 0,
+      "letterAlpha": 0,
+      "opaque": 425,
+      "wrongColor": 0,
+      "pass": true
+    }
+  },
   "svg": {
-    "size": 32,
-    "cornerAlpha": 0,
-    "letterAlpha": 0,
-    "opaque": 425,
-    "nonWhite": 0,
-    "pass": true
+    "light": {
+      "size": 32,
+      "cornerAlpha": 0,
+      "letterAlpha": 5,
+      "opaque": 430,
+      "wrongColor": 0,
+      "pass": true
+    },
+    "dark": {
+      "size": 32,
+      "cornerAlpha": 0,
+      "letterAlpha": 5,
+      "opaque": 430,
+      "wrongColor": 0,
+      "pass": true
+    }
   },
   "ico": [
     {
@@ -13,7 +41,7 @@
       "cornerAlpha": 0,
       "letterAlpha": 2,
       "opaque": 104,
-      "nonWhite": 0,
+      "wrongColor": 0,
       "pass": true
     },
     {
@@ -21,7 +49,7 @@
       "cornerAlpha": 0,
       "letterAlpha": 0,
       "opaque": 425,
-      "nonWhite": 0,
+      "wrongColor": 0,
       "pass": true
     },
     {
@@ -29,7 +57,7 @@
       "cornerAlpha": 0,
       "letterAlpha": 0,
       "opaque": 967,
-      "nonWhite": 0,
+      "wrongColor": 0,
       "pass": true
     }
   ],

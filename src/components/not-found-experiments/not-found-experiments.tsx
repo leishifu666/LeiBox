@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 
+import { Navbar } from "@/components/landing/navbar";
 import { InteractionPreview } from "@/components/common/interaction-preview";
 import { T, useLanguage } from "@/components/common/language-provider";
 import { PreviewVideo } from "@/components/common/preview-video";
@@ -93,7 +94,7 @@ function NotFoundDesign({ design, typography, items, preview = false }: {
 
   return (
     <div ref={root} className={`${styles.page} ${orbit ? styles.orbit : styles.brand}`} data-404-design={design} data-404-font={typography}>
-      <header className={styles.header}>
+      {orbit && !preview ? <Navbar /> : <header className={styles.header}>
         <Link href="/" target={target} prefetch={preview ? false : undefined} aria-label={zh ? "LeiBox 首页" : "LeiBox home"} className={styles.logoLink}>
           <SiteLogo navigation className={styles.wordmark} />
         </Link>
@@ -109,7 +110,7 @@ function NotFoundDesign({ design, typography, items, preview = false }: {
           <span className={styles.headerNote}><T>ERROR 404</T></span>
           <ThemeToggle />
         </div> : <span className={styles.headerNote}><T>404 EXPLORATIONS</T></span>}
-      </header>
+      </header>}
 
       {orbit ? (
         <main className={styles.orbitMain}>

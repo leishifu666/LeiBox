@@ -46,6 +46,25 @@ function IframeMotionPreview({ slug, name, width, height, responsive = false, po
   useEffect(() => {
     if (isLiquidGlass(slug)) iframe.current?.contentWindow?.postMessage({type:"leibox-liquid-glass-theme",theme:resolvedTheme},"*");
   }, [slug, resolvedTheme, html, version]);
+  useEffect(() => {
+    if (slug !== "github-cat" || !html) return;
+    // A single fast move out of the sandbox can skip pointerleave inside the iframe.
+    const returnToPage = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || event.target === iframe.current) return;
+      iframe.current?.contentWindow?.postMessage({ type: "leibox-preview-pointer-exit" }, "*");
+      window.removeEventListener("pointermove", returnToPage, true);
+    };
+    const track = (event: MessageEvent) => {
+      if (event.source === iframe.current?.contentWindow && event.data?.type === "leibox-preview-pointer-enter") {
+        window.addEventListener("pointermove", returnToPage, true);
+      }
+    };
+    window.addEventListener("message", track);
+    return () => {
+      window.removeEventListener("message", track);
+      window.removeEventListener("pointermove", returnToPage, true);
+    };
+  }, [html, slug]);
   const explicitReady = slug === "glass-badge-upgrade" || library || slug === "deadwax-vinyl-shelf" || slug === "dot-status";
   const failed = started && content.key === key && content.failed;
   useEffect(() => {

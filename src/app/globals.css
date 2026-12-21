@@ -3,8 +3,17 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./typeset.css";
+@import "./site.css";
 
 @custom-variant dark (&:is(.dark *));
+
+/* Source Han Sans CN VF, subset for the UI. OFL 1.1: /fonts/han-sans/OFL.txt */
+@font-face {
+  font-family: "LeiBox Han Sans";
+  src: url("./fonts/han-ui.woff2") format("woff2");
+  font-weight: 250 900;
+  font-display: swap;
+}
 
 html[data-locale="zh"], html[lang="zh-CN"] {
   font-family: var(--font-site-sans);
@@ -18,7 +27,6 @@ html[data-locale="zh"] h1.hero-enter, html[lang="zh-CN"] h1.hero-enter {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-site-sans);
-  /* Put MiSans before generic fallbacks so Chinese in code also stays consistent. */
   --font-mono: "GeistMono", var(--font-chinese), monospace;
   --font-heading: var(--font-site-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -59,8 +67,15 @@ html[data-locale="zh"] h1.hero-enter, html[lang="zh-CN"] h1.hero-enter {
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+:root:lang(zh) {
+  --font-chinese: "LeiBox Han Sans", var(--font-chinese-system);
+  --page-title-weight: 500;
+}
+
 :root {
-  --font-chinese: "MiSans VF", "MiSans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui;
+  --font-chinese-system: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui;
+  --font-chinese: var(--font-chinese-system);
+  --page-title-weight: 650;
   --font-site-sans: var(--font-geist-sans), var(--font-chinese), sans-serif;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

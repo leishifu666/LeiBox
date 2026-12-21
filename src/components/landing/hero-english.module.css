@@ -48,16 +48,9 @@
 /* 移动端 (< 640px) 精准字号适配 */
 @media (max-width: 639px) {
   :global(html[lang="en"]) .copy h1[data-hero-title] {
-    /* 
-      基于实测数据拟合的公式: 
-      260px宽时得 ~30.1px (甜点30px)
-      315px宽时得 ~34.7px (甜点31-36px)
-      330px宽时得 ~36.0px (甜点32-38px)
-      354px宽时得 ~38.0px (甜点34-40px)
-    */
-    font-size: clamp(30px, calc(8.5cqw + 8px), 44px);
+    /* 去掉文案容器两侧的 10px 内缩后，仍按原来的可用宽度计算字号。 */
+    font-size: clamp(30px, calc((100cqw - 1.25rem) * .085 + 8px), 44px);
     max-width: 100%;
-    /* 恢复 balance，依赖上述精准字号即可完美两行 */
     text-wrap: balance;
   }
   
@@ -69,5 +62,18 @@
   
   :global(html[lang="en"]) .copy div[data-hero-actions] {
     margin-top: 2rem;
+  }
+
+  :global(html[lang="en"]) .copy [data-hero-actions] a {
+    padding-inline: clamp(12px, 4vw, 20px);
+    font-size: 14px;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 355px) {
+  :global(html[lang="en"]) .copy [data-hero-actions] {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

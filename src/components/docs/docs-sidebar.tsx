@@ -13,7 +13,6 @@ import {
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
-import { SiteLogo } from "@/components/common/site-logo";
 import {
   COMPONENTS,
   isLightVideo,
@@ -301,17 +300,7 @@ export function DocsSidebar() {
   }, [scrollEl]);
 
   return (
-    <aside className="fixed top-4 bottom-4 left-4 z-40 hidden w-60 flex-col rounded-2xl border border-border/60 bg-background/70 backdrop-blur-xl backdrop-saturate-150 [view-transition-name:docs-sidebar] lg:flex">
-      <div className="px-5 pt-5 pb-4">
-        <Link prefetch={false}
-          href="/"
-          aria-label={t("LeiBox home")}
-          className="inline-block transition-opacity duration-150 hover:opacity-70"
-        >
-          <SiteLogo navigation />
-        </Link>
-      </div>
-
+    <aside className="docs-rail hidden lg:flex [view-transition-name:docs-sidebar]">
       <nav
         ref={setScrollEl}
         aria-label={t("Docs")}

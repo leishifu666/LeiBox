@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/components/common/language-provider";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, X } from "lucide-react";
@@ -103,7 +104,13 @@ export function DocsMobileNav() {
                   aria-label={t("Docs")}
                   className="flex-1 overflow-y-auto pr-4 pb-5 pl-3"
                 >
+                  <Link href="/" onClick={() => setOpen(false)} className="mb-4 block rounded-xl px-2 py-2 text-sm hover:bg-muted">{t("Home")}</Link>
                   <DocsNavList onNavigate={() => setOpen(false)} />
+                  <div className="mt-4 grid gap-2 border-t px-2 py-4 text-sm text-muted-foreground">
+                    <Link href="/#faq-heading" onClick={() => setOpen(false)}>{t("FAQ")}</Link>
+                    <Link href="/copyright" onClick={() => setOpen(false)}>{t("Sources and permissions")}</Link>
+                    <Link href="/privacy" onClick={() => setOpen(false)}>{t("Privacy")}</Link>
+                  </div>
                 </nav>
 
               </motion.div>

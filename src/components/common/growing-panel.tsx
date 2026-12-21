@@ -2,6 +2,7 @@
 
 import { gsap } from "gsap";
 import { useLayoutEffect, useRef, type MouseEvent, type ReactNode, type RefObject } from "react";
+import { cn } from "@/lib/utils";
 
 type GrowingPanelProps = {
   open: boolean;
@@ -153,9 +154,25 @@ export function GrowingPanel({ open, onOpenChange, trigger, triggerSelector, clo
       onClose={() => { if (!dialogRef.current?.open) onOpenChange(false); }}
       onPointerDown={(event) => { backdropStartRef.current = outside(event); }}
       onClick={(event) => { if (backdropStartRef.current && outside(event)) closeRef.current(); backdropStartRef.current = false; }}
-      className="fixed inset-0 m-0 h-[100dvh] w-screen max-h-none max-w-none place-items-center overflow-hidden border-0 bg-transparent p-0 text-foreground outline-none backdrop:bg-white/40 backdrop:backdrop-blur-md backdrop:opacity-[var(--panel-backdrop-opacity,1)] dark:backdrop:bg-black/40 [&[open]]:grid"
+      className={cn(
+        "fixed inset-0 m-0 h-[100dvh] w-screen max-h-none max-w-none place-items-center overflow-hidden border-0 bg-transparent p-0 text-foreground outline-none backdrop:backdrop-blur-md backdrop:opacity-[var(--panel-backdrop-opacity,1)] [&[open]]:grid",
+        kind === "contact"
+          ? "backdrop:bg-black/20 backdrop:backdrop-blur-[6px] dark:backdrop:bg-black/55"
+          : "backdrop:bg-white/40 dark:backdrop:bg-black/40",
+      )}
     >
-      <section ref={surfaceRef} data-panel-surface data-contact-surface={kind === "contact" ? "" : undefined} data-search-surface={kind === "search" ? "" : undefined} className="relative flex max-h-[calc(100svh-40px)] w-[440px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border/60 bg-background/85 text-foreground shadow-xl shadow-black/10 [--muted-foreground:oklch(0.5_0_0)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/[0.18] dark:shadow-black/40 dark:[--muted-foreground:oklch(0.74_0_0)] data-[contact-surface]:rounded-[16px]">
+      <section
+        ref={surfaceRef}
+        data-panel-surface
+        data-contact-surface={kind === "contact" ? "" : undefined}
+        data-search-surface={kind === "search" ? "" : undefined}
+        className={cn(
+          "relative flex max-h-[calc(100svh-40px)] w-[440px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border/60 text-foreground shadow-xl shadow-black/10 [--muted-foreground:oklch(0.5_0_0)] dark:border-white/[0.18] dark:shadow-black/40 dark:[--muted-foreground:oklch(0.74_0_0)]",
+          kind === "contact"
+            ? "w-[492px] rounded-[24px] border-black/[.07] bg-background text-[var(--ink)] shadow-[0_20px_70px_-15px_#0003,0_2px_8px_#00000008] dark:border-white/10 dark:bg-[#1b1b1b]"
+            : "bg-background/85 backdrop-blur-xl backdrop-saturate-150",
+        )}
+      >
         <div ref={contentRef} className="flex min-h-0 w-full flex-col">{children}</div>
       </section>
     </dialog>

@@ -123,7 +123,7 @@ test('website delivery budgets include scripts and fonts, not just the small HTM
  assert(paper.totalGzipBytes<150_000,'Paper document, CSS and JS together exceed 150 KB gzip');
  assert(paper.totalGzipBytes<paper.originalGzipBytes*.25,'Paper delivery must shrink by at least 75%');
  assert(manifest.components['album-cover-tunnel'].initialGzipBytes<600_000);
- assert.deepEqual(await fs.readFile(path.join(root,'out',manifest.chineseFontStylesheet)),await fs.readFile(path.join(root,'public/fonts/misans.css')),'Original MiSans CSS and notices must be byte-identical');
+ assert.deepEqual(await fs.readFile(path.join(root,'out',manifest.chineseFontStylesheet)),await fs.readFile(path.join(root,'public/fonts/han-sans.css')),'The optional Han Sans CSS must match its versioned copy');
 });
 
 test('the homepage points to the demo bundle without embedding it in its route data',async()=>{

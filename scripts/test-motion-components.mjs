@@ -261,6 +261,35 @@ try{
    if(item.framework==='react')await page.screenshot({path:path.join(OUT,`${item.slug}-native-${width}.png`)});
   }
   await page.setViewportSize({width:1200,height:1000});
+  if(item.slug==='country-menu'){
+   const picker=page.getByRole('combobox');
+   await picker.press('Enter');
+   await picker.press('ArrowUp');
+   await picker.press('Enter');
+   await expect(picker).toHaveAccessibleName('语言');
+   await expect(page.locator('[data-lang=zh]')).toHaveAttribute('aria-selected','true');
+   const tower=page.locator('[data-part="zh/temple"]');
+   await expect.poll(()=>tower.evaluate(n=>n.naturalWidth>0 && n.style.opacity==='1' && n.style.transform.includes('translateY'))).toBe(true);
+   await picker.click();
+   await page.locator('[data-lang=ja]').click();
+   await expect(picker).toHaveAccessibleName('言語');
+   await expect(page.locator('[data-land=ja] canvas')).toBeVisible();
+   await page.locator('[data-mode=dark]').click();
+   await expect(page.locator('[data-mode=dark]')).toHaveAttribute('aria-pressed','true');
+   await page.locator('button[aria-label="2"]').click();
+   await expect(page.locator('button[aria-label="2"]')).toHaveAttribute('aria-pressed','true');
+  }
+  if(item.slug==='github-cat'){
+   const button=page.getByRole('button',{name:'GitHub'});
+   await button.hover();
+   await expect(button).toHaveAttribute('data-alive','');
+   const head=button.locator('svg:last-child > g [data-part=head]').last();
+   await expect(head).toBeVisible();
+   await page.mouse.move(0,0);
+   await expect(button).not.toHaveAttribute('data-alive','',{timeout:9000});
+   await button.press('Enter');
+   await expect(button).toHaveAttribute('data-alive','');
+  }
   if (item.slug === 'upload-tile' && item.framework === 'react') {
    const remove = page.getByRole('button', {name: 'Remove brief.pdf', exact: true});
    await remove.waitFor();
@@ -577,6 +606,23 @@ try{
   }
   await page.evaluate(()=>window.__update({height:620}));await page.waitForFunction(()=>document.querySelector('#demo').querySelector('[data-motion-surface]').style.getPropertyValue('--motion-height')==='620px');
   await page.evaluate(()=>window.__mount('second'));await page.locator('#second [data-motion-surface]').waitFor();assert.equal(await page.locator('[data-motion-surface]').count(),2);
+  if(item.slug==='country-menu'){
+   await expect(page.locator('#second [role=combobox]')).toHaveAccessibleName('Language');
+   await expect(page.locator('#demo [role=combobox]')).toHaveAccessibleName('言語');
+   await page.evaluate(()=>window.__update({reducedMotion:true},'second'));
+   const picker=page.locator('#second [role=combobox]');
+   await picker.press('Enter');await picker.press('ArrowDown');await picker.press('Enter');
+   await expect(picker).toHaveAccessibleName('Sprache');
+   await expect(page.locator('#second [data-land=de]')).toBeHidden();
+  }
+  if(item.slug==='github-cat'){
+   await page.evaluate(()=>window.__update({label:'Source',reducedMotion:true},'second'));
+   const second=page.locator('#second button');
+   await expect(second).toHaveText('Source');await second.hover();
+   await expect(second).not.toHaveAttribute('data-alive','');
+   await expect(page.locator('#demo button')).toHaveText('GitHub');
+   await page.locator('#demo button').hover();
+  }
   if (item.slug.startsWith('nav-')) {
     const toggle = page.locator('#demo .toggle');
     await page.evaluate(() => {

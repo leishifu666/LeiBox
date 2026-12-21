@@ -1020,6 +1020,12 @@ function veilOf({ zone, along, lag, center, sideways, far }: { zone: number; alo
 }
 
 let playing = false
+let reverseCurrentBand: (() => boolean) | undefined
+
+/** A repeat press can retrace the same mask until its old picture is gone. */
+export function reverseBand() {
+  return reverseCurrentBand?.() ?? false
+}
 
 /** Whether a sweep can play here and now: not on a hidden page, not under reduced motion, and with view transitions. */
 const canSweep = () => typeof document !== 'undefined' && !document.hidden && typeof document.startViewTransition === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -1041,7 +1047,7 @@ const leanAround = (at: { x: number; y: number }, span: number | undefined, keep
  */
 function sinking(keep: Element | undefined, point: { x: number; y: number }, sink: number, from: number) {
   const el = sink > 0 && keep instanceof HTMLElement ? keep : null
-  if (!el) return { to: (_gather: number) => {}, end: () => {} }
+  if (!el) return { to: () => {}, end: () => {} }
   const box = el.getBoundingClientRect()
   const was = { origin: el.style.transformOrigin, transform: el.style.transform }
   el.style.transformOrigin = `${point.x - box.left}px ${point.y - box.top}px`
@@ -1093,13 +1099,17 @@ export type SweepOptions = {
   work: Promise<unknown>
   /** Turns the page. It runs inside the view transition, so what it returns is waited for (200 ms at most). */
   change: () => unknown
+  /** Only reversible theme bands may undo a committed change. Other controls remain single-shot. */
+  restore?: () => void
+  /** Set to false when a circular screenshot would cover a live page during a band. */
+  leanPageUnderBand?: boolean
 }
 
 /**
  * Turns the page behind a band. `false` when nothing plays (reduced motion, no WebGL, no view
  * transitions, a hidden page, or a sweep already on the screen): `change` is not called then.
  */
-export function sweepPage({ at: point, keep, under = keep, span, above, tune, work, change, ...own }: SweepOptions): boolean {
+export function sweepPage({ at: point, keep, under = keep, span, above, tune, work, change, restore, ...own }: SweepOptions): boolean {
   /** The numbers of this turn: `SWEEP`'s, with what this call brings of its own. */
   const S = { ...SWEEP, ...tune }
   const from = own.from ?? S.from
@@ -1117,8 +1127,8 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
     return false
   }
   playing = true
-  // What was pressed takes no second press until the turn is over. (It gets the focus back if it had it.)
-  const pressed = keep instanceof HTMLElement ? keep : null
+  // Keep reversible theme controls available while locking single-shot actions.
+  const pressed = !restore && keep instanceof HTMLElement ? keep : null
   const focused = pressed?.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null
   if (pressed) pressed.inert = true
   const { canvas, gl, at } = b
@@ -1127,9 +1137,10 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
   const H = innerHeight
   const dpr = Math.min(2, devicePixelRatio || 1)
 
-  // (A lean that a scroll ended on the way has left the page: the sweep starts one of its own, flat.)
+  // A live page can change between the initial capture and the colour sweep.
+  if (own.leanPageUnderBand === false) taken?.lean.end()
   const held = taken?.lean.canvas.isConnected ? taken : null
-  let lean: PageLean | null = held ? held.lean : leanAround(point, span, keep, above)
+  let lean: PageLean | null = own.leanPageUnderBand === false ? null : held?.lean ?? leanAround(point, span, keep, above)
   const leanFrom = held?.gather ?? 0
   const hazeFrom = held?.haze ?? 0
   const sunk = sinking(keep, point, S.sink, leanFrom)
@@ -1262,6 +1273,11 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
 
   let transition: ViewTransition | null = null
   let clips: Animation[] = []
+  let ended = false
+  let reversing = false
+  let lastTime = began
+  let pullTime = 0
+  let bandTime = 0
   /** What carries a view transition name of its own, on either page (`unname`). */
   const unnamed = new Set<Element>()
   /**
@@ -1274,7 +1290,22 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
     lean?.end()
     lean = null
   }
+  const onControl = (event: MouseEvent) => {
+    const rect = keep?.getBoundingClientRect()
+    return rect && event.clientX >= rect.left && event.clientX < rect.right &&
+      event.clientY >= rect.top && event.clientY < rect.bottom
+  }
+  // During a native transition Chromium can deliver a press to the root picture.
+  const forwardPress = (event: MouseEvent) => {
+    if (event.target === root && onControl(event) && keep instanceof HTMLElement) keep.click()
+  }
   const release = (event: Event) => {
+    if (restore) {
+      if (event.type === 'wheel') return
+      if (event instanceof PointerEvent && (onControl(event) || event.pointerType === 'touch')) return
+      if (event instanceof KeyboardEvent && (event.key.toLowerCase() === 'd' || event.target === keep ||
+        ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key))) return
+    }
     leave()
     if (event instanceof PointerEvent && event.isPrimary && event.button === 0) handOn(event)
   }
@@ -1283,6 +1314,7 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
     transition = null
     for (const clip of clips) clip.cancel()
     clips = []
+    removeEventListener('click', forwardPress, true)
     for (const type of INPUT) removeEventListener(type, release, true)
     root.removeAttribute('data-sweep')
     rename(unnamed)
@@ -1292,6 +1324,7 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
   }
   const run = () => {
     runAt = performance.now()
+    lastTime = runAt
     rampFrom = now.strength
     breakFrom = now.gather
     phase = 'run'
@@ -1370,6 +1403,7 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
             clips.push(fade)
           } catch {}
         }
+        if (restore) addEventListener('click', forwardPress, true)
         for (const type of INPUT) addEventListener(type, release, { capture: true, passive: true })
         run()
       },
@@ -1383,6 +1417,8 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
   }
 
   const finish = () => {
+    ended = true
+    reverseCurrentBand = undefined
     lean?.end()
     lean = null
     sunk.end()
@@ -1392,6 +1428,17 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
     if (pressed) {
       pressed.inert = false
       if (focused?.isConnected && document.activeElement === document.body) focused.focus({ preventScroll: true })
+    }
+  }
+  if (restore) {
+    reverseCurrentBand = () => {
+      if (phase === 'run' && !transition) {
+        // Only the transparent tail remains. Free its canvas for the next full turn.
+        finish()
+        return false
+      }
+      reversing = !reversing
+      return true
     }
   }
   // (The page is given the time it takes to lean in, however soon the work is done.)
@@ -1406,21 +1453,25 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
   )
 
   engine.drive(() => {
-    if (!playing) return false
+    if (ended) return false
     const time = performance.now()
+    const step = (time - lastTime) * (reversing ? -1.7 : 1)
+    lastTime = time
     let { gather, haze, progress, strength } = now
     /** The crest that leaves the slide: how far out it is, as a share of the lean's field, and how strong. */
     let crest = { along: 0, ring: 0 }
     if (phase === 'waiting' || phase === 'snap') {
       // (Over the beat as well: the page must not stand still while the blow waits.)
-      const pull = clamp((time - began) / (S.gather + S.beat))
+      pullTime = Math.min(S.gather + S.beat, pullTime + step)
+      if (reversing && pullTime <= 0) { finish(); return false }
+      const pull = clamp(pullTime / (S.gather + S.beat))
       // The page goes on leaning in after the slide has ended, from where the slide left it on
       // to `hold`, faster as it goes; a slide that took it further keeps it there.
       gather = leanFrom + Math.max(0, S.hold - leanFrom) * ease(pull) * pull
       haze = whole ? Math.max(hazeFrom, Math.min(1, gather)) : hazeFrom
       strength = (whole ? 1 : 0.55) * ease(pull)
       progress = S.peek * ease(pull)
-      if (phase === 'snap') {
+      if (phase === 'snap' && (!restore || pull >= 1)) {
         // The blow: the rest of the way in to `strike`, in a share of `snap` (less from where the lean already is).
         const top = Math.max(S.strike, snapFrom)
         const length = top > 0 ? S.snap * (1 - snapFrom / top) : 0
@@ -1431,7 +1482,13 @@ export function sweepPage({ at: point, keep, under = keep, span, above, tune, wo
         if (k >= 1) turn()
       }
     } else if (phase === 'run') {
-      const since = time - runAt
+      bandTime += step
+      if (reversing && bandTime <= 0) {
+        restore?.()
+        finish()
+        return false
+      }
+      const since = bandTime
       const k = clamp(since / S.run)
       const go = Math.max(0, 1 - since / S.release) ** 2
       gather = breakFrom * go

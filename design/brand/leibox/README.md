@@ -8,7 +8,8 @@
 - leibox-mark.png / leibox-mark-white.png：1024px 透明 PNG。
 - geometry.json：当前几何；geometry-before-spacing.json：调整前记录。
 - validation.json：独立几何、栅格、尺寸与在线文件校验。
-- 浏览器 favicon.svg / favicon.ico 使用透明底反白标志，无方形底板；ICO 含16/32/48px。favicon-validation.json 记录透明度和白色像素检查，favicon-head-validation.json 记录在线页面的图标缓存版本。
+- 浏览器标签页跟随浏览器配色偏好，浅色用黑标 `leibox-mark.svg`，深色用白标 `logo-icon.svg`。两种模式使用独立文件，避免浏览器复用另一种颜色的缓存。站内主题开关不改变标签页图标。单独访问的 `favicon.svg` 也支持明暗适配，`favicon.ico` 使用透明底黑标，包含 16、32、48 px 三种尺寸。
+- 启动本地网站后，运行 `node design/brand/leibox/check-favicon-head.mjs` 检查两种模式的图标地址，运行 `node design/brand/leibox/check-favicon.mjs` 检查 Chrome 渲染颜色、透明镂空和 ICO。默认地址为 `http://127.0.0.1:3000/`，可通过 `TEST_BASE_URL` 指定。
 
 重新生成：在项目根目录运行 node scripts/build-brand-assets.mjs。完整组合直接使用定稿的黑色 / 反白 SVG，不再用系统字体生成字标；网页分享图也使用同一组合。
 检查当前在线预览：运行 node scripts/verify-brand-assets.mjs（本地服务需已启动）。

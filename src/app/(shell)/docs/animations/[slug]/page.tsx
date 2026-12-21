@@ -11,6 +11,7 @@ import { INTERACTION_COMPONENTS } from "@/data/interaction-components";
 import { LIBRARIES_DEV, libraryDemoApi } from "@/data/libraries-dev";
 import { THINKING_ORB_API } from "@/data/thinking-orb";
 import { UPLOAD_TILE_API } from "@/data/upload-tile";
+import { menuCatApi } from "@/data/menu-cat";
 import { METABALL_MENU_API } from "@/data/metaball-menu";
 import { interactionTranslations } from "@/lib/i18n/interactions";
 import { motionDocLayout } from "@/lib/motion-doc-layout";
@@ -37,7 +38,7 @@ export default async function MotionPage({params}:Props){
   const doc=await getMotionDocProps(slug);
   const {width,height,responsive,instructions,tags}=motionDocLayout(entry);
   const library = LIBRARIES_DEV[slug];
-  const componentApi = slug === "metaball-menu" ? METABALL_MENU_API : slug === "upload-tile" ? UPLOAD_TILE_API : slug === "thinking-orb" ? THINKING_ORB_API : [];
+  const componentApi = slug === "metaball-menu" ? METABALL_MENU_API : slug === "upload-tile" ? UPLOAD_TILE_API : slug === "thinking-orb" ? THINKING_ORB_API : menuCatApi[slug] ?? [];
   return <div className="page-enter">
     <ComponentDoc {...doc} title={entry.name} description={entry.description} installItem={slug} tags={tags}
       beforeInstall={<MotionDemoSection instructions={instructions}>

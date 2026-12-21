@@ -1,0 +1,1 @@
+The five monochrome symbols are original SVG files from [Lobe Icons](https://github.com/lobehub/lobe-icons/tree/master/packages/static-svg/icons). The MIT license is included alongside the files. The DeepSeek whale represents DeepSeek Harness. The icon strip leads to LeiBox's own installation guide.

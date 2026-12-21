@@ -7,11 +7,11 @@ export const COMPONENT_CATEGORIES = [
   { id: "liquid-glass", label: "Liquid Glass UI", components: LIQUID_GLASS_IDS.map(id => `liquid-glass-${id}`) },
   {
     id: "controls", label: "Buttons and Inputs",
-    components: ["window-shade-theme", "liquid-call-cta", "status-picker", "upload-tile", "focus-switch", "pixel-toggle", "tactile-push-button", "folded-emoji-scroll", "spider-music-player", "galaxy-effort-slider", "reasoning-effort-slider", "deep-agent-composer", "otp-verification"],
+    components: ["github-cat", "window-shade-theme", "liquid-call-cta", "status-picker", "upload-tile", "focus-switch", "pixel-toggle", "tactile-push-button", "folded-emoji-scroll", "spider-music-player", "galaxy-effort-slider", "reasoning-effort-slider", "deep-agent-composer", "otp-verification"],
   },
   {
     id: "navigation", label: "Menus and Navigation",
-    components: [...navigationSlugs, "liquid-glass-navigation", "metaball-menu", "genie-menu", "knoll-morph-menu", "blister-dropdown", "soft-action-wheel", "staggered-radial-menu", "glass-tab-menu", "sailing-toc"],
+    components: ["country-menu", ...navigationSlugs, "liquid-glass-navigation", "metaball-menu", "genie-menu", "knoll-morph-menu", "blister-dropdown", "soft-action-wheel", "staggered-radial-menu", "glass-tab-menu", "sailing-toc"],
   },
   {
     id: "galleries", label: "Galleries and Carousels",

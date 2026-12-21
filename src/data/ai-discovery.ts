@@ -212,6 +212,22 @@ export const AI_DISCOVERY: Record<string, Discovery> = {
     interactions: ["click", "hover", "focus", "keyboard", "touch"],
     caveat: "只切换本地展示状态，可用 onStatusChange 接入实际应用。原头像素材的再分发许可尚未核实。",
   },
+  "country-menu": {
+    category: "navigation",
+    useCases: ["在设置菜单切换语言时展示当地地标。", "Show a miniature landscape as a visitor changes languages."],
+    searchTerms: ["地标", "多语言", "语言切换", "翻译", "国际化", "language menu", "locale picker", "landmark", "i18n"],
+    visualTags: ["svg", "landscape", "dropdown", "typography"],
+    interactions: ["click", "hover", "touch", "keyboard", "select"],
+    caveat: "内置七种语言，景观由三维模型分层渲染。通过回调连接页面设置，原代码再分发许可尚未核实。",
+  },
+  "github-cat": {
+    category: "input",
+    useCases: ["用跟随指针、跳出和返回的猫咪为 GitHub 按钮增加趣味。", "Animate the GitHub cat on hover, tap or keyboard activation."],
+    searchTerms: ["GitHub", "章鱼猫", "猫咪", "按钮", "逃跑", "跟随鼠标", "octocat", "github button", "pointer tracking"],
+    visualTags: ["svg", "mascot", "pill", "monochrome"],
+    interactions: ["hover", "click", "touch", "keyboard"],
+    caveat: "仅提供按钮交互，无登录流程。原代码再分发许可与 GitHub 标识使用权限需自行核实。",
+  },
   "metaball-menu": {
     category: "navigation",
     useCases: ["Reveal three quick actions from a compact plus button.", "从一个加号按钮展开三个快捷操作。"],

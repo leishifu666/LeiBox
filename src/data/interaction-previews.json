@@ -1,5 +1,31 @@
 [
   {
+    "slug": "country-menu",
+    "href": "/docs/animations/country-menu",
+    "name": "Landmark Language Menu",
+    "description": "Switch languages to see the menu rewrite itself letter by letter as a miniature landscape rises above the divider.",
+    "sourceFile": "country-menu.html",
+    "viewportPlayback": true,
+    "category": "Menu interaction",
+    "canvasWidth": 560,
+    "canvasHeight": 420,
+    "responsive": true,
+    "keywords": "语言切换 地标 选择器 国际化 多语言 国家 菜单 风景 城市 逐字 翻译 country language menu picker i18n globe landmarks"
+  },
+  {
+    "slug": "github-cat",
+    "href": "/docs/animations/github-cat",
+    "name": "GitHub Cat Button",
+    "description": "The cat follows your pointer, jumps out of the GitHub mark and peeks back in when you move away.",
+    "sourceFile": "github-cat.html",
+    "viewportPlayback": true,
+    "category": "Button interaction",
+    "canvasWidth": 384,
+    "canvasHeight": 288,
+    "responsive": true,
+    "keywords": "GitHub 猫咪 逃跑 跟随 鼠标 悬停 按钮 小猫 跳跃 章鱼猫 cat octocat hover pointer button svg mascot"
+  },
+  {
     "slug": "liquid-glass-button",
     "href": "/docs/animations/liquid-glass-button",
     "name": "Glass Button",

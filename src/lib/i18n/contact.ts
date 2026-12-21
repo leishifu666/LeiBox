@@ -1,4 +1,11 @@
 export const contactTranslations: Record<string, string> = {
+  "Message": "留言",
+  "Submit a component": "投稿组件",
+  "Open email": "打开邮箱",
+  "What makes this interaction worth trying?": "这个交互有什么值得一试的地方？",
+  "What would you like to share?": "想聊点什么？",
+  "How should I address you?": "怎么称呼你？",
+  "Link to the demo or source": "演示或源码链接",
   "Recommend": "推荐组件",
   "Your name": "称呼",
   "Optional": "选填",

@@ -1,0 +1,254 @@
+.home {
+  --mark-y: clamp(120px, 40svh - 172px, 188px);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' opacity='.46' filter='url(%23grain)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+  --rise: cubic-bezier(.22, 1, .36, 1);
+  background: var(--paper);
+}
+
+.home :global(.landing-main) {
+  animation: none;
+}
+
+.home :global(.landing-hero-demo) {
+  padding-top: calc(var(--mark-y) - 24px);
+}
+
+.home [data-hero-copy] {
+  position: relative;
+  align-items: center;
+  max-width: 780px;
+  padding: 80px 0 0;
+  color: var(--ink);
+  text-align: center;
+}
+
+.home [data-hero-copy] > [data-morph-mark] {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  translate: -50% -50%;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+}
+
+.home main [data-hero-copy] h1[data-hero-title] {
+  margin: 0;
+  max-width: 9em;
+  font-weight: var(--page-title-weight);
+  font-size: clamp(40px, 5.5vw, 60px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.home main [data-hero-copy] h1[data-hero-title]:lang(en) {
+  max-width: 14em;
+  font-size: clamp(30px, 5.35vw, 56px);
+  letter-spacing: -.04em;
+}
+
+.home main [data-hero-copy] p[data-hero-description] {
+  margin: 16px 0 0;
+  padding: 0;
+  max-width: 34em;
+  color: var(--ink-muted);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.home main [data-hero-copy] div[data-hero-actions] {
+  margin-top: 48px;
+  width: auto;
+}
+
+/* Expand symmetrically around the hero's axis, without moving adjacent content. */
+.home :global(.primary-action) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0 20px;
+  height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--ink);
+  transition: background-color .24s, scale .18s;
+  white-space: nowrap;
+}
+
+.home [data-arrow-slot] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  translate: 10px 0;
+  transition: width .34s var(--rise), opacity .2s, translate .34s var(--rise);
+}
+
+.home [data-arrow-slot] > span { margin: 0; }
+
+.home :global(.primary-action):is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--ink) 90%, var(--paper));
+}
+
+.home :global(.primary-action):is(:hover, :focus-visible) [data-arrow-slot] {
+  width: 38px;
+  opacity: 1;
+  translate: 0;
+}
+
+.home :global(.primary-action):active { scale: .97; }
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .home [data-arrow-slot] { width: 38px; opacity: 1; translate: 0; transition: none; }
+}
+
+/* Grow the window into its gutters without scaling the animated pointer or moving the next section. */
+.home :global(.landing-hero-demo) > :global(.agent-demo) {
+  --gutter: clamp(64px, min(9vw, 40svh - 240px), 120px);
+  --extra-top: clamp(0px, var(--gutter) - 64px, 48px);
+  --extra-bottom: clamp(0px, var(--gutter) - 64px, 30px);
+  width: clamp(min(100vw - 24px, 1232px), 91vw, 1500px);
+  justify-self: center;
+  margin: clamp(64px, 20svh - 84px, 96px) 0 0;
+  padding-block: calc(var(--gutter) - var(--extra-top)) calc(var(--gutter) - var(--extra-bottom));
+}
+
+.home :global(.agent-demo)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 100vw;
+  background: url("/landing/agent-demo/misty-hills.webp") center / cover no-repeat;
+}
+
+:global(.dark) .home :global(.agent-demo)::before {
+  filter: brightness(.37);
+}
+
+.home :global(.agent-demo .g4-plate) {
+  --win-t: 0px;
+  --win-m: 0px;
+  --win-h: 100%;
+  --win-r: 15px;
+  height: calc(clamp(530px, 54vw, 650px) + var(--extra-top) + var(--extra-bottom));
+  border-radius: var(--win-r);
+  background: transparent;
+  box-shadow: 0 0 60px -10px #0005, 0 0 140px -25px #0004;
+}
+
+.home :global(.g4-app) {
+  border-radius: var(--win-r);
+  border: 0;
+}
+
+.home :global(.g4-side) {
+  width: 196px;
+  background: color-mix(in srgb, var(--agent-library-bg) 95%, var(--agent-library-fg));
+}
+
+/* A compact window bar keeps the actual component previews above the fold. */
+.home :global(.g4-side) > div:first-child,
+.home :global(.g4-side) + div > div:first-child > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 40px;
+  padding: 0 16px;
+  background: color-mix(in srgb, var(--agent-library-bg) 91%, var(--agent-library-fg));
+}
+
+.home :global(.g4-side) > div:first-child::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-right: 30px;
+  border-radius: 50%;
+  background: #ff6259;
+  box-shadow: 15px 0 #ffbf32, 30px 0 #29c842;
+}
+
+.home :global(.agent-demo-library-logo) { height: 19px; }
+.home :global(.agent-demo-library-nav) { padding-top: 18px; }
+.home :global(.g5-ap-scroll) { padding: 12px; }
+.home [data-ap-rail="top"] > div { display: none; }
+.home [data-ap-rail] > ul { gap: 12px; }
+.home [data-ap-rail="top"] > ul { margin-top: 0; }
+.home :global(.agent-demo-card) { flex-basis: calc((100% - 12px) / 2); }
+.home :global(.agent-demo-card) [data-ap] { width: 100%; }
+
+@media (min-width: 640px) {
+  .home :global(.agent-demo-card) { flex-basis: calc((100% - 24px) / 3); }
+}
+
+@media (min-width: 1180px) {
+  .home :global(.agent-demo-card) { flex-basis: calc((100% - 36px) / 4); }
+}
+
+@media (width < 640px) {
+  .home {
+    --mark-y: 156px;
+  }
+  .home main [data-hero-copy] h1[data-hero-title] {
+    font-size: clamp(29px, 8.8vw, 40px);
+    line-height: 1.3;
+  }
+  .home main [data-hero-copy] p[data-hero-description] {
+    max-width: 25em;
+    font-size: 15px;
+  }
+  .home :global(.landing-hero-demo) > :global(.agent-demo) {
+    margin-top: 64px;
+  }
+}
+
+@keyframes mark {
+  0% { transform: translateY(calc(50svh - var(--mark-y))) scale(0); }
+  13%, 18% { transform: translateY(calc(50svh - var(--mark-y))) scale(.68); }
+  50%, 55% { transform: translateY(calc(50svh - var(--mark-y))) scale(4); }
+  100% { transform: none; }
+}
+
+/* Start with the scale animation on the first paint, even before hydration. */
+@keyframes unfold {
+  0%, 18% { d: var(--mark-dot); }
+  62%, 100% { d: var(--mark-box); }
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home [data-hero-copy] > [data-morph-mark] {
+    animation: mark 1.8s cubic-bezier(.45, 0, .15, 1) backwards;
+  }
+  .home [data-hero-copy] > [data-morph-mark] path {
+    animation: unfold 1.8s ease-in-out backwards;
+  }
+  .home [data-hero-title],
+  .home :global(.agent-demo) {
+    animation: rise .82s var(--rise) 1.42s backwards;
+  }
+  .home [data-hero-description] {
+    animation: rise .82s var(--rise) 1.72s backwards;
+  }
+  .home [data-hero-actions],
+  .home > header {
+    animation: rise .82s var(--rise) 2s backwards;
+  }
+  /* Keep the timeline running when focus moves into or out of a control. */
+  .home > header:focus-within,
+  .home [data-hero-actions]:focus-within {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}

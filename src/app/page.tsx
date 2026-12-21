@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./landing.css";
+import "./home-flow.css";
+import styles from "@/components/landing/home.module.css";
 import { SITE_URL } from "@/lib/site-url";
 import { getMotionPackages } from "@/lib/motion-packages";
 import { getDocAssets } from "@/lib/doc-assets";
@@ -8,12 +10,14 @@ import { AgentDemo } from "@/components/landing/agent-demo";
 import { Agents } from "@/components/landing/agents";
 import { Cta } from "@/components/landing/cta";
 import { Faq } from "@/components/landing/faq";
-import { Frameworks } from "@/components/landing/frameworks";
+import { ComponentNotes } from "@/components/landing/component-notes";
 import { Gallery } from "@/components/landing/gallery";
 import { Hero } from "@/components/landing/hero";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { Navbar } from "@/components/landing/navbar";
-import { Newsletter } from "@/components/landing/newsletter";
+import { ScrollStory } from "@/components/landing/scroll-story";
+import { Showcase } from "@/components/landing/showcase";
+import { Guides } from "@/components/landing/guides";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -54,32 +58,27 @@ export default async function Home() {
     })),
   };
   return (
-    <>
+    <div id="home-top" className={styles.home}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: htmlSafeJsonStringify(JSON_LD) }}
       />
       <Navbar />
-      <main data-component-entry-state="idle" className="page-enter flex flex-1 flex-col overflow-x-clip">
-        <div className="relative mx-auto w-full max-w-6xl">
-          <div aria-hidden className="landing-rail absolute inset-y-0 left-0" />
-          <div
-            aria-hidden
-            className="landing-rail absolute inset-y-0 right-0"
-          />
-          <section className="landing-hero-demo">
-            <Hero />
-            <AgentDemo code={demoCode} />
-          </section>
-          <Gallery />
-          <HowItWorks />
-          <Frameworks />
-          <Agents />
-          <Faq />
-          <Newsletter />
-        </div>
+      <main data-component-entry-state="idle" className="landing-main page-enter flex flex-1 flex-col overflow-x-clip">
+        <section className="landing-hero-demo">
+          <Hero />
+          <AgentDemo code={demoCode} />
+        </section>
+        <ScrollStory />
+        <Showcase />
+        <Gallery />
+        <HowItWorks />
+        <Agents />
+        <ComponentNotes />
+        <Faq />
+        <Guides />
         <Cta />
       </main>
-    </>
+    </div>
   );
 }

@@ -6,3 +6,6 @@
 
 # Retain upstream Liquid Glass bytes so provenance hashes survive Git export.
 /src/components/liquid-glass/** -text
+
+/public/fonts/han-sans.css text eol=lf
+/public/fonts/han-sans/OFL.txt -text

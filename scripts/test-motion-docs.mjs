@@ -125,6 +125,16 @@ try{
    await page.screenshot({path:path.join(out,'glass-folder-add-settled.png')});
    console.log('PASS DOC glass-folder: single add, retained stack, glyph turn, settled motion');
   }
+  if(slug==='github-cat'){
+   const demo=page.locator('main [data-component-demo-panel] iframe');
+   await page.locator('main [data-component-demo-panel]').scrollIntoViewIfNeeded();
+   const button=demo.contentFrame().getByRole('button',{name:'GitHub'});
+   await button.hover();
+   await expect(button).toHaveAttribute('data-alive','');
+   // Skip the intervening pixels, including the rest of the sandboxed demo.
+   await page.mouse.move(4,60);
+   await expect(button).not.toHaveAttribute('data-alive','',{timeout:9000});
+  }
   for(const width of [375,768,1440]){
    await page.setViewportSize({width,height:1000});await page.evaluate(()=>window.scrollTo(0,0));
    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -138,6 +148,9 @@ try{
  await page.goto(base+'/components#interaction',{waitUntil:'networkidle'});
  await expect(page.locator('[data-preview-state="playing"]')).toHaveCount(0);
  const card=page.locator(filters.length ? `[data-component-card="${route(slugs[0])}"]` : '[data-preview-card][data-component-doc-layout]').first();
+ // Moving over server-rendered cards before hydration misses the pointerenter listener.
+ await page.locator('main[data-component-entry-state="idle"][class]:not([class=""])').waitFor();
+ await page.mouse.move(300,20);
  await card.hover();
  await expect(page.locator('[data-preview-state="playing"]')).toHaveCount(1);
  await page.mouse.move(300,20);await expect(page.locator('[data-preview-state="playing"]')).toHaveCount(0);

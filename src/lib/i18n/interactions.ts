@@ -5,6 +5,7 @@ import { librariesDevTranslations } from "../../data/libraries-dev.ts";
 import { beliefCardDeckTranslations } from "../../data/belief-card-deck.mjs";
 import { thinkingOrbTranslations } from "../../data/thinking-orb.ts";
 import { uploadTileTranslations } from "../../data/upload-tile.ts";
+import { menuCatTranslations } from "../../data/menu-cat.ts";
 import { metaballMenuTranslations } from "../../data/metaball-menu.ts";
 import { deadwaxTranslations } from "../../data/deadwax-vinyl-shelf.ts";
 import { modelRingLookbookTranslations } from "../../data/model-ring-lookbook.ts";
@@ -29,6 +30,7 @@ export const interactionTranslations: Record<string, string> = {
   ...librariesDevTranslations,
   ...thinkingOrbTranslations,
   ...uploadTileTranslations,
+  ...menuCatTranslations,
   ...metaballMenuTranslations,
   "Open menu group. External updates do not emit onMenuChange.": "展开的导航分组，外部更新不触发 onMenuChange。",
   "Pause landscape motion, ripples and menu springs.": "暂停风景、涟漪与菜单弹簧。",

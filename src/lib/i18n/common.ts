@@ -1,5 +1,6 @@
 export const commonTranslations: Record<string, string> = {
   "Star": "星标",
+  "Back to top": "返回顶部",
   "Loading preview": "正在加载演示…",
   "Preview unavailable": "演示加载失败，请重置后重试。",
   "Loading prompt…": "正在加载提示词…",

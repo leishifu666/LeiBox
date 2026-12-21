@@ -19,7 +19,7 @@ test('website documents use immutable external scripts and byte-identical shared
     const image = await sharp({ create: { width: 400, height: 300, channels: 3, background: '#e8e3db' } }).png().toBuffer();
     const source = `<html><head><style>@import url('https://fonts.googleapis.com/css2?family=Inter');@font-face{font-family:Demo;src:url(${fontUrl})}body{margin:0}</style></head><body><canvas></canvas><img src="data:image/png;base64,${image.toString('base64')}" alt="Profile avatar"><script>const picture="data:image/png;base64,${image.toString('base64')}";window.fixture=picture;/* ${'comment '.repeat(2000)} */</script></body></html>`;
     await fs.writeFile(path.join(root, 'public/motion/example.html'), source);
-    await fs.writeFile(path.join(root, 'public/fonts/misans.css'), 'body{font-family:MiSans}');
+    await fs.writeFile(path.join(root, 'public/fonts/han-sans.css'), 'body{font-family:"LeiBox Han Sans"}');
     await fs.writeFile(path.join(root, 'src/lib/ShareInvite/share-invite.css'), `/*! Font license fixture */\n@font-face{font-family:ShareInviteInter;src:url(${fontUrl})}`);
     const result = await buildSiteMotion({ root, slugs: ['example'] });
     const item = result.components.example;
@@ -62,7 +62,7 @@ test('Dot website sprites fit the delivery budget and retain transparent retina 
     await fs.mkdir(path.join(root, 'public/motion'), { recursive: true });
     await fs.mkdir(path.join(root, 'public/fonts'), { recursive: true });
     await fs.writeFile(path.join(root, 'public/motion/dot-status.html'), source);
-    await fs.copyFile(path.join(project, 'public/fonts/misans.css'), path.join(root, 'public/fonts/misans.css'));
+    await fs.copyFile(path.join(project, 'public/fonts/han-sans.css'), path.join(root, 'public/fonts/han-sans.css'));
     const result = await buildSiteMotion({ root, slugs: ['dot-status'] });
     const item = result.components['dot-status'];
     assert(item.initialGzipBytes < 1_000_000, 'The complete initial delivery must fit 1 MB gzip');

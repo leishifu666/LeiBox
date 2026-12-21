@@ -17,7 +17,7 @@ export function GlassThemeToggle({theme,onThemeChange,className="",onPointerEnte
     aria-label={dark?'Switch to light mode':'Switch to dark mode'}
     onPointerEnter={event=>{warmThemeSweep();onPointerEnter?.(event)}}
     onFocus={event=>{warmThemeSweep();onFocus?.(event)}}
-    onClick={event=>{const next=dark?'light':'dark';turnGlassTheme(next,event.currentTarget,()=>onThemeChange(next))}}
+    onClick={event=>turnGlassTheme(dark?'light':'dark',event.currentTarget,onThemeChange)}
     className={`grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-150 ease-out hover:bg-muted hover:text-foreground active:scale-[0.96] motion-reduce:transition-none ${className}`} {...props}>
     <HugeiconsIcon aria-hidden icon={dark?MoonStarIcon:Sun01Icon} className="size-4" />
   </button>;

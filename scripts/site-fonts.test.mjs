@@ -1,15 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { build } from 'esbuild';
 
 // Use the production TypeScript and its real asset manifest without rewriting imports.
 const result = await build({ entryPoints: ['src/lib/site-fonts.ts'], bundle: true, write: false, format: 'cjs', platform: 'node', target: 'es2020' });
 const compiled = result.outputFiles[0].text;
 function fixture(connection, readyState = 'loading') {
-  const module = { exports: {} };
-  vm.runInNewContext(compiled, { module, exports: module.exports });
-  const api = module.exports;
+  const bundle = { exports: {} };
+  vm.runInNewContext(compiled, { module: bundle, exports: bundle.exports });
+  const api = bundle.exports;
   const timers = new Map();
   const idles = new Map();
   let id = 0;
@@ -43,7 +45,21 @@ test('bootstrap resolves English and storage failure without requesting Chinese 
   }
 });
 
-test('initial load, sustained quiet period and browser idle all precede a single font request', () => {
+test('the optional stylesheet and its webfonts match the published content hashes', async () => {
+  const { chineseFontStylesheet } = JSON.parse(await readFile('src/data/site-motion.json', 'utf8'));
+  const css = await readFile('public/fonts/han-sans.css', 'utf8');
+  const hash = bytes => createHash('sha256').update(bytes).digest('hex').slice(0, 24);
+  assert.equal(chineseFontStylesheet, `/assets/motion/${hash(css)}.css`);
+  const chunks = [...css.matchAll(/url\("([^"]+)"\)/g)];
+  assert(chunks.length > 0);
+  for (const [, url] of chunks) {
+    const data = await readFile('public' + url);
+    assert.equal(url, `/fonts/han-sans/${hash(data)}.woff2`);
+    assert.equal(data.toString('ascii', 0, 4), 'wOF2');
+  }
+});
+
+test('initial load, sustained quiet period and browser idle precede the single extended stylesheet request', () => {
   const f = fixture();
   f.api.loadChineseFonts(f.document);
   assert.equal(f.links.length, 0);

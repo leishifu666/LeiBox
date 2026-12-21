@@ -1,0 +1,252 @@
+/* Shared site chrome. Live component demos keep their own palettes. */
+:root {
+  --paper: #f9f9f9;
+  --ink: #1a1a1a;
+  --ink-muted: #696969;
+  --bar-h: 68px;
+  --site-gutter: 32px;
+}
+html.dark {
+  --paper: #111;
+  --ink: #f4f4f4;
+  --ink-muted: #adadad;
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 var(--demo-sbw, 0px) auto 0;
+  z-index: 50;
+  background: var(--paper);
+  color: var(--ink);
+  --muted-foreground: var(--ink-muted);
+}
+.site-header .landing-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: var(--site-gutter);
+  height: var(--bar-h);
+}
+.site-links, .site-links > li, .site-links button, .landing-tools {
+  display: flex;
+  align-items: center;
+}
+.site-links {
+  gap: clamp(16px, 2.2vw, 32px);
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  white-space: nowrap;
+}
+.site-links > li {
+  position: relative;
+  transition: color .18s;
+}
+.site-links > li:is(:hover, :focus-within, [data-active]) { color: var(--ink); }
+.site-links > li > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+.site-links button { gap: 4px; padding-inline: 3px; }
+.site-links button svg { transition: rotate .24s; }
+.site-links button[aria-expanded=true] svg { rotate: 180deg; }
+.site-menu {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  translate: -50% 0;
+  padding-top: 10px;
+}
+.site-menu-content {
+  display: flex;
+  gap: 6px;
+  width: max-content;
+  min-width: 220px;
+  max-height: calc(100dvh - var(--bar-h) - 20px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 12px 36px -12px #0002, 0 2px 6px #00000006;
+}
+.site-menu-content ul { flex: 1; }
+.site-menu-content ul[data-wide] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(175px, 1fr));
+}
+.site-menu-preview {
+  position: relative;
+  width: clamp(225px, 22vw, 272px);
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f4f4f4;
+}
+.site-menu-preview img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.site-menu a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px;
+  gap: 20px;
+  border-radius: 12px;
+  transition: background .18s;
+}
+.site-menu a:is(:hover, :focus-visible) { background: var(--muted); }
+.site-menu a > :is(span, svg) { color: var(--ink-muted); font-size: 12px; }
+.site-menu a > svg { opacity: 0; translate: -3px 3px; transition: opacity .2s, translate .2s; }
+.site-menu a:is(:hover, :focus-visible) svg { opacity: 1; translate: 0; }
+.landing-tools { grid-column: 3; justify-self: end; gap: 8px; }
+.language-switch {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  color: var(--ink-muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.language-switch:is(:hover,:focus-visible) { color: var(--ink); background: var(--muted); }
+.language-switch span {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  translate: -50% -3px;
+  background: var(--ink);
+  color: var(--paper);
+  opacity: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  border-radius: 8px;
+  padding: 5px 10px;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .language-switch:is(:hover,:focus-visible) span { opacity: 1; translate: -50% 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .language-switch, .language-switch span { transition: color .18s, background-color .18s, opacity .18s, translate .18s; }
+  .language-switch svg { transition: transform .2s; }
+  .language-switch:active svg { transform: scale(.87); }
+}
+.landing-tools > a[target="_blank"] {
+  height: 36px;
+  white-space: nowrap;
+  padding-inline: 14px;
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+@media (width >= 640px) {
+  .landing-tools > a[target="_blank"]:is(:hover,:focus-visible) {
+    background-color: color-mix(in srgb, var(--ink) 86%, var(--paper));
+  }
+}
+.site-header :is(a, button):focus-visible,
+.docs-shell > aside a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.docs-shell, .site-header + main:not(.landing-main), .legal-page {
+  color: var(--ink);
+  background-color: var(--paper);
+  --muted-foreground: var(--ink-muted);
+}
+.docs-shell {
+  --rail-left: max(var(--site-gutter), (100% - 1440px) / 2);
+  --rail-width: clamp(208px, 16vw, 240px);
+  min-height: 100svh;
+  padding-inline: var(--rail-left);
+}
+.docs-shell > main { padding-block: calc(var(--bar-h) + 44px) 48px; }
+.docs-rail {
+  position: fixed;
+  left: var(--rail-left);
+  top: calc(var(--bar-h) + 44px);
+  bottom: 24px;
+  width: var(--rail-width);
+  z-index: 30;
+}
+.docs-rail > nav { margin-left: -10px; padding-left: 2px; }
+.docs-rail nav p { color: var(--ink-muted); font-weight: 550; }
+.docs-rail :is(a,button) { border-radius: 10px; }
+.docs-rail :is(a, button):is([aria-current], [aria-expanded=true], .bg-muted) {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+.docs-shell :is(#components-title, [data-component-document] h1, .typeset-docs h1),
+.legal-page article h1 {
+  font-size: clamp(32px, 3.25vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -.036em;
+  font-weight: var(--page-title-weight);
+  color: var(--ink);
+  text-wrap: balance;
+}
+.docs-shell [data-component-document] h1 { font-size: clamp(28px, 2.8vw, 40px); }
+.docs-shell #components-title + p { max-width: 34em; }
+.docs-shell #interaction > ul { gap: 36px 20px; }
+.docs-shell [data-preview-card] { gap: 14px; }
+.docs-shell [data-preview-card] > div:first-child {
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .035);
+  transition: box-shadow .26s;
+}
+.docs-shell [data-preview-card]:is(:hover,:focus-within) > div:first-child {
+  box-shadow: 0 8px 26px -10px rgb(0 0 0 / .2);
+}
+.docs-shell [data-preview-card] :is(h2,h3) { font-size: 16px; font-weight: 600; }
+.docs-shell [data-component-demo-panel] { border-radius: 18px; }
+.docs-shell :is(h2,h3)[id], .landing-section [id$="-heading"] { scroll-margin-top: calc(var(--bar-h) + 32px); }
+.legal-page > article { max-width: 808px; }
+.legal-page article h2 { font-weight: 600; }
+
+@media (width >= 1024px) {
+  .docs-shell > main { padding-left: calc(var(--rail-width) + clamp(28px, 4.5vw, 68px)); }
+  .docs-shell > main > article, .docs-shell > main :is([data-component-document], [data-component-entry-preview], .mt-24.max-w-3xl) {
+    margin-inline: 0;
+  }
+  .docs-shell > main :is([data-component-document], [data-component-entry-preview]) {
+    max-width: 920px;
+  }
+  .docs-shell > main > article:has(#components-title) { max-width: none; }
+}
+@media (1024px <= width < 1140px) {
+  .site-links { gap: 16px; }
+  .landing-tools { gap: 3px; }
+}
+@media (width < 1024px) {
+  .site-links { display: none; }
+  .docs-shell > main { padding-top: calc(var(--bar-h) + 28px); }
+}
+@media (width < 640px) {
+  :root { --bar-h: 60px; --site-gutter: 20px; }
+  .site-header .landing-nav { grid-template-columns: auto 1fr auto; padding-right: 14px; }
+  .site-header .landing-tools { gap: 0; }
+  .site-header .landing-tools :is(button:not([data-theme-toggle]), a[target="_blank"]) {
+    width: clamp(32px, 10.65vw, 42px);
+    height: 40px;
+    padding: 0;
+    border-color: transparent;
+    justify-content: center;
+  }
+  .landing-tools [data-theme-toggle] { margin-inline: clamp(0px, 5.325vw - 16px, 5px); }
+  .landing-tools > a[target="_blank"] { background: transparent; color: var(--ink-muted); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu-content { animation: site-menu-in .24s cubic-bezier(.22, 1, .36, 1); }
+  .site-menu-preview img { animation: site-preview-in .36s cubic-bezier(.22, 1, .36, 1); }
+  @keyframes site-preview-in {
+    from { opacity: .25; transform: scale(1.055); }
+  }
+  @keyframes site-menu-in {
+    from { opacity: 0; transform: translateY(-6px) scale(.98); }
+  }
+}

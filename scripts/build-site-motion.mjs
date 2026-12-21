@@ -139,7 +139,7 @@ export async function buildSiteMotion({ root = process.cwd(), slugs } = {}) {
     const deferredBytes = (await Promise.all(deferred.map(async url => lengths.get(url) ?? gzipSync(await fs.readFile(path.join(root, 'public', url))).length))).reduce((sum, size) => sum + size, 0);
     output.components[slug] = { documentUrl: document.url, previewUrl: document.url, originalGzipBytes: gzipSync(original).length, documentGzipBytes: document.gzipBytes, initialGzipBytes: document.totalGzipBytes, totalGzipBytes: document.totalGzipBytes + deferredBytes, deferredResources: deferred, resources: document.resources };
   }
-  output.chineseFontStylesheet = await asset(await fs.readFile(path.join(root, 'public/fonts/misans.css')), 'css');
+  output.chineseFontStylesheet = await asset(await fs.readFile(path.join(root, 'public/fonts/han-sans.css')), 'css');
   const client = { chineseFontStylesheet: output.chineseFontStylesheet, components: Object.fromEntries(Object.entries(output.components).map(([slug, entry]) => [slug, {
     documentUrl: entry.documentUrl, previewUrl: entry.previewUrl, ...(viewportPlayback.has(slug) ? { viewportPlayback: true } : {}),
   }])) };

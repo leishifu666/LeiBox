@@ -72,6 +72,10 @@
       "src": "/assets/optimized/cosmic-panels-5acfcbf36766-1200.webp",
       "srcSet": "/assets/optimized/cosmic-panels-5acfcbf36766-320.webp 320w, /assets/optimized/cosmic-panels-5acfcbf36766-640.webp 640w, /assets/optimized/cosmic-panels-5acfcbf36766-960.webp 960w, /assets/optimized/cosmic-panels-5acfcbf36766-1200.webp 1200w"
     },
+    "/assets/components/country-menu.png": {
+      "src": "/assets/optimized/country-menu-8d2c4662e217-1120.webp",
+      "srcSet": "/assets/optimized/country-menu-8d2c4662e217-320.webp 320w, /assets/optimized/country-menu-8d2c4662e217-640.webp 640w, /assets/optimized/country-menu-8d2c4662e217-960.webp 960w, /assets/optimized/country-menu-8d2c4662e217-1120.webp 1120w"
+    },
     "/assets/components/crumpled-paper.png": {
       "src": "/assets/optimized/crumpled-paper-a96eaca8710a-1200.webp",
       "srcSet": "/assets/optimized/crumpled-paper-a96eaca8710a-320.webp 320w, /assets/optimized/crumpled-paper-a96eaca8710a-640.webp 640w, /assets/optimized/crumpled-paper-a96eaca8710a-960.webp 960w, /assets/optimized/crumpled-paper-a96eaca8710a-1200.webp 1200w"
@@ -123,6 +127,10 @@
     "/assets/components/genie-menu.png": {
       "src": "/assets/optimized/genie-menu-4d5b9956b39d-720.webp",
       "srcSet": "/assets/optimized/genie-menu-4d5b9956b39d-320.webp 320w, /assets/optimized/genie-menu-4d5b9956b39d-640.webp 640w, /assets/optimized/genie-menu-4d5b9956b39d-720.webp 720w"
+    },
+    "/assets/components/github-cat.png": {
+      "src": "/assets/optimized/github-cat-08348bcecf61-768.webp",
+      "srcSet": "/assets/optimized/github-cat-08348bcecf61-320.webp 320w, /assets/optimized/github-cat-08348bcecf61-640.webp 640w, /assets/optimized/github-cat-08348bcecf61-768.webp 768w"
     },
     "/assets/components/glass-badge-upgrade.png": {
       "src": "/assets/optimized/glass-badge-upgrade-5d4b81ba4bc9-640.webp",

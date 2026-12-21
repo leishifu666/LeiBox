@@ -10,8 +10,13 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const links = [
+  { href: "/", label: "Home" },
   { href: "/docs", label: "Docs" },
   { href: "/components", label: "Components" },
+  { href: "/docs/mcp", label: "AI integration" },
+  { href: "/#faq-heading", label: "FAQ" },
+  { href: "/copyright", label: "Sources and permissions" },
+  { href: "/privacy", label: "Privacy" },
 ];
 
 export function MobileMenu() {
@@ -42,7 +47,7 @@ export function MobileMenu() {
   }, [open]);
 
   return (
-    <div ref={ref} className="sm:hidden">
+    <div ref={ref} className="lg:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -71,7 +76,7 @@ export function MobileMenu() {
         inert={!open}
         aria-hidden={!open}
         className={cn(
-          "absolute inset-x-0 top-full border-b border-border/60 bg-background shadow-lg shadow-black/5 transition-[opacity,transform] [transition-timing-function:cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none dark:shadow-black/20",
+          "absolute inset-x-0 top-full max-h-[75svh] overflow-y-auto border-b border-border/60 bg-background shadow-lg shadow-black/5 transition-[opacity,transform] [transition-timing-function:cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none dark:shadow-black/20",
           open
             ? "translate-y-0 opacity-100 duration-300"
             : "pointer-events-none -translate-y-1.5 opacity-0 duration-150",

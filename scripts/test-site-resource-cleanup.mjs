@@ -9,13 +9,14 @@ try{
   await page.goto(base,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);await expect(page.locator('html')).toHaveAttribute('lang',locale==='en'?'en':'zh-CN');
   assert(!requests.some(url=>url.includes('/landing/agent-demo/alpine-lake.png')),'homepage never downloads the redundant PNG');
   const backgrounds=requests.filter(url=>/\/assets\/optimized\/alpine-lake-/.test(url));assert.equal(backgrounds.length,1,'preload and background share a single request');
-  const fonts=requests.filter(url=>url.includes('/fonts/misans/'));
-  assert.equal(fonts.length,0,'first render uses system Chinese fonts without a font download');
+  const fonts=requests.filter(url=>url.includes('han-ui')&&url.endsWith('.woff2'));
+  assert.equal(fonts.length,locale==='zh'?1:0,'only a Chinese visit loads the UI subset');
+  assert(!requests.some(url=>url.includes('/fonts/han-sans/')||url.includes('/fonts/misans/')));
   assert.equal(await page.locator('#leibox-chinese-fonts').count(),0);
   const initialFonts=fonts.length;
   if(locale==='en'){
    await page.getByRole('button',{name:'切换为中文',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');
-   assert.equal(await page.locator('#leibox-chinese-fonts').count(),0,'language switch does not immediately load fonts');
+   assert.equal(await page.locator('#leibox-chinese-fonts').count(),0,'language switch does not immediately load extra characters');
    await page.getByRole('button',{name:'Switch to English',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('lang','en');
    await page.waitForTimeout(16000);
    assert.equal(await page.locator('#leibox-chinese-fonts').count(),0,'English cancels the pending Chinese font download');
@@ -23,8 +24,13 @@ try{
   }
   await expect(page.locator('#leibox-chinese-fonts')).toHaveCount(1,{timeout:22000});
   await page.evaluate(()=>document.fonts.ready);
-  assert(requests.some(url=>url.includes('/fonts/misans/')),'fast idle Chinese visits eventually use original MiSans');
-  assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='MiSans VF'&&f.status==='loaded')));
+  assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='LeiBox Han Sans'&&f.status==='loaded')));
+  assert(!requests.some(url=>url.includes('/fonts/han-sans/')),'homepage text fits the core subset');
+  await page.locator('[data-search-trigger]:visible').first().click();
+  await page.locator('input[aria-label="搜索组件和文档"]').fill('茉莉');
+  await page.evaluate(()=>document.fonts.ready);
+  await page.keyboard.press('Escape');
+  assert(requests.some(url=>url.includes('/fonts/han-sans/')),'extra characters load on demand');
   await page.getByRole('button',{name:'Switch to English',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('lang','en');
   await page.getByRole('button',{name:'切换为中文',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');
   assert.equal(await page.locator('#leibox-chinese-fonts').count(),1,'returning to Chinese reuses the stylesheet');
@@ -36,10 +42,10 @@ try{
    Object.defineProperty(navigator, 'connection', { configurable: true, value: Object.assign(new EventTarget(), { effectiveType: '4g', downlink: 4, rtt: 80, saveData: false }) });
  });
  const weakPage=await weak.newPage(),weakFonts=[];
- weakPage.on('request',request=>{if(request.url().includes('/fonts/misans/'))weakFonts.push(request.url());});
+ weakPage.on('request',request=>{if(request.url().includes('/fonts/han-sans/'))weakFonts.push(request.url());});
  await weakPage.goto(base,{waitUntil:'networkidle'});
  await weakPage.waitForTimeout(16000);
- assert.equal(await weakPage.locator('#leibox-chinese-fonts').count(),0,'4 Mbps visits retain the system fallback after idle');
+ assert.equal(await weakPage.locator('#leibox-chinese-fonts').count(),0,'4 Mbps visits skip the extended font stylesheet');
  assert.equal(weakFonts.length,0);
  report.weakConnection={downlink:4,chineseFontRequests:weakFonts.length};
  await weak.close();
@@ -67,6 +73,6 @@ try{
  const imageRequests=[];page.on('request',request=>imageRequests.push(request.url()));await page.goto(base+'/docs/components/particle-object',{waitUntil:'networkidle'});
  assert(!imageRequests.some(url=>url.includes('/landing/agent-demo/alpine-lake.png')),'study images also use responsive WebP');await page.screenshot({path:path.join(out,'particles.png')});assert.deepEqual(errors,[]);await context.close();
  const blocked=await browser.newContext();await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Unavailable','SecurityError');}}));const blockedPage=await blocked.newPage();await blockedPage.goto(base,{waitUntil:'networkidle'});await expect(blockedPage.locator('html')).toHaveAttribute('lang','zh-CN');assert.equal(await blockedPage.locator('#leibox-chinese-fonts').count(),0);report.storageBlocked=true;await blocked.close();
- const noJS=await browser.newContext({javaScriptEnabled:false});const staticPage=await noJS.newPage();await staticPage.goto(base,{waitUntil:'networkidle'});assert(!(await staticPage.evaluate(()=>[...document.styleSheets].some(sheet=>sheet.href?.includes('/fonts/misans.css')))));assert((await staticPage.locator('body').innerText()).length>0);report.noJavaScriptSystemFallback=true;await noJS.close();
+ const noJS=await browser.newContext({javaScriptEnabled:false});const staticPage=await noJS.newPage();await staticPage.goto(base,{waitUntil:'networkidle'});assert.equal(await staticPage.locator('#leibox-chinese-fonts').count(),0);assert((await staticPage.locator('body').innerText()).length>0);report.noJavaScriptCoreOnly=true;await noJS.close();
  await fs.writeFile('outputs/site-cleanup-20261105/browser-results.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
 }finally{await browser.close();}

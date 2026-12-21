@@ -1,6 +1,7 @@
 {
   "icon": [
-    "<link rel=\"icon\" href=\"/favicon.svg?v=leibox-white-20261022\" type=\"image/svg+xml\"/>"
+    "<link rel=\"icon\" href=\"/logo-icon.svg?v=leibox-dark-20261222\" type=\"image/svg+xml\" media=\"(prefers-color-scheme: dark)\"/>",
+    "<link rel=\"icon\" href=\"/leibox-mark.svg?v=leibox-light-20261222\" type=\"image/svg+xml\" media=\"(prefers-color-scheme: light)\"/>"
   ],
   "versioned": true
 }

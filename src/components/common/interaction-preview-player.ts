@@ -376,6 +376,9 @@ const PLAYER = String.raw`
         const root=document.querySelector('#spider-player [data-motion-surface]')?.shadowRoot;
         if(!root||document.body.dataset.motionReady!=='true')return;
         observer.disconnect();
+        // Replay only the two visible tracks. The full player's scrollIntoView
+        // can otherwise pull the parent carousel sideways during playback.
+        root.querySelectorAll('.sm-row').forEach(row=>{row.scrollIntoView=()=>{};});
         const style=document.createElement('style');style.textContent='.sm-scene{background:#f4f4f4!important;height:100vh!important}.motion-frame,.motion-body{min-height:100vh!important;background:#f4f4f4!important}';root.append(style);
         requestAnimationFrame(()=>requestAnimationFrame(()=>parent.postMessage({type:'leibox-preview-ready',slug},'*')));
         later(()=>repeat(()=>{

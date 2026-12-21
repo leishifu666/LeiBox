@@ -45,6 +45,19 @@ interface SearchEntry {
   suggested?: boolean;
 }
 
+// Extra search terms belong to the catalog result for that URL.
+const COMPONENT_HINTS: Record<string, string> = {
+  "/docs/components/ascii-object": "ascii 3d model glb gltf svg image studio three.js characters glyph shape terminal",
+  "/docs/components/asciify": "ascii text characters filter cursor lens terminal glyph matrix",
+  "/docs/components/frost": "ice frozen frost melt refraction winter freeze snow blur glass pane",
+  "/docs/components/glass": "lens refraction magnify zoom",
+  "/docs/components/glass-object": "liquid glass 3d model svg png refraction dispersion transmission three.js",
+  "/docs/components/glyph-rain": "matrix rain code falling glyphs katakana light glow digital",
+  "/docs/components/particle-object": "particles 3d model svg png image push physics point cloud three.js",
+  "/docs/components/particle-scroll": "sand dissolve scroll",
+  "/docs/components/liquid-object": "liquid fluid water ripple warp distort chromatic aberration rainbow fringe swirl eddy melt 3d model glb svg png image logo cursor three.js",
+};
+
 const ENTRIES: SearchEntry[] = [
   ...COMPONENT_CATALOG.map((component) => {
     const { primary, secondary } = componentCategories(component.href);
@@ -59,6 +72,7 @@ const ENTRIES: SearchEntry[] = [
       hint: [
         component.kind === "interaction" ? component.keywords : component.description,
         translateText(component.description, "zh"),
+        COMPONENT_HINTS[component.href],
         ...purposes,
       ].join(" "),
       suggested: true,
@@ -93,60 +107,6 @@ const ENTRIES: SearchEntry[] = [
     label: "Browse All",
     section: "Components",
     suggested: true,
-  },
-  {
-    href: "/docs/components/ascii-object",
-    label: "ASCII Object",
-    section: "Components",
-    hint: "ascii 3d model glb gltf svg image studio three.js characters glyph shape terminal",
-  },
-  {
-    href: "/docs/components/asciify",
-    label: "Asciify",
-    section: "Components",
-    hint: "ascii text characters filter cursor lens terminal glyph matrix",
-  },
-  {
-    href: "/docs/components/frost",
-    label: "Frost",
-    section: "Components",
-    hint: "ice frozen frost melt refraction winter freeze snow blur glass pane",
-  },
-  {
-    href: "/docs/components/glass",
-    label: "Glass",
-    section: "Components",
-    hint: "lens refraction magnify zoom",
-  },
-  {
-    href: "/docs/components/glass-object",
-    label: "Glass Object",
-    section: "Components",
-    hint: "liquid glass 3d model svg png refraction dispersion transmission three.js",
-  },
-  {
-    href: "/docs/components/glyph-rain",
-    label: "Glyph Rain",
-    section: "Components",
-    hint: "matrix rain code falling glyphs katakana light glow digital",
-  },
-  {
-    href: "/docs/components/particle-object",
-    label: "Particle Object",
-    section: "Components",
-    hint: "particles 3d model svg png image push physics point cloud three.js",
-  },
-  {
-    href: "/docs/components/particle-scroll",
-    label: "Particle Scroll",
-    section: "Components",
-    hint: "sand dissolve scroll",
-  },
-  {
-    href: "/docs/components/liquid-object",
-    label: "Liquid Object",
-    section: "Components",
-    hint: "liquid fluid water ripple warp distort chromatic aberration rainbow fringe swirl eddy melt 3d model glb svg png image logo cursor three.js",
   },
 ];
 

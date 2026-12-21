@@ -6,7 +6,7 @@ import { Footer } from "@/components/landing/footer";
 export const metadata: Metadata = { title: "LeiBox 隐私政策", description: "雷师傅的 LeiBox 网站如何处理留言与投稿、浏览器偏好、组件演示和第三方服务。", alternates: { canonical: "/privacy" } };
 
 export default function PrivacyPage() {
-  return <><Navbar /><main className="page-enter flex flex-1 flex-col">
+  return <><Navbar /><main className="legal-page page-enter flex flex-1 flex-col">
     <article className="mx-auto w-full max-w-2xl px-5 pt-28 pb-24 text-[15px] leading-7 text-muted-foreground sm:px-8 sm:pt-36">
       <h1 className="text-3xl font-medium tracking-tighter text-foreground sm:text-4xl"><T>Privacy policy</T></h1>
       <p className="mt-4 text-sm"><T>Last updated: October 22, 2026</T></p>

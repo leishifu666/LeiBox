@@ -7,11 +7,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, type MouseEvent } from "react";
 
 import { SiteLogo } from "@/components/common/site-logo";
+import { isHomeRoute } from "@/lib/home-route";
 
 gsap.registerPlugin(ScrollToPlugin);
 
 export function HomeLogoLink({ className }: { className?: string }) {
   const pathname = usePathname();
+  const home = isHomeRoute(pathname);
   const scrollTween = useRef<gsap.core.Tween | null>(null);
 
   useEffect(() => () => {
@@ -20,7 +22,7 @@ export function HomeLogoLink({ className }: { className?: string }) {
   }, [pathname]);
 
   function returnToTop(event: MouseEvent<HTMLAnchorElement>) {
-    if (pathname !== "/" || event.defaultPrevented || event.button !== 0 ||
+    if (!home || event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     scrollTween.current?.kill();
@@ -39,7 +41,7 @@ export function HomeLogoLink({ className }: { className?: string }) {
   }
 
   return (
-    <Link href="/" prefetch={pathname === "/" ? false : undefined} aria-label="LeiBox home" className={className} onClick={returnToTop}>
+    <Link href={home ? pathname : "/"} prefetch={home ? false : undefined} aria-label="LeiBox home" className={className} onClick={returnToTop}>
       <SiteLogo navigation />
     </Link>
   );

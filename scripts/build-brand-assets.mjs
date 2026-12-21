@@ -39,7 +39,7 @@ const holeD = [
 ].join(" ");
 const compoundD = shellD + " " + holeD;
 const shape = color => '<path fill="' + color + '" fill-rule="evenodd" clip-rule="evenodd" d="' + compoundD + '"/>';
-const mark = color => '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="LeiBox"><title>LeiBox</title>' + shape(color) + '</svg>\n';
+const mark = (color, style = "") => '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="LeiBox"><title>LeiBox</title>' + style + shape(color) + '</svg>\n';
 // Approved outlined ei ligature: reuse the vector master, never substitute a font.
 const outlinedBrand = path.join(root, "design/brand/leibox-ei-20261023");
 const wordmarks = {
@@ -47,7 +47,8 @@ const wordmarks = {
   "#fff": await fs.readFile(path.join(outlinedBrand, "logo-white.svg"), "utf8"),
 };
 const wordmark = color => wordmarks[color];
-const favicon = mark("#fff");
+// The tab follows the browser's color scheme, independently of the in-page theme.
+const favicon = mark("#000", "<style>@media (prefers-color-scheme: dark) { path { fill: #fff } }</style>");
 const appIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#fff"/>' + shape("#000") + '</svg>\n';
 const og = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0a0a0a"/>' + wordmark("#fff").trim().replace("<svg ", '<svg x="100" y="150" ') + '<text x="104" y="440" fill="#b7b7b7" font-family="Segoe UI,Arial,sans-serif" font-size="30">A collection of good UI. Ready for your next idea.</text><path d="M100 520h1000" stroke="#343434"/></svg>\n';
 const textFiles = {
@@ -70,7 +71,7 @@ for (const [name, size] of [["apple-touch-icon.png", 180], ["icon-192.png", 192]
 }
 await sharp(Buffer.from(og)).png().toFile(path.join(publicDir, "leibox-og.png"));
 // Modern ICO container with PNG frames, keeping the fallback browser icon in sync.
-const frames = await Promise.all([16, 32, 48].map(size => sharp(Buffer.from(favicon)).resize(size, size).png().toBuffer().then(data => ({size,data}))));
+const frames = await Promise.all([16, 32, 48].map(size => sharp(Buffer.from(mark("#000"))).resize(size, size).png().toBuffer().then(data => ({size,data}))));
 const header = Buffer.alloc(6 + frames.length * 16);
 header.writeUInt16LE(1, 2); header.writeUInt16LE(frames.length, 4);
 let pos = header.length;

@@ -87,7 +87,7 @@ const server=http.createServer(async(req,res)=>{
   if(relative==='404.html'||relative==='404.txt')res.statusCode=404;
   res.setHeader('content-type',txt&&!exportedRsc?'text/plain; charset=utf-8':mime[path.extname(file)]||'application/octet-stream');
   const runtime=/^assets\/motion\/(?:[\w-]+-)?[a-f0-9]{24}\.(?:html|js|css|woff2?)$/.test(relative);
-  const immutable=runtime||relative.startsWith('_next/static/')||relative.startsWith('assets/optimized/')||relative.startsWith('fonts/misans/')||/^doc-assets\/[a-f0-9]{24}\.json$/.test(relative);
+  const immutable=runtime||relative.startsWith('_next/static/')||relative.startsWith('assets/optimized/')||relative.startsWith('fonts/misans/')||/^fonts\/han-sans\/[a-f0-9]{24}\.woff2$/.test(relative)||/^doc-assets\/[a-f0-9]{24}\.json$/.test(relative);
   const mutableStatic=/^(?:assets|landing|motion|fonts)\//.test(relative)||/\.(?:svg|ico|png|webmanifest)$/.test(relative);
   const route = (path.extname(file)==='.html'||exportedRsc) && !immutable && !mutableStatic;
   const privateRequest = !!(req.headers.authorization || req.headers.cookie);

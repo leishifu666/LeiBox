@@ -6,7 +6,6 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 
 import { Reveal } from "@/components/landing/reveal";
-import { Stitches } from "@/components/landing/stitches";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
@@ -47,14 +46,14 @@ function FaqItem({
   onToggle: () => void;
 }) {
   return (
-    <div className="border-b border-dashed border-border/60">
+    <div className="border-b border-border">
       <button
         type="button"
         aria-expanded={open}
         onClick={onToggle}
-        className="flex w-full items-center justify-between gap-4 py-5 text-left"
+        className="flex w-full items-center justify-between gap-4 py-6 text-left font-medium aria-expanded:font-[550]"
       >
-        <span className="text-[15px] font-medium tracking-tight sm:text-base">
+        <span className="text-base sm:text-lg">
           <T>{item.question}</T>
         </span>
         <Plus
@@ -67,6 +66,7 @@ function FaqItem({
         />
       </button>
       <div
+        aria-hidden={!open}
         className={cn(
           "grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none",
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
@@ -76,7 +76,7 @@ function FaqItem({
         <div className="overflow-hidden">
           <p
             className={cn(
-              "max-w-2xl pb-5 text-sm leading-6 text-muted-foreground transition-opacity duration-200",
+              "max-w-2xl pb-5 text-[15px] leading-[1.78] text-muted-foreground transition-opacity duration-200",
               open ? "opacity-100" : "opacity-0",
             )}
           >
@@ -89,29 +89,22 @@ function FaqItem({
 }
 
 export function Faq() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section
       aria-labelledby="faq-heading"
-      className="relative border-t border-dashed border-border/60"
+      className="landing-section questions"
     >
-      <Stitches />
-      <div className="w-full px-5 py-24 sm:px-8 sm:py-32">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      <div className="flow-width">
+        <div className="question-grid">
           <Reveal>
-            <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase"><T>
+            <h2 id="faq-heading" className="landing-heading"><T>
               FAQ
-            </T></p>
-            <h2
-              id="faq-heading"
-              className="mt-3 text-3xl font-medium tracking-tighter text-balance sm:text-4xl"
-            ><T>
-              Good questions.
             </T></h2>
           </Reveal>
-          <Reveal delay={100}>
-            <div className="-mt-5">
+          <Reveal delay={220}>
+            <div className="question-list">
               {ITEMS.map((item, index) => (
                 <FaqItem
                   key={item.question}

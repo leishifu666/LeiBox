@@ -203,6 +203,11 @@ export function AgentDemo({ code }: { code: DemoCode }) {
       try {
         // First yield keeps the effect free of synchronous React state updates.
         await wait(0);
+        // Let the window settle before aiming the pointer at the first card.
+        const entrance = root.closest("figure")?.getAnimations().find(
+          animation => animation.playState === "running" && animation.effect?.getTiming().iterations === 1,
+        );
+        if (entrance) await Promise.allSettled([entrance.finished]);
         let first = true;
         while (alive) {
           setScene(s => ({ ...INITIAL, cursor: { ...s.cursor, down: false, ms: 0 } }));
@@ -230,8 +235,6 @@ export function AgentDemo({ code }: { code: DemoCode }) {
   return <figure className="agent-demo" data-playing={activity.playing} data-reduced-motion={activity.reduced} aria-label={t("The GlassFolder React code copied into Claude Code and Codex, then added step by step.")}>
     <figcaption className="sr-only"><T>The GlassFolder React code copied into Claude Code and Codex, then added step by step.</T></figcaption>
     <div className="g4-plate">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img {...optimizedImage("/landing/agent-demo/alpine-lake.png", "(min-width: 1152px) 1088px, 100vw")} alt="" fetchPriority="high" className="pointer-events-none absolute inset-0 size-full rounded-[inherit] object-cover" />
       <div ref={rootRef} data-ap-root data-agent={app.agent} data-lines={app.lines} data-source-component={piece.slug} data-code-lines={code.lineCount} inert aria-hidden className="g4-desk pointer-events-none select-none">
       <div className="g4-app relative flex overflow-hidden"><LibrarySidebar /><div className="relative flex min-w-0 flex-1 flex-col overflow-hidden"><div className="relative z-10 bg-background"><LibraryBar /></div><div className="g5-ap-scroll space-y-9 px-4 pt-6 pb-10 md:px-7 md:pt-7" style={{ transform: `translateY(${-current.scroll}px)` }}>
         <ComponentRail rail="top" title="Components" subtitle="Creative components you can drop into any project." pieces={TOP} />

@@ -46,6 +46,11 @@
     "LICENSE": "d2efc5797d974d50e4a7e6270bd6564be163ce3406d58398c5ddbc886e08d669"
   },
   "patches": {
+    "glass-sweep.ts": {
+      "source": "LeiBox local adaptation of the upstream glass-sweep.ts recorded above",
+      "reason": "Keep the theme control interactive and the band reversible during scroll. Skip the circular page capture on live theme changes.",
+      "sha256": "a8a7c2bb854af7627fc166075284aa4d72ca029018e90ef9ea58b1388061e4a3"
+    },
     "glass-gather.ts": {
       "source": "https://liquidglass.onemorethink.dev/r/toast.json",
       "reason": "Upstream shader fix: abs before squared pow keeps negative wave coordinates defined on all WebGL drivers.",

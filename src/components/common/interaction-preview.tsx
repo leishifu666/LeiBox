@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { interactionPreviewDocument } from "./interaction-preview-player";
 import { optimizedImage } from "@/lib/optimized-image";
 import { sendMotionRenderSize } from "@/lib/motion-render-size";
@@ -14,14 +15,6 @@ import { isLiquidGlass } from "@/data/liquid-glass-ids";
 
 const ShareInvite = dynamic(() => import("@/lib/ShareInvite/ShareInvite").then(module => module.ShareInvite), { ssr: false });
 const OtpVerification = dynamic(() => import("@/lib/OtpVerification/OtpVerification").then(module => module.OtpVerification), { ssr: false });
-const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-function subscribeMotion(callback: () => void) {
-  const query = window.matchMedia(MOTION_QUERY);
-  query.addEventListener("change", callback);
-  return () => query.removeEventListener("change", callback);
-}
-const readMotion = () => window.matchMedia(MOTION_QUERY).matches;
-const serverMotion = () => true;
 
 function NativePreview({ slug, onReady }: { slug: string; onReady: () => void }) {
   const root = useRef<HTMLDivElement>(null);
@@ -105,10 +98,10 @@ function PreviewImage({ poster }: { poster: string }) {
 
 let releaseFeaturedPreview: (() => void) | undefined;
 
-/** Only the hovered/focused card mounts a live scene. */
+/** Cards play on hover or focus unless the section controls playback. */
 export function InteractionPreview({ slug, poster, source, width, height, active: controlledActive, preferNative = false }: PreviewProps) {
   const root = useRef<HTMLDivElement>(null);
-  const reduceMotion = useSyncExternalStore(subscribeMotion, readMotion, serverMotion);
+  const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [engaged, setEngaged] = useState(false);
@@ -152,7 +145,7 @@ export function InteractionPreview({ slug, poster, source, width, height, active
     };
     const leave = () => { window.clearTimeout(hoverTimer); hovered = false; update(); };
     const focus = (event: FocusEvent) => {
-      if (viewportPlayback && !(event.target as Element).matches(":focus-visible")) return;
+      if (!(event.target as Element).matches(":focus-visible")) return;
       focused = true; update();
     };
     const blur = (event: FocusEvent) => {
@@ -163,9 +156,21 @@ export function InteractionPreview({ slug, poster, source, width, height, active
       if (event instanceof MouseEvent && event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
-      if (link && link.origin === location.origin && link.pathname.endsWith(`/${slug}`)) motionDocuments.prepareNavigation(siteMotionUrl(slug));
+      if (link && link.origin === location.origin && link.pathname.endsWith(`/${slug}`)) {
+        // A fast press can beat the hover timer. Let the detail own that first
+        // request instead of starting it on a card that is about to unmount.
+        window.clearTimeout(hoverTimer);
+        motionDocuments.prepareNavigation(siteMotionUrl(slug));
+      }
     };
-    const intersection = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: .05 });
+    // A fast scroll can carry the whole row across the viewport in a few frames.
+    // Defer loading until it stays in view, but release it immediately on exit.
+    let visibilityTimer: number | undefined;
+    const intersection = new IntersectionObserver(([entry]) => {
+      window.clearTimeout(visibilityTimer);
+      if (!entry.isIntersecting) setVisible(false);
+      else visibilityTimer = window.setTimeout(() => setVisible(true), 140);
+    });
     const resize = new ResizeObserver(([entry]) => setSize({ width: entry.contentRect.width, height: entry.contentRect.height }));
     const visibility = () => setPageVisible(!window.document.hidden);
     intersection.observe(element); resize.observe(element); visibility();
@@ -178,6 +183,7 @@ export function InteractionPreview({ slug, poster, source, width, height, active
     card.addEventListener("keydown", navigate, true);
     return () => {
       window.clearTimeout(hoverTimer);
+      window.clearTimeout(visibilityTimer);
       if (releaseFeaturedPreview === release) releaseFeaturedPreview = undefined;
       intersection.disconnect(); resize.disconnect();
       window.document.removeEventListener("visibilitychange", visibility);
@@ -208,7 +214,14 @@ export function InteractionPreview({ slug, poster, source, width, height, active
   }, [active, source, siteSlug, slug]);
 
   return (
-    <div ref={root} aria-hidden="true" data-motion-preview={slug} data-preview-state={ready ? "playing" : "poster"} className={`pointer-events-none relative size-full overflow-hidden ${viewportPlayback ? "bg-white" : "bg-[#f4f4f4]"}`}>
+    <div ref={root} inert aria-hidden="true" data-motion-preview={slug} data-preview-state={ready ? "playing" : "poster"}
+      onClick={event => {
+        // Native demos replay clicks on their own controls. Keep those inside
+        // the preview. A real pointer hits the card outside this inert layer.
+        event.preventDefault();
+        event.stopPropagation();
+      }}
+      className={`pointer-events-none relative size-full overflow-hidden ${viewportPlayback ? "bg-white" : "bg-[#f4f4f4]"}`}>
       <PreviewImage poster={poster} />
       {ready && size.width > 0 && (
         <PreviewScene slug={slug} native={native} siteSlug={siteSlug} html={document} width={sceneWidth} height={sceneHeight} scale={scale} />

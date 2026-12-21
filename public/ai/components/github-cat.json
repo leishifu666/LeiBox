@@ -1,0 +1,173 @@
+{
+  "slug": "github-cat",
+  "name": {
+    "en": "GitHub Cat Button",
+    "zh": "GitHub 猫咪逃跑按钮"
+  },
+  "description": {
+    "en": "The cat follows your pointer, jumps out of the GitHub mark and peeks back in when you move away.",
+    "zh": "猫咪跟着指针转头，受惊后跳出 GitHub 图标。移开鼠标，它会探头跑回来。"
+  },
+  "keywords": "GitHub 猫咪 逃跑 跟随 鼠标 悬停 按钮 小猫 跳跃 章鱼猫 cat octocat hover pointer button svg mascot",
+  "docsPath": "/docs/animations/github-cat",
+  "detailPath": "/ai/components/github-cat.json",
+  "markdownPath": "/ai/components/github-cat.md",
+  "previewPath": "/assets/components/github-cat.png",
+  "discovery": {
+    "category": "input",
+    "useCases": [
+      "用跟随指针、跳出和返回的猫咪为 GitHub 按钮增加趣味。",
+      "Animate the GitHub cat on hover, tap or keyboard activation."
+    ],
+    "searchTerms": [
+      "GitHub",
+      "章鱼猫",
+      "猫咪",
+      "按钮",
+      "逃跑",
+      "跟随鼠标",
+      "octocat",
+      "github button",
+      "pointer tracking"
+    ],
+    "visualTags": [
+      "svg",
+      "mascot",
+      "pill",
+      "monochrome"
+    ],
+    "interactions": [
+      "hover",
+      "click",
+      "touch",
+      "keyboard"
+    ],
+    "caveat": "仅提供按钮交互，无登录流程。原代码再分发许可与 GitHub 标识使用权限需自行核实。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Adapted from the submitted React component and procedural SVG pose animation. The GitHub mark belongs to GitHub.",
+    "designReference": null,
+    "designAuthor": null,
+    "license": "Submitted React source. Upstream author and redistribution rights have not been verified."
+  },
+  "distribution": {
+    "canRedistributeSource": false,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Source packages preserve the supplied material. Redistribution rights have not been verified.",
+      "zh": "代码包保留提交的素材，再分发许可尚未核实。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/github-cat/react.json",
+      "component": "GitHubCat",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { GitHubCat } from \"./GitHubCat\";\n\nexport default function App() {\n  return <GitHubCat />;\n}",
+      "files": [
+        "GitHubCat.tsx",
+        "GitHubCatEngine.js",
+        "motion-runtime.ts",
+        "GitHubCatEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/github-cat/vue.json",
+      "component": "GitHubCat",
+      "dependencies": [
+        "vue",
+        "react",
+        "react-dom"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport GitHubCat from \"./GitHubCat.vue\";\n</script>\n<template><GitHubCat /></template>",
+      "files": [
+        "GitHubCat.vue",
+        "GitHubCatEngine.js",
+        "motion-runtime.ts",
+        "GitHubCatEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/github-cat/svelte.json",
+      "component": "GitHubCat",
+      "dependencies": [
+        "svelte",
+        "react",
+        "react-dom"
+      ],
+      "usage": "<script lang=\"ts\">\nimport GitHubCat from \"./GitHubCat.svelte\";\n</script>\n<GitHubCat />",
+      "files": [
+        "GitHubCat.svelte",
+        "GitHubCatEngine.js",
+        "motion-runtime.ts",
+        "GitHubCatEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/github-cat/solid.json",
+      "component": "GitHubCat",
+      "dependencies": [
+        "solid-js",
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { GitHubCat } from \"./GitHubCat.solid\";\n\nexport default function App() {\n  return <GitHubCat />;\n}",
+      "files": [
+        "GitHubCat.solid.tsx",
+        "GitHubCatEngine.js",
+        "motion-runtime.ts",
+        "GitHubCatEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/github-cat/preact.json",
+      "component": "GitHubCat",
+      "dependencies": [
+        "preact",
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { GitHubCat } from \"./GitHubCat.preact\";\n\nexport default function App() {\n  return <GitHubCat />;\n}",
+      "files": [
+        "GitHubCat.preact.tsx",
+        "GitHubCatEngine.js",
+        "motion-runtime.ts",
+        "GitHubCatEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/github-cat/vanilla.json",
+      "component": "GitHubCat",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { mount } from \"./GitHubCat\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "GitHubCat.ts",
+        "GitHubCatEngine.js",
+        "motion-runtime.ts",
+        "GitHubCatEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Hover over the button, then move away to let the cat return. On a touchscreen, tap once. With a keyboard, focus the button and press Enter.",
+    "zh": "鼠标悬停后移开，等猫咪跑回来。触屏轻点一次，键盘聚焦后按回车。"
+  }
+}
