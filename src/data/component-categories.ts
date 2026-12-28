@@ -2,16 +2,19 @@ import { INTERACTION_PREVIEWS } from './interaction-previews';
 import { LIQUID_GLASS_IDS } from './liquid-glass-ids';
 
 const navigationSlugs = INTERACTION_PREVIEWS.filter(entry => entry.slug.startsWith('nav-')).map(entry => entry.slug);
+const gardenSlugs = INTERACTION_PREVIEWS.filter(entry => entry.slug.startsWith('garden-')).map(entry => entry.slug);
+const typeSlugs = INTERACTION_PREVIEWS.filter(entry => entry.slug.startsWith('type-')).map(entry => entry.slug);
+const entranceSlugs = INTERACTION_PREVIEWS.filter(entry => entry.slug.startsWith('entrance-')).map(entry => entry.slug);
 
 export const COMPONENT_CATEGORIES = [
-  { id: "liquid-glass", label: "Liquid Glass UI", components: LIQUID_GLASS_IDS.map(id => `liquid-glass-${id}`) },
-  {
-    id: "controls", label: "Buttons and Inputs",
-    components: ["github-cat", "window-shade-theme", "liquid-call-cta", "status-picker", "upload-tile", "focus-switch", "pixel-toggle", "tactile-push-button", "folded-emoji-scroll", "spider-music-player", "galaxy-effort-slider", "reasoning-effort-slider", "deep-agent-composer", "otp-verification"],
-  },
   {
     id: "navigation", label: "Menus and Navigation",
     components: ["country-menu", ...navigationSlugs, "liquid-glass-navigation", "metaball-menu", "genie-menu", "knoll-morph-menu", "blister-dropdown", "soft-action-wheel", "staggered-radial-menu", "glass-tab-menu", "sailing-toc"],
+  },
+  { id: "liquid-glass", label: "Liquid Glass UI", components: LIQUID_GLASS_IDS.map(id => `liquid-glass-${id}`) },
+  {
+    id: "controls", label: "Buttons and Inputs",
+    components: [...gardenSlugs, "github-cat", "window-shade-theme", "liquid-call-cta", "status-picker", "upload-tile", "focus-switch", "pixel-toggle", "tactile-push-button", "folded-emoji-scroll", "spider-music-player", "galaxy-effort-slider", "reasoning-effort-slider", "deep-agent-composer", "otp-verification"],
   },
   {
     id: "galleries", label: "Galleries and Carousels",
@@ -23,7 +26,7 @@ export const COMPONENT_CATEGORIES = [
   },
   {
     id: "text", label: "Text Effects",
-    components: ["selection-flower", "inline-text-morph", "notes-text-color"],
+    components: [...typeSlugs, "selection-flower", "inline-text-morph", "notes-text-color"],
   },
   {
     id: "feedback", label: "Feedback and Status",
@@ -35,7 +38,7 @@ export const COMPONENT_CATEGORIES = [
   },
   {
     id: "transitions", label: "Pages and Transitions",
-    components: ["account-burn", "orbit-not-found", "distortion-waves", "crumpled-paper", "share-invite", "bouncy-access"],
+    components: [...entranceSlugs, "account-burn", "orbit-not-found", "distortion-waves", "crumpled-paper", "share-invite", "bouncy-access"],
   },
   {
     id: "surfaces", label: "Surfaces and Materials",

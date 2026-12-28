@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "LeiBox UI collection metadata",
-  "revision": "b3b7ee48470b87a380c1c9e8db9bd16f2808a9aad4e092b74c087f14b840c7f6",
+  "revision": "1b2b15587f5701bbe6d4590ba8423490666e0813b60605fae6919ed59a993e83",
   "siteOrigin": "https://leibox.pantoria.cn",
   "links": {
     "searchIndex": "/ai/search-index.json",
@@ -93,6 +93,1664 @@
         "notice": {
           "en": "Use the GitHub source and the LeiBox documentation to integrate this React / Next.js example.",
           "zh": "通过 GitHub 查看 React / Next.js 源码，结合 LeiBox 文档接入。"
+        }
+      }
+    },
+    {
+      "slug": "garden-meadow",
+      "name": {
+        "en": "Meadow Breeze",
+        "zh": "风吹花甸"
+      },
+      "description": {
+        "en": "Wildflowers sway along the top of the composer.",
+        "zh": "野花从输入框左侧长出，拂过花朵时花茎会弯曲回弹。"
+      },
+      "keywords": "风吹花甸 输入框花园 雷师傅 原创 LeiShiFu 上下文 用量 压缩 生长 开花 AI context composer garden 草地 野花 蝴蝶",
+      "docsPath": "/docs/animations/garden-meadow",
+      "detailPath": "/ai/components/garden-meadow.json",
+      "markdownPath": "/ai/components/garden-meadow.md",
+      "previewPath": "/assets/components/garden-meadow.webp",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "风吹花甸",
+          "野花从输入框左侧长出，拂过花朵时花茎会弯曲回弹。",
+          "Wildflowers sway along the top of the composer."
+        ],
+        "searchTerms": [
+          "Meadow Breeze",
+          "风吹花甸",
+          "输入框花园",
+          "雷师傅",
+          "原创",
+          "LeiShiFu",
+          "上下文",
+          "用量",
+          "压缩",
+          "生长",
+          "开花",
+          "AI",
+          "context",
+          "composer",
+          "garden",
+          "草地",
+          "野花",
+          "蝴蝶"
+        ],
+        "visualTags": [
+          "garden",
+          "canvas",
+          "meadow"
+        ],
+        "interactions": [
+          "pointer",
+          "touch",
+          "keyboard",
+          "growth",
+          "compression"
+        ],
+        "caveat": "用 percent 传入用量百分比，组件不读取对话内容。设置 stripOnly 仅显示花园条。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "雷师傅原创 · LeiBox Composer Garden",
+        "designReference": null,
+        "designAuthor": "雷师傅",
+        "original": true,
+        "author": "雷师傅",
+        "license": "Retain source notices and design-reference attribution; no blanket license is assigned by the catalog."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "garden-sakura",
+      "name": {
+        "en": "Cherry Blossom",
+        "zh": "一枝春樱"
+      },
+      "description": {
+        "en": "Pink blossoms open along a growing cherry branch.",
+        "zh": "粉色樱花沿着枝条绽放，压缩时花瓣随枝条退回。"
+      },
+      "keywords": "一枝春樱 输入框花园 雷师傅 原创 LeiShiFu 上下文 用量 压缩 生长 开花 AI context composer garden 樱花 春天 粉色",
+      "docsPath": "/docs/animations/garden-sakura",
+      "detailPath": "/ai/components/garden-sakura.json",
+      "markdownPath": "/ai/components/garden-sakura.md",
+      "previewPath": "/assets/components/garden-sakura.webp",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "一枝春樱",
+          "粉色樱花沿着枝条绽放，压缩时花瓣随枝条退回。",
+          "Pink blossoms open along a growing cherry branch."
+        ],
+        "searchTerms": [
+          "Cherry Blossom",
+          "一枝春樱",
+          "输入框花园",
+          "雷师傅",
+          "原创",
+          "LeiShiFu",
+          "上下文",
+          "用量",
+          "压缩",
+          "生长",
+          "开花",
+          "AI",
+          "context",
+          "composer",
+          "garden",
+          "樱花",
+          "春天",
+          "粉色"
+        ],
+        "visualTags": [
+          "garden",
+          "canvas",
+          "sakura"
+        ],
+        "interactions": [
+          "pointer",
+          "touch",
+          "keyboard",
+          "growth",
+          "compression"
+        ],
+        "caveat": "用 percent 传入用量百分比，组件不读取对话内容。设置 stripOnly 仅显示花园条。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "雷师傅原创 · LeiBox Composer Garden",
+        "designReference": null,
+        "designAuthor": "雷师傅",
+        "original": true,
+        "author": "雷师傅",
+        "license": "Retain source notices and design-reference attribution; no blanket license is assigned by the catalog."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "garden-lotus",
+      "name": {
+        "en": "Lotus Rain",
+        "zh": "小荷听雨"
+      },
+      "description": {
+        "en": "A dragonfly glides over lotus leaves and flowers.",
+        "zh": "荷叶和莲花沿输入框铺开，蜻蜓在花间盘旋。"
+      },
+      "keywords": "小荷听雨 输入框花园 雷师傅 原创 LeiShiFu 上下文 用量 压缩 生长 开花 AI context composer garden 荷花 蜻蜓 夏天",
+      "docsPath": "/docs/animations/garden-lotus",
+      "detailPath": "/ai/components/garden-lotus.json",
+      "markdownPath": "/ai/components/garden-lotus.md",
+      "previewPath": "/assets/components/garden-lotus.webp",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "小荷听雨",
+          "荷叶和莲花沿输入框铺开，蜻蜓在花间盘旋。",
+          "A dragonfly glides over lotus leaves and flowers."
+        ],
+        "searchTerms": [
+          "Lotus Rain",
+          "小荷听雨",
+          "输入框花园",
+          "雷师傅",
+          "原创",
+          "LeiShiFu",
+          "上下文",
+          "用量",
+          "压缩",
+          "生长",
+          "开花",
+          "AI",
+          "context",
+          "composer",
+          "garden",
+          "荷花",
+          "蜻蜓",
+          "夏天"
+        ],
+        "visualTags": [
+          "garden",
+          "canvas",
+          "lotus"
+        ],
+        "interactions": [
+          "pointer",
+          "touch",
+          "keyboard",
+          "growth",
+          "compression"
+        ],
+        "caveat": "用 percent 传入用量百分比，组件不读取对话内容。设置 stripOnly 仅显示花园条。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "雷师傅原创 · LeiBox Composer Garden",
+        "designReference": null,
+        "designAuthor": "雷师傅",
+        "original": true,
+        "author": "雷师傅",
+        "license": "Retain source notices and design-reference attribution; no blanket license is assigned by the catalog."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "garden-wheat",
+      "name": {
+        "en": "Sunlit Wheat",
+        "zh": "向阳麦浪"
+      },
+      "description": {
+        "en": "Wheat and sunflowers follow the context level.",
+        "zh": "麦穗和向日葵依次生长，指针经过时麦浪轻摇。"
+      },
+      "keywords": "向阳麦浪 输入框花园 雷师傅 原创 LeiShiFu 上下文 用量 压缩 生长 开花 AI context composer garden 向日葵 麦田 金色",
+      "docsPath": "/docs/animations/garden-wheat",
+      "detailPath": "/ai/components/garden-wheat.json",
+      "markdownPath": "/ai/components/garden-wheat.md",
+      "previewPath": "/assets/components/garden-wheat.webp",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "向阳麦浪",
+          "麦穗和向日葵依次生长，指针经过时麦浪轻摇。",
+          "Wheat and sunflowers follow the context level."
+        ],
+        "searchTerms": [
+          "Sunlit Wheat",
+          "向阳麦浪",
+          "输入框花园",
+          "雷师傅",
+          "原创",
+          "LeiShiFu",
+          "上下文",
+          "用量",
+          "压缩",
+          "生长",
+          "开花",
+          "AI",
+          "context",
+          "composer",
+          "garden",
+          "向日葵",
+          "麦田",
+          "金色"
+        ],
+        "visualTags": [
+          "garden",
+          "canvas",
+          "wheat"
+        ],
+        "interactions": [
+          "pointer",
+          "touch",
+          "keyboard",
+          "growth",
+          "compression"
+        ],
+        "caveat": "用 percent 传入用量百分比，组件不读取对话内容。设置 stripOnly 仅显示花园条。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "雷师傅原创 · LeiBox Composer Garden",
+        "designReference": null,
+        "designAuthor": "雷师傅",
+        "original": true,
+        "author": "雷师傅",
+        "license": "Retain source notices and design-reference attribution; no blanket license is assigned by the catalog."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "garden-maple",
+      "name": {
+        "en": "Autumn Maple",
+        "zh": "枫叶流丹"
+      },
+      "description": {
+        "en": "Scarlet maple leaves unfurl above the composer.",
+        "zh": "红枫沿输入框上沿展开，压缩后落叶随用量回落。"
+      },
+      "keywords": "枫叶流丹 输入框花园 雷师傅 原创 LeiShiFu 上下文 用量 压缩 生长 开花 AI context composer garden 枫树 落叶 秋天",
+      "docsPath": "/docs/animations/garden-maple",
+      "detailPath": "/ai/components/garden-maple.json",
+      "markdownPath": "/ai/components/garden-maple.md",
+      "previewPath": "/assets/components/garden-maple.webp",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "枫叶流丹",
+          "红枫沿输入框上沿展开，压缩后落叶随用量回落。",
+          "Scarlet maple leaves unfurl above the composer."
+        ],
+        "searchTerms": [
+          "Autumn Maple",
+          "枫叶流丹",
+          "输入框花园",
+          "雷师傅",
+          "原创",
+          "LeiShiFu",
+          "上下文",
+          "用量",
+          "压缩",
+          "生长",
+          "开花",
+          "AI",
+          "context",
+          "composer",
+          "garden",
+          "枫树",
+          "落叶",
+          "秋天"
+        ],
+        "visualTags": [
+          "garden",
+          "canvas",
+          "maple"
+        ],
+        "interactions": [
+          "pointer",
+          "touch",
+          "keyboard",
+          "growth",
+          "compression"
+        ],
+        "caveat": "用 percent 传入用量百分比，组件不读取对话内容。设置 stripOnly 仅显示花园条。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "雷师傅原创 · LeiBox Composer Garden",
+        "designReference": null,
+        "designAuthor": "雷师傅",
+        "original": true,
+        "author": "雷师傅",
+        "license": "Retain source notices and design-reference attribution; no blanket license is assigned by the catalog."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "garden-plum",
+      "name": {
+        "en": "Winter Plum",
+        "zh": "雪里寻梅"
+      },
+      "description": {
+        "en": "A small bird hops between snowy plum blossoms.",
+        "zh": "红梅在积雪的枝头开放，小鸟在花枝间跳跃。"
+      },
+      "keywords": "雪里寻梅 输入框花园 雷师傅 原创 LeiShiFu 上下文 用量 压缩 生长 开花 AI context composer garden 梅花 冬天 小鸟",
+      "docsPath": "/docs/animations/garden-plum",
+      "detailPath": "/ai/components/garden-plum.json",
+      "markdownPath": "/ai/components/garden-plum.md",
+      "previewPath": "/assets/components/garden-plum.webp",
+      "discovery": {
+        "category": "input",
+        "useCases": [
+          "雪里寻梅",
+          "红梅在积雪的枝头开放，小鸟在花枝间跳跃。",
+          "A small bird hops between snowy plum blossoms."
+        ],
+        "searchTerms": [
+          "Winter Plum",
+          "雪里寻梅",
+          "输入框花园",
+          "雷师傅",
+          "原创",
+          "LeiShiFu",
+          "上下文",
+          "用量",
+          "压缩",
+          "生长",
+          "开花",
+          "AI",
+          "context",
+          "composer",
+          "garden",
+          "梅花",
+          "冬天",
+          "小鸟"
+        ],
+        "visualTags": [
+          "garden",
+          "canvas",
+          "plum"
+        ],
+        "interactions": [
+          "pointer",
+          "touch",
+          "keyboard",
+          "growth",
+          "compression"
+        ],
+        "caveat": "用 percent 传入用量百分比，组件不读取对话内容。设置 stripOnly 仅显示花园条。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "雷师傅原创 · LeiBox Composer Garden",
+        "designReference": null,
+        "designAuthor": "雷师傅",
+        "original": true,
+        "author": "雷师傅",
+        "license": "Retain source notices and design-reference attribution; no blanket license is assigned by the catalog."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "type-scattered-letters",
+      "name": {
+        "en": "Scattered Letters",
+        "zh": "字母散落归位"
+      },
+      "description": {
+        "en": "Scattered letters settle onto a baseline as the sentence travels left.",
+        "zh": "长句向左滑动，散开的字母逐个落回基线。"
+      },
+      "keywords": "字母散落归位 文字动效 文字动画 滚动驱动 scroll 排版 字体 文字 标题 text animation typography 横向滚动 散开 错落 marquee baseline koppkev",
+      "docsPath": "/docs/animations/type-scattered-letters",
+      "detailPath": "/ai/components/type-scattered-letters.json",
+      "markdownPath": "/ai/components/type-scattered-letters.md",
+      "previewPath": "/assets/components/type-scattered-letters.webp",
+      "discovery": {
+        "category": "text",
+        "useCases": [
+          "字母散落归位",
+          "长句向左滑动，散开的字母逐个落回基线。",
+          "Scattered letters settle onto a baseline as the sentence travels left."
+        ],
+        "searchTerms": [
+          "Scattered Letters",
+          "字母散落归位",
+          "文字动效",
+          "文字动画",
+          "滚动驱动",
+          "scroll",
+          "排版",
+          "字体",
+          "文字",
+          "标题",
+          "text",
+          "animation",
+          "typography",
+          "横向滚动",
+          "散开",
+          "错落",
+          "marquee",
+          "baseline",
+          "koppkev"
+        ],
+        "visualTags": [
+          "typography",
+          "kinetic type",
+          "scattered-letters"
+        ],
+        "interactions": [
+          "scroll",
+          "wheel",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "更换文字后需核对字宽、换行及动画的对齐位置。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "LeiBox scroll-driven typography with reversible tracks and local media.",
+        "designReference": "https://x.com/koppkev/status/2137501830749749572/video/1",
+        "designAuthor": "@koppkev",
+        "license": "Original designs belong to their creators. No license to the original sites or recordings is implied. Replace LeiBox branding and media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "type-flickering-highlights",
+      "name": {
+        "en": "Flickering Highlights",
+        "zh": "逐词明暗闪烁"
+      },
+      "description": {
+        "en": "A shifting band of light picks out city names as the list moves up.",
+        "zh": "城市列表上移，地名依次闪亮，再渐渐隐去。"
+      },
+      "keywords": "逐词明暗闪烁 文字动效 文字动画 滚动驱动 scroll 排版 字体 文字 标题 text animation typography 高亮 闪光 城市 列表 opacity cities koppkev",
+      "docsPath": "/docs/animations/type-flickering-highlights",
+      "detailPath": "/ai/components/type-flickering-highlights.json",
+      "markdownPath": "/ai/components/type-flickering-highlights.md",
+      "previewPath": "/assets/components/type-flickering-highlights.webp",
+      "discovery": {
+        "category": "text",
+        "useCases": [
+          "逐词明暗闪烁",
+          "城市列表上移，地名依次闪亮，再渐渐隐去。",
+          "A shifting band of light picks out city names as the list moves up."
+        ],
+        "searchTerms": [
+          "Flickering Highlights",
+          "逐词明暗闪烁",
+          "文字动效",
+          "文字动画",
+          "滚动驱动",
+          "scroll",
+          "排版",
+          "字体",
+          "文字",
+          "标题",
+          "text",
+          "animation",
+          "typography",
+          "高亮",
+          "闪光",
+          "城市",
+          "列表",
+          "opacity",
+          "cities",
+          "koppkev"
+        ],
+        "visualTags": [
+          "typography",
+          "kinetic type",
+          "flickering-highlights"
+        ],
+        "interactions": [
+          "scroll",
+          "wheel",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "更换文字后需核对字宽、换行及动画的对齐位置。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "LeiBox scroll-driven typography with reversible tracks and local media.",
+        "designReference": "https://x.com/koppkev/status/2137501830749749572/video/2",
+        "designAuthor": "@koppkev",
+        "license": "Original designs belong to their creators. No license to the original sites or recordings is implied. Replace LeiBox branding and media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "type-masked-headline",
+      "name": {
+        "en": "Masked Headline",
+        "zh": "标题镂空缩放"
+      },
+      "description": {
+        "en": "A moving image recedes into the letters of a two-line headline.",
+        "zh": "画面缩进字形，第二行标题和正文随后出现。"
+      },
+      "keywords": "标题镂空缩放 文字动效 文字动画 滚动驱动 scroll 排版 字体 文字 标题 text animation typography 蒙版 遮罩 图像 透字 mask zoom koppkev",
+      "docsPath": "/docs/animations/type-masked-headline",
+      "detailPath": "/ai/components/type-masked-headline.json",
+      "markdownPath": "/ai/components/type-masked-headline.md",
+      "previewPath": "/assets/components/type-masked-headline.webp",
+      "discovery": {
+        "category": "text",
+        "useCases": [
+          "标题镂空缩放",
+          "画面缩进字形，第二行标题和正文随后出现。",
+          "A moving image recedes into the letters of a two-line headline."
+        ],
+        "searchTerms": [
+          "Masked Headline",
+          "标题镂空缩放",
+          "文字动效",
+          "文字动画",
+          "滚动驱动",
+          "scroll",
+          "排版",
+          "字体",
+          "文字",
+          "标题",
+          "text",
+          "animation",
+          "typography",
+          "蒙版",
+          "遮罩",
+          "图像",
+          "透字",
+          "mask",
+          "zoom",
+          "koppkev"
+        ],
+        "visualTags": [
+          "typography",
+          "kinetic type",
+          "masked-headline"
+        ],
+        "interactions": [
+          "scroll",
+          "wheel",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "更换文字后需核对字宽、换行及动画的对齐位置。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "LeiBox scroll-driven typography with reversible tracks and local media.",
+        "designReference": "https://x.com/koppkev/status/2137501830749749572/video/3",
+        "designAuthor": "@koppkev",
+        "license": "Original designs belong to their creators. No license to the original sites or recordings is implied. Replace LeiBox branding and media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "type-letter-fly-through",
+      "name": {
+        "en": "Letter Fly-Through",
+        "zh": "字母穿越"
+      },
+      "description": {
+        "en": "The view moves through the crossbar of an e into a dark page.",
+        "zh": "镜头向字母 e 的横画推进，穿过笔画进入深色页面。"
+      },
+      "keywords": "字母穿越 文字动效 文字动画 滚动驱动 scroll 排版 字体 文字 标题 text animation typography 穿梭 镜头 放大 转场 字形 zoom through koppkev",
+      "docsPath": "/docs/animations/type-letter-fly-through",
+      "detailPath": "/ai/components/type-letter-fly-through.json",
+      "markdownPath": "/ai/components/type-letter-fly-through.md",
+      "previewPath": "/assets/components/type-letter-fly-through.webp",
+      "discovery": {
+        "category": "text",
+        "useCases": [
+          "字母穿越",
+          "镜头向字母 e 的横画推进，穿过笔画进入深色页面。",
+          "The view moves through the crossbar of an e into a dark page."
+        ],
+        "searchTerms": [
+          "Letter Fly-Through",
+          "字母穿越",
+          "文字动效",
+          "文字动画",
+          "滚动驱动",
+          "scroll",
+          "排版",
+          "字体",
+          "文字",
+          "标题",
+          "text",
+          "animation",
+          "typography",
+          "穿梭",
+          "镜头",
+          "放大",
+          "转场",
+          "字形",
+          "zoom",
+          "through",
+          "koppkev"
+        ],
+        "visualTags": [
+          "typography",
+          "kinetic type",
+          "letter-fly-through"
+        ],
+        "interactions": [
+          "scroll",
+          "wheel",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "更换文字后需核对字宽、换行及动画的对齐位置。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "LeiBox scroll-driven typography with reversible tracks and local media.",
+        "designReference": "https://x.com/koppkev/status/2137501830749749572/video/4",
+        "designAuthor": "@koppkev",
+        "license": "Original designs belong to their creators. No license to the original sites or recordings is implied. Replace LeiBox branding and media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "type-color-sweep",
+      "name": {
+        "en": "Color Sweep",
+        "zh": "逐行扫色"
+      },
+      "description": {
+        "en": "All three lines start gray. As you scroll, a lime highlight sweeps left to right, darkening one line at a time.",
+        "zh": "三行文字起初都是灰色。滚动时，亮绿色从左到右逐行扫过，经过的字变为深色。"
+      },
+      "keywords": "逐行扫色 文字动效 文字动画 滚动驱动 scroll 排版 字体 文字 标题 text animation typography 渐变 荧光 扫光 变色 gradient reveal koppkev",
+      "docsPath": "/docs/animations/type-color-sweep",
+      "detailPath": "/ai/components/type-color-sweep.json",
+      "markdownPath": "/ai/components/type-color-sweep.md",
+      "previewPath": "/assets/components/type-color-sweep.webp",
+      "discovery": {
+        "category": "text",
+        "useCases": [
+          "逐行扫色",
+          "三行文字起初都是灰色。滚动时，亮绿色从左到右逐行扫过，经过的字变为深色。",
+          "All three lines start gray. As you scroll, a lime highlight sweeps left to right, darkening one line at a time."
+        ],
+        "searchTerms": [
+          "Color Sweep",
+          "逐行扫色",
+          "文字动效",
+          "文字动画",
+          "滚动驱动",
+          "scroll",
+          "排版",
+          "字体",
+          "文字",
+          "标题",
+          "text",
+          "animation",
+          "typography",
+          "渐变",
+          "荧光",
+          "扫光",
+          "变色",
+          "gradient",
+          "reveal",
+          "koppkev"
+        ],
+        "visualTags": [
+          "typography",
+          "kinetic type",
+          "color-sweep"
+        ],
+        "interactions": [
+          "scroll",
+          "wheel",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "更换文字后需核对字宽、换行及动画的对齐位置。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "LeiBox scroll-driven typography with reversible tracks and local media.",
+        "designReference": "https://x.com/koppkev/status/2137501830749749572/video/5",
+        "designAuthor": "@koppkev",
+        "license": "Original designs belong to their creators. No license to the original sites or recordings is implied. Replace LeiBox branding and media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "type-collapsing-title",
+      "name": {
+        "en": "Collapsing Title",
+        "zh": "标题收拢为缩写"
+      },
+      "description": {
+        "en": "As the title fades, three initials move together and change from light to dark.",
+        "zh": "其余字母依次淡出，三个首字母向中间收拢，随背景反色。"
+      },
+      "keywords": "标题收拢为缩写 文字动效 文字动画 滚动驱动 scroll 排版 字体 文字 标题 text animation typography 首字母 缩写 收缩 缩合 acronym initials koppkev",
+      "docsPath": "/docs/animations/type-collapsing-title",
+      "detailPath": "/ai/components/type-collapsing-title.json",
+      "markdownPath": "/ai/components/type-collapsing-title.md",
+      "previewPath": "/assets/components/type-collapsing-title.webp",
+      "discovery": {
+        "category": "text",
+        "useCases": [
+          "标题收拢为缩写",
+          "其余字母依次淡出，三个首字母向中间收拢，随背景反色。",
+          "As the title fades, three initials move together and change from light to dark."
+        ],
+        "searchTerms": [
+          "Collapsing Title",
+          "标题收拢为缩写",
+          "文字动效",
+          "文字动画",
+          "滚动驱动",
+          "scroll",
+          "排版",
+          "字体",
+          "文字",
+          "标题",
+          "text",
+          "animation",
+          "typography",
+          "首字母",
+          "缩写",
+          "收缩",
+          "缩合",
+          "acronym",
+          "initials",
+          "koppkev"
+        ],
+        "visualTags": [
+          "typography",
+          "kinetic type",
+          "collapsing-title"
+        ],
+        "interactions": [
+          "scroll",
+          "wheel",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "更换文字后需核对字宽、换行及动画的对齐位置。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "LeiBox scroll-driven typography with reversible tracks and local media.",
+        "designReference": "https://x.com/koppkev/status/2137501830749749572/video/6",
+        "designAuthor": "@koppkev",
+        "license": "Original designs belong to their creators. No license to the original sites or recordings is implied. Replace LeiBox branding and media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "type-elastic-type",
+      "name": {
+        "en": "Elastic Type",
+        "zh": "弹性文字重排"
+      },
+      "description": {
+        "en": "Words stretch and squeeze, changing rows as a five-line poster takes shape.",
+        "zh": "单词拉长、压扁、换行，最后排成五行海报。"
+      },
+      "keywords": "弹性文字重排 文字动效 文字动画 滚动驱动 scroll 排版 字体 文字 标题 text animation typography 海报 伸缩 弹性 挤压 kinetic stretch koppkev",
+      "docsPath": "/docs/animations/type-elastic-type",
+      "detailPath": "/ai/components/type-elastic-type.json",
+      "markdownPath": "/ai/components/type-elastic-type.md",
+      "previewPath": "/assets/components/type-elastic-type.webp",
+      "discovery": {
+        "category": "text",
+        "useCases": [
+          "弹性文字重排",
+          "单词拉长、压扁、换行，最后排成五行海报。",
+          "Words stretch and squeeze, changing rows as a five-line poster takes shape."
+        ],
+        "searchTerms": [
+          "Elastic Type",
+          "弹性文字重排",
+          "文字动效",
+          "文字动画",
+          "滚动驱动",
+          "scroll",
+          "排版",
+          "字体",
+          "文字",
+          "标题",
+          "text",
+          "animation",
+          "typography",
+          "海报",
+          "伸缩",
+          "弹性",
+          "挤压",
+          "kinetic",
+          "stretch",
+          "koppkev"
+        ],
+        "visualTags": [
+          "typography",
+          "kinetic type",
+          "elastic-type"
+        ],
+        "interactions": [
+          "scroll",
+          "wheel",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "更换文字后需核对字宽、换行及动画的对齐位置。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "LeiBox scroll-driven typography with reversible tracks and local media.",
+        "designReference": "https://x.com/koppkev/status/2137501830749749572/video/7",
+        "designAuthor": "@koppkev",
+        "license": "Original designs belong to their creators. No license to the original sites or recordings is implied. Replace LeiBox branding and media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "entrance-portfolio-zoom",
+      "name": {
+        "en": "Portfolio Zoom",
+        "zh": "作品墙推近"
+      },
+      "description": {
+        "en": "Columns slide past one another, then a single work fills the screen.",
+        "zh": "图片分列交错滑入，镜头推近其中一张，铺满画面。"
+      },
+      "keywords": "作品墙推近 入场动画 开场 预加载 preloader entrance 画廊 图片墙 放大 grid zoom koppkev",
+      "docsPath": "/docs/animations/entrance-portfolio-zoom",
+      "detailPath": "/ai/components/entrance-portfolio-zoom.json",
+      "markdownPath": "/ai/components/entrance-portfolio-zoom.md",
+      "previewPath": "/assets/components/entrance-portfolio-zoom.webp",
+      "discovery": {
+        "category": "layout",
+        "useCases": [
+          "作品墙推近",
+          "图片分列交错滑入，镜头推近其中一张，铺满画面。",
+          "Columns slide past one another, then a single work fills the screen."
+        ],
+        "searchTerms": [
+          "Portfolio Zoom",
+          "作品墙推近",
+          "入场动画",
+          "开场",
+          "预加载",
+          "preloader",
+          "entrance",
+          "画廊",
+          "图片墙",
+          "放大",
+          "grid",
+          "zoom",
+          "koppkev",
+          "页面入场",
+          "首屏加载",
+          "page intro"
+        ],
+        "visualTags": [
+          "preloader",
+          "entrance",
+          "portfolio-zoom"
+        ],
+        "interactions": [
+          "autoplay",
+          "replay",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+        "designReference": "https://x.com/koppkev/status/2136816805565870579/video/1",
+        "designAuthor": "@koppkev",
+        "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "entrance-sliced-letters",
+      "name": {
+        "en": "Sliced Letters",
+        "zh": "字母切片入场"
+      },
+      "description": {
+        "en": "Letters roll through a narrow mask and settle above the rising page.",
+        "zh": "字母依次滚过窄窗，拼成标题后上移，露出正文。"
+      },
+      "keywords": "字母切片入场 入场动画 开场 预加载 preloader entrance 文字 标题 滚动 遮罩 typography koppkev",
+      "docsPath": "/docs/animations/entrance-sliced-letters",
+      "detailPath": "/ai/components/entrance-sliced-letters.json",
+      "markdownPath": "/ai/components/entrance-sliced-letters.md",
+      "previewPath": "/assets/components/entrance-sliced-letters.webp",
+      "discovery": {
+        "category": "layout",
+        "useCases": [
+          "字母切片入场",
+          "字母依次滚过窄窗，拼成标题后上移，露出正文。",
+          "Letters roll through a narrow mask and settle above the rising page."
+        ],
+        "searchTerms": [
+          "Sliced Letters",
+          "字母切片入场",
+          "入场动画",
+          "开场",
+          "预加载",
+          "preloader",
+          "entrance",
+          "文字",
+          "标题",
+          "滚动",
+          "遮罩",
+          "typography",
+          "koppkev",
+          "页面入场",
+          "首屏加载",
+          "page intro"
+        ],
+        "visualTags": [
+          "preloader",
+          "entrance",
+          "sliced-letters"
+        ],
+        "interactions": [
+          "autoplay",
+          "replay",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+        "designReference": "https://x.com/koppkev/status/2136816805565870579/video/2",
+        "designAuthor": "@koppkev",
+        "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "entrance-curtain-lift",
+      "name": {
+        "en": "Curtain Lift",
+        "zh": "幕布上提"
+      },
+      "description": {
+        "en": "A solid curtain lifts while the centered monogram glides to the top.",
+        "zh": "幕布向上揭开背景，居中的字标缓缓移到顶部。"
+      },
+      "keywords": "幕布上提 入场动画 开场 预加载 preloader entrance 揭幕 上拉 curtain reveal koppkev",
+      "docsPath": "/docs/animations/entrance-curtain-lift",
+      "detailPath": "/ai/components/entrance-curtain-lift.json",
+      "markdownPath": "/ai/components/entrance-curtain-lift.md",
+      "previewPath": "/assets/components/entrance-curtain-lift.webp",
+      "discovery": {
+        "category": "layout",
+        "useCases": [
+          "幕布上提",
+          "幕布向上揭开背景，居中的字标缓缓移到顶部。",
+          "A solid curtain lifts while the centered monogram glides to the top."
+        ],
+        "searchTerms": [
+          "Curtain Lift",
+          "幕布上提",
+          "入场动画",
+          "开场",
+          "预加载",
+          "preloader",
+          "entrance",
+          "揭幕",
+          "上拉",
+          "curtain",
+          "reveal",
+          "koppkev",
+          "页面入场",
+          "首屏加载",
+          "page intro"
+        ],
+        "visualTags": [
+          "preloader",
+          "entrance",
+          "curtain-lift"
+        ],
+        "interactions": [
+          "autoplay",
+          "replay",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+        "designReference": "https://x.com/koppkev/status/2136816805565870579/video/3",
+        "designAuthor": "@koppkev",
+        "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "entrance-gradient-sweep",
+      "name": {
+        "en": "Gradient Sweep",
+        "zh": "径向渐变扫场"
+      },
+      "description": {
+        "en": "A pool of light recedes upward before the image and type emerge.",
+        "zh": "亮光从两侧向上收拢，暗场中依次亮起图片和文字。"
+      },
+      "keywords": "径向渐变扫场 入场动画 开场 预加载 preloader entrance 光晕 明暗 渐变 radial mask koppkev",
+      "docsPath": "/docs/animations/entrance-gradient-sweep",
+      "detailPath": "/ai/components/entrance-gradient-sweep.json",
+      "markdownPath": "/ai/components/entrance-gradient-sweep.md",
+      "previewPath": "/assets/components/entrance-gradient-sweep.webp",
+      "discovery": {
+        "category": "layout",
+        "useCases": [
+          "径向渐变扫场",
+          "亮光从两侧向上收拢，暗场中依次亮起图片和文字。",
+          "A pool of light recedes upward before the image and type emerge."
+        ],
+        "searchTerms": [
+          "Gradient Sweep",
+          "径向渐变扫场",
+          "入场动画",
+          "开场",
+          "预加载",
+          "preloader",
+          "entrance",
+          "光晕",
+          "明暗",
+          "渐变",
+          "radial",
+          "mask",
+          "koppkev",
+          "页面入场",
+          "首屏加载",
+          "page intro"
+        ],
+        "visualTags": [
+          "preloader",
+          "entrance",
+          "gradient-sweep"
+        ],
+        "interactions": [
+          "autoplay",
+          "replay",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+        "designReference": "https://x.com/koppkev/status/2136816805565870579/video/4",
+        "designAuthor": "@koppkev",
+        "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "entrance-spinning-cube",
+      "name": {
+        "en": "Spinning Cube",
+        "zh": "立方体旋转入场"
+      },
+      "description": {
+        "en": "A rotating cube becomes a wordmark as a photo rises to fill the frame.",
+        "zh": "旋转的方块变成品牌标志，照片从底部升起并放大。"
+      },
+      "keywords": "立方体旋转入场 入场动画 开场 预加载 preloader entrance 3D 方块 旋转 logo cube koppkev",
+      "docsPath": "/docs/animations/entrance-spinning-cube",
+      "detailPath": "/ai/components/entrance-spinning-cube.json",
+      "markdownPath": "/ai/components/entrance-spinning-cube.md",
+      "previewPath": "/assets/components/entrance-spinning-cube.webp",
+      "discovery": {
+        "category": "layout",
+        "useCases": [
+          "立方体旋转入场",
+          "旋转的方块变成品牌标志，照片从底部升起并放大。",
+          "A rotating cube becomes a wordmark as a photo rises to fill the frame."
+        ],
+        "searchTerms": [
+          "Spinning Cube",
+          "立方体旋转入场",
+          "入场动画",
+          "开场",
+          "预加载",
+          "preloader",
+          "entrance",
+          "3D",
+          "方块",
+          "旋转",
+          "logo",
+          "cube",
+          "koppkev",
+          "页面入场",
+          "首屏加载",
+          "page intro"
+        ],
+        "visualTags": [
+          "preloader",
+          "entrance",
+          "spinning-cube"
+        ],
+        "interactions": [
+          "autoplay",
+          "replay",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+        "designReference": "https://x.com/koppkev/status/2136816805565870579/video/5",
+        "designAuthor": "@koppkev",
+        "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "entrance-blurred-video",
+      "name": {
+        "en": "Blurred Video Reveal",
+        "zh": "虚焦视频展开"
+      },
+      "description": {
+        "en": "A tilted video expands into focus as three lines of type rise in sequence.",
+        "zh": "倾斜的视频展开、回正并对焦，三行标题错峰升起。"
+      },
+      "keywords": "虚焦视频展开 入场动画 开场 预加载 preloader entrance 模糊 视频 对焦 blur focus koppkev",
+      "docsPath": "/docs/animations/entrance-blurred-video",
+      "detailPath": "/ai/components/entrance-blurred-video.json",
+      "markdownPath": "/ai/components/entrance-blurred-video.md",
+      "previewPath": "/assets/components/entrance-blurred-video.webp",
+      "discovery": {
+        "category": "layout",
+        "useCases": [
+          "虚焦视频展开",
+          "倾斜的视频展开、回正并对焦，三行标题错峰升起。",
+          "A tilted video expands into focus as three lines of type rise in sequence."
+        ],
+        "searchTerms": [
+          "Blurred Video Reveal",
+          "虚焦视频展开",
+          "入场动画",
+          "开场",
+          "预加载",
+          "preloader",
+          "entrance",
+          "模糊",
+          "视频",
+          "对焦",
+          "blur",
+          "focus",
+          "koppkev",
+          "页面入场",
+          "首屏加载",
+          "page intro"
+        ],
+        "visualTags": [
+          "preloader",
+          "entrance",
+          "blurred-video"
+        ],
+        "interactions": [
+          "autoplay",
+          "replay",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+        "designReference": "https://x.com/koppkev/status/2136816805565870579/video/6",
+        "designAuthor": "@koppkev",
+        "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+        }
+      }
+    },
+    {
+      "slug": "entrance-logo-navbar",
+      "name": {
+        "en": "Logo into Navbar",
+        "zh": "标志移入导航"
+      },
+      "description": {
+        "en": "A line traces the logo, then the mark moves into the header as the image drops.",
+        "zh": "线条描出标志，主图向下展开，标志缩入导航栏。"
+      },
+      "keywords": "标志移入导航 入场动画 开场 预加载 preloader entrance 路径 描边 品牌 导航 logo stroke koppkev",
+      "docsPath": "/docs/animations/entrance-logo-navbar",
+      "detailPath": "/ai/components/entrance-logo-navbar.json",
+      "markdownPath": "/ai/components/entrance-logo-navbar.md",
+      "previewPath": "/assets/components/entrance-logo-navbar.webp",
+      "discovery": {
+        "category": "layout",
+        "useCases": [
+          "标志移入导航",
+          "线条描出标志，主图向下展开，标志缩入导航栏。",
+          "A line traces the logo, then the mark moves into the header as the image drops."
+        ],
+        "searchTerms": [
+          "Logo into Navbar",
+          "标志移入导航",
+          "入场动画",
+          "开场",
+          "预加载",
+          "preloader",
+          "entrance",
+          "路径",
+          "描边",
+          "品牌",
+          "导航",
+          "logo",
+          "stroke",
+          "koppkev",
+          "页面入场",
+          "首屏加载",
+          "page intro"
+        ],
+        "visualTags": [
+          "preloader",
+          "entrance",
+          "logo-navbar"
+        ],
+        "interactions": [
+          "autoplay",
+          "replay",
+          "keyboard",
+          "touch"
+        ],
+        "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+      },
+      "frameworks": [
+        "react",
+        "vue",
+        "svelte",
+        "solid",
+        "preact",
+        "vanilla"
+      ],
+      "renderers": [],
+      "source": {
+        "kind": "project-source",
+        "provider": "LeiBox",
+        "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+        "designReference": "https://x.com/koppkev/status/2136816805565870579/video/7",
+        "designAuthor": "@koppkev",
+        "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+      },
+      "distribution": {
+        "canRedistributeSource": true,
+        "installFromThisSite": true,
+        "installProvider": "leibox",
+        "notice": {
+          "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+          "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
         }
       }
     },
@@ -6369,10 +8027,10 @@
         "zh": "品牌海报三联卡片"
       },
       "description": {
-        "en": "Three portrait posters pair a small corner symbol, a centered brand wordmark, and a shared introduction. The photographs gently zoom while the branding stays fixed.",
-        "zh": "三张人像海报统一搭配左上角标、中央品牌字标与底部介绍，图片轻缓缩放，标志和文字保持固定。"
+        "en": "Three LeiBox posters pair glass, a galloping horse and rippling water with bilingual titles for Form, Motion and Echo.",
+        "zh": "玻璃折射出「构成」，奔马带出「动势」，花与涟漪留下「回响」。三张海报以中英双语排版呈现 LeiBox。"
       },
-      "keywords": "品牌 海报 三联 卡片 人像 图片 肖像 字标 标志 排版 LeiBox brand poster cards portrait triptych logo identity photography",
+      "keywords": "品牌 海报 三联 卡片 玻璃 雪山 奔马 花 涟漪 双语 字标 排版 构成 动势 回响 LeiBox brand poster cards triptych form motion echo editorial typography",
       "docsPath": "/docs/animations/brand-poster-cards",
       "detailPath": "/ai/components/brand-poster-cards.json",
       "markdownPath": "/ai/components/brand-poster-cards.md",
@@ -6381,17 +8039,19 @@
         "category": "cards",
         "useCases": [
           "品牌海报展示",
-          "人物作品集",
+          "系列作品集",
           "brand poster portfolio"
         ],
         "searchTerms": [
           "品牌",
           "海报",
-          "人物",
+          "三联",
+          "双语",
           "作品集",
           "brand",
           "poster",
-          "portrait",
+          "triptych",
+          "typography",
           "portfolio"
         ],
         "visualTags": [
@@ -6403,7 +8063,7 @@
           "click",
           "keyboard"
         ],
-        "caveat": "替换演示人像、品牌标志和文案，并确认素材使用权限。"
+        "caveat": "建议使用 3:4 竖图，上下留出暗部。可逐张修改标题与副标题，发布前替换 LeiBox 字标。"
       },
       "frameworks": [
         "react",
@@ -6417,10 +8077,12 @@
       "source": {
         "kind": "project-source",
         "provider": "LeiBox",
-        "implementation": "Independent DOM/CSS/GSAP reconstruction of a user-provided screenshot, with user-provided portrait assets and existing LeiBox brand vectors.",
+        "implementation": "LeiBox HTML, CSS, and GSAP. The editable headings, native buttons, and line motifs are separate from the three embedded images.",
         "designReference": null,
-        "designAuthor": "User-provided screenshot; author unknown",
-        "license": "Original layout designer/license unknown. User supplied the replacement portraits and requested reuse of the site's own LeiBox brand assets; no original Ninja images, logo or copy are redistributed."
+        "designAuthor": "LeiBox",
+        "original": true,
+        "author": "雷师傅",
+        "license": "AI-generated artwork for this series. The LeiBox wordmark belongs to its owner. Bodoni Moda and Noto Serif SC subsets are supplied under the SIL Open Font License 1.1."
       },
       "distribution": {
         "canRedistributeSource": true,

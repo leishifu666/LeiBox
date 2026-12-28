@@ -1,6 +1,10 @@
 "use client";
 
 import { T as TranslatedText, useLanguage } from "@/components/common/language-provider";
+import {
+  ArrowRightLeft, BookOpen, Box, CodeXml, Package, Sparkles, Copy, Droplets, GalleryHorizontalEnd, Layers, LayoutGrid,
+  MessageCircle, MousePointer2, PanelTop, ToggleLeft, Type, type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -21,7 +25,7 @@ import {
 import { cn } from "@/lib/utils";
 import { INTERACTION_PREVIEWS, type InteractionPreviewEntry } from "@/data/interaction-previews";
 import { InteractionPreview } from "@/components/common/interaction-preview";
-import { COMPONENT_CATALOG_GROUPS } from "@/data/component-catalog";
+import { COMPONENT_CATALOG, COMPONENT_CATALOG_GROUPS } from "@/data/component-catalog";
 import { componentCategories, componentCategoryHref, type ComponentCategory } from "@/data/component-categories";
 import { useComponentCategory } from "@/hooks/use-component-category";
 import { DocsCategoryPanel } from "@/components/docs/docs-category-panel";
@@ -46,26 +50,51 @@ function subscribeHover(callback: () => void) {
 }
 
 const guides = [
-  { href: "/docs", label: "Introduction" },
-  { href: "/docs/installation", label: "Installation" },
-  { href: "/docs/rendering", label: "Rendering" },
-  { href: "/docs/mcp", label: "AI integration" },
+  { href: "/docs", label: "Introduction", icon: BookOpen },
+  { href: "/docs/installation", label: "Installation", icon: Package },
+  { href: "/docs/rendering", label: "Rendering", icon: CodeXml },
+  { href: "/docs/mcp", label: "AI integration", icon: Sparkles },
 ];
-const navHeading = "px-2 pb-1.5 text-[12px] font-medium text-muted-foreground/70";
-const navRow = "flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm transition-colors duration-150";
+const navHeading = "px-2 pb-2 text-[13px] font-medium text-muted-foreground";
+const navRow = "flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm transition-colors duration-150";
 const navCurrent = "bg-muted font-medium text-foreground";
-const navIdle = "text-muted-foreground hover:bg-muted/60 hover:text-foreground";
+const navIdle = "hover:bg-muted/60 hover:text-foreground";
+
+const categoryIcons: Record<ComponentCategory, LucideIcon> = {
+  "liquid-glass": Droplets,
+  controls: ToggleLeft,
+  navigation: PanelTop,
+  galleries: GalleryHorizontalEnd,
+  cards: Copy,
+  text: Type,
+  feedback: MessageCircle,
+  editing: MousePointer2,
+  transitions: ArrowRightLeft,
+  surfaces: Layers,
+  backgrounds: Box,
+  other: LayoutGrid,
+};
+
+const catalogItems = [
+  { id: null, label: "Browse All", entries: COMPONENT_CATALOG },
+  ...COMPONENT_CATALOG_GROUPS,
+];
 
 export function DocsNavList({
   onNavigate,
   showPreviews = false,
+  previewPath,
 }: {
   onNavigate?: () => void;
   showPreviews?: boolean;
+  previewPath?: string;
 }) {
-  const pathname = usePathname();
+  const route = usePathname();
+  const pathname = previewPath ?? route;
+  const { t } = useLanguage();
   const navId = useId();
-  const [category, setCategory] = useComponentCategory();
+  const [selectedCategory, setCategory] = useComponentCategory();
+  const category = previewPath ? null : selectedCategory;
   const inCatalog = pathname === "/components";
   const openCategory = !inCatalog && PREVIEWS.has(pathname) ? componentCategories(pathname).primary : null;
   const shouldReduceMotion = useReducedMotion();
@@ -128,17 +157,8 @@ export function DocsNavList({
     };
   }, [pathname]);
 
-  const catalogLink = (event: { preventDefault: () => void }, nextCategory: ComponentCategory | null) => {
-    if (inCatalog) {
-      event.preventDefault();
-      if (nextCategory !== category) void setCategory(nextCategory);
-    }
-    clearPreview();
-    onNavigate?.();
-  };
-
-  const renderItem = ({ href, label }: { href: string; label: string }) => {
-    const active = pathname === href;
+  const renderItem = ({ href, label, icon: Icon, visible = true }: { href: string; label: string; icon?: LucideIcon; visible?: boolean }) => {
+    const active = visible && pathname === href;
     const entry = enabled ? PREVIEWS.get(href) : undefined;
     return (
       <li key={href}>
@@ -168,6 +188,7 @@ export function DocsNavList({
           onBlur={entry ? clearPreview : undefined}
           className={cn(navRow, active ? navCurrent : navIdle)}
         >
+          {Icon && <Icon aria-hidden size={16} strokeWidth={1.75} />}
           <TranslatedText>{label}</TranslatedText>
           {NEW_HREFS.has(href) && (
             <>
@@ -180,45 +201,60 @@ export function DocsNavList({
     );
   };
 
+  const guideLinks = (
+    <div>
+      <p className={navHeading}><TranslatedText>Getting Started</TranslatedText></p>
+      <ul className="flex flex-col gap-0.5">{guides.map(renderItem)}</ul>
+    </div>
+  );
+
   return (
     <div onPointerLeave={enabled ? clearPreview : undefined}>
-      <div>
-        <p className={navHeading}><TranslatedText>Getting Started</TranslatedText></p>
-        <ul className="flex flex-col gap-0.5">{guides.map(renderItem)}</ul>
-      </div>
-      <div className="mt-4">
+      {guideLinks}
+      <div className="catalog-nav mt-6">
         <p className={navHeading}><TranslatedText>Components</TranslatedText></p>
-        <ul className="flex flex-col gap-0.5">
-          <li>
-            <Link
-              prefetch={false}
-              href={componentCategoryHref(null)}
-              aria-current={inCatalog && !category ? "page" : undefined}
-              onNavigate={(event) => catalogLink(event, null)}
-              className={cn(navRow, inCatalog && !category ? navCurrent : navIdle)}
-            >
-              <TranslatedText>Browse All</TranslatedText>
-            </Link>
-          </li>
-          {COMPONENT_CATALOG_GROUPS.map(({ id, label, entries }) => {
-            const expanded = openCategory === id;
-            const selected = inCatalog && category === id;
+        <ul className="flex flex-col gap-0.5" aria-label={t("Categories")}>
+          {catalogItems.map(({ id, label, entries }) => {
+            const Icon = id ? categoryIcons[id] : LayoutGrid;
+            const active = inCatalog && category === id;
+            const expanded = id !== null && openCategory === id;
+            const panel = id && openCategory ? `${navId}-${id}` : undefined;
             return (
-              <li key={id}>
+              <li key={id ?? "all"}>
                 <Link
                   prefetch={false}
                   href={componentCategoryHref(id)}
-                  aria-expanded={expanded}
-                  aria-controls={`${navId}-${id}`}
-                  aria-current={selected ? "page" : undefined}
-                  onNavigate={(event) => catalogLink(event, id)}
-                  className={cn(navRow, selected ? navCurrent : navIdle, expanded && "font-medium text-foreground")}
+                  aria-current={active ? "page" : undefined}
+                  aria-expanded={panel ? expanded : undefined}
+                  aria-controls={panel}
+                  className={cn(navRow, active ? navCurrent : navIdle, expanded && "font-medium")}
+                  onNavigate={(event) => {
+                    if (inCatalog) {
+                      event.preventDefault();
+                      if (location.hash) {
+                        // Clearing the anchor separately resets nuqs' pending category update.
+                        const url = new URL(location.href);
+                        url.hash = "";
+                        if (id) url.searchParams.set("category", id);
+                        else url.searchParams.delete("category");
+                        history.pushState(null, "", url);
+                        window.scrollTo({ top: 0, behavior: "instant" });
+                      } else if (!active) void setCategory(id);
+                      else window.scrollTo({ top: 0 });
+                    }
+                    clearPreview();
+                    onNavigate?.();
+                  }}
                 >
+                  <Icon aria-hidden size={16} strokeWidth={1.75} />
                   <TranslatedText>{label}</TranslatedText>
+                  <span className="ml-auto text-xs tabular-nums text-muted-foreground">{entries.length}</span>
                 </Link>
-                <DocsCategoryPanel id={`${navId}-${id}`} category={id} expanded={expanded} reducedMotion={shouldReduceMotion === true}>
-                  {entries.map(({ href, name }) => renderItem({ href, label: name }))}
-                </DocsCategoryPanel>
+                {panel && id && (!previewPath || expanded) && (
+                  <DocsCategoryPanel id={panel} category={id} expanded={expanded} reducedMotion={shouldReduceMotion === true}>
+                    {entries.map(({ href, name }) => renderItem({ href, label: name, visible: expanded }))}
+                  </DocsCategoryPanel>
+                )}
               </li>
             );
           })}
@@ -276,8 +312,11 @@ export function DocsNavList({
   );
 }
 
-export function DocsSidebar() {
+export function DocsSidebar({ previewPath }: { previewPath?: string }) {
   const { t } = useLanguage();
+  const route = usePathname();
+  const pathname = previewPath ?? route;
+  const inCatalog = pathname === "/components";
   const [scrollEl, setScrollEl] = useState<HTMLElement | null>(null);
 
   useLayoutEffect(() => {
@@ -291,22 +330,36 @@ export function DocsSidebar() {
     };
     update();
     el.addEventListener("scroll", update, { passive: true });
-    const observer = new ResizeObserver(update);
+    const current = el.querySelector<HTMLElement>('[aria-current="page"]');
+    const revealCurrent = () => {
+      if (!current) return;
+      const row = current.getBoundingClientRect();
+      const rail = el.getBoundingClientRect();
+      if (row.top < rail.top || row.bottom > rail.bottom - 20) {
+        el.scrollBy({ top: row.top - rail.top - rail.height / 3 });
+      }
+    };
+    revealCurrent();
+    const observer = new ResizeObserver(() => {
+      update();
+      revealCurrent();
+    });
     observer.observe(el);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
     return () => {
       el.removeEventListener("scroll", update);
       observer.disconnect();
     };
-  }, [scrollEl]);
+  }, [scrollEl, pathname]);
 
   return (
-    <aside className="docs-rail hidden lg:flex [view-transition-name:docs-sidebar]">
+    <aside className="docs-rail hidden lg:flex [view-transition-name:docs-sidebar]" data-catalog={inCatalog || undefined}>
       <nav
         ref={setScrollEl}
-        aria-label={t("Docs")}
-        className="demo-controls-scroll docs-sidebar-scroll flex-1 overflow-y-auto pr-4 pb-5 pl-3"
+        aria-label={t(inCatalog ? "Components" : "Docs")}
+        className="demo-controls-scroll docs-sidebar-scroll flex-1 overflow-y-auto"
       >
-        <DocsNavList showPreviews />
+        <DocsNavList previewPath={previewPath} showPreviews={!previewPath} />
       </nav>
 
     </aside>

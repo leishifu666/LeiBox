@@ -50,7 +50,26 @@ const wordmark = color => wordmarks[color];
 // The tab follows the browser's color scheme, independently of the in-page theme.
 const favicon = mark("#000", "<style>@media (prefers-color-scheme: dark) { path { fill: #fff } }</style>");
 const appIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#fff"/>' + shape("#000") + '</svg>\n';
-const og = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0a0a0a"/>' + wordmark("#fff").trim().replace("<svg ", '<svg x="100" y="150" ') + '<text x="104" y="440" fill="#b7b7b7" font-family="Segoe UI,Arial,sans-serif" font-size="30">A collection of good UI. Ready for your next idea.</text><path d="M100 520h1000" stroke="#343434"/></svg>\n';
+// Keep the logo and homepage headline inside the centered square crop.
+const landscape = await sharp(path.join(publicDir, "landing/agent-demo/misty-hills.webp"))
+  .resize(1200).jpeg({ quality: 93 }).toBuffer();
+const headline = await fs.readFile(path.join(brand, "og-headline.svg"), "utf8");
+const og = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>LeiBox · 为你的页面，挑一箱好玩的组件</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop offset="0.30" stop-color="#f8f8f5"/>
+      <stop offset="0.445" stop-color="#f8f8f5" stop-opacity=".78"/>
+      <stop offset="0.60" stop-color="#f8f8f5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <image x="0" y="172" width="1200" height="514.29" xlink:href="data:image/jpeg;base64,${landscape.toString("base64")}"/>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <g fill="#191919">
+    ${wordmark("#000").trim().replace(/width="[^"]+" height="[^"]+"/, 'x="410" y="82" width="380" height="131"')}
+    ${headline.trim().replace("<svg ", '<svg x="316.5" y="251" width="567" height="42" ')}
+  </g>
+</svg>\n`;
 const textFiles = {
   "leibox-mark.svg": mark("#000"),
   "leibox-logo.svg": wordmark("#fff"),
@@ -69,7 +88,8 @@ await sharp(Buffer.from(mark("#fff"))).resize(1024, 1024).png().toFile(path.join
 for (const [name, size] of [["apple-touch-icon.png", 180], ["icon-192.png", 192], ["icon-512.png", 512]]) {
   await sharp(Buffer.from(appIcon)).resize(size, size).png().toFile(path.join(publicDir, name));
 }
-await sharp(Buffer.from(og)).png().toFile(path.join(publicDir, "leibox-og.png"));
+await sharp(Buffer.from(og)).removeAlpha().png({ palette: true, effort: 8, compressionLevel: 9 })
+  .toFile(path.join(publicDir, "leibox-og.png"));
 // Modern ICO container with PNG frames, keeping the fallback browser icon in sync.
 const frames = await Promise.all([16, 32, 48].map(size => sharp(Buffer.from(mark("#000"))).resize(size, size).png().toBuffer().then(data => ({size,data}))));
 const header = Buffer.alloc(6 + frames.length * 16);

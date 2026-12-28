@@ -3,11 +3,15 @@
 import { T } from "@/components/common/language-provider";
 
 import Link from "next/link";
+import { motionValue } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 import { InteractionPreview } from "@/components/common/interaction-preview";
 import { PreviewVideo } from "@/components/common/preview-video";
 import { COMPONENT_CATALOG, type CatalogEntry } from "@/data/component-catalog";
+import { enableRowDrag } from "./row-drag";
+import { readRowVisit, rememberRow } from "./row-history";
 
 const ROW_HEIGHT = "h-[212px] sm:h-[340px]";
 const highlights = ["cosmic-panels", "brand-poster-cards", "gradient-cover-wall", "dot-matrix-trio", "glass-folder", "image-accordion"];
@@ -72,7 +76,8 @@ function MarqueeRow({ row, near }: { row: typeof ROWS[number]; near: boolean }) 
   const pendingFocus = useRef<number | undefined>(undefined);
   const movingFocus = useRef(false);
   const pointerFocus = useRef(false);
-  const drag = useRef<{ x: number; offset: number; moved: boolean } | null>(null);
+  const seek = useRef<(offset: number) => void>(() => {});
+  const restored = useRef(false);
 
   useEffect(() => {
     const pointer = () => { pointerFocus.current = true; };
@@ -89,30 +94,97 @@ function MarqueeRow({ row, near }: { row: typeof ROWS[number]; near: boolean }) 
   useLayoutEffect(() => {
     const element = root.current;
     const belt = track.current;
-    if (!element || !belt) return;
+    const plane = belt?.parentElement;
+    if (!element || !belt || !(plane instanceof HTMLDivElement)) return;
     let frame = 0;
     let lastSample = -Infinity;
-    const measure = () => {
-      const card = belt.querySelector<HTMLElement>("[data-component-home-card]");
-      const pitch = (card?.getBoundingClientRect().width || 256) + 16;
-      const offset = -new DOMMatrixReadOnly(getComputedStyle(belt).transform).m41;
-      const start = Math.max(0, Math.floor(offset / pitch) - 1);
-      const end = Math.min(count * 2, Math.ceil((offset + element.clientWidth) / pitch) + 1);
+    let pitch = 0;
+    let width = 0;
+    let lastOffset = 0;
+    const read = () => {
+      const transform = getComputedStyle(belt).transform;
+      return transform === "none" ? 0 : -new DOMMatrixReadOnly(transform).m41;
+    };
+    const updateWindow = (offset: number) => {
+      lastOffset = offset;
+      // Include the previous card at the seam, even when the belt starts at zero.
+      const start = Math.floor(offset / pitch) - 1;
+      const end = Math.min(count * 2, Math.ceil((offset + width) / pitch) + 1);
       setWindow(previous => previous.start === start && previous.end === end && previous.pitch === pitch
         ? previous : { start, end, pitch });
+    };
+    const measure = () => {
+      // Measuring a projected card would shrink the pitch during a press.
+      pitch = parseFloat(getComputedStyle(belt).getPropertyValue("--marquee-pitch"));
+      width = element.clientWidth;
+      updateWindow(read());
     };
     const resize = new ResizeObserver(measure);
     resize.observe(element);
     measure();
-    // The compositor owns every animation frame. React only changes the small
-    // window when a card crosses its boundary (at most once per 100ms sample).
+    const position = motionValue(0);
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    let animation = belt.getAnimations()[0];
+    let duration = Number(animation?.effect?.getTiming().duration);
+    // The compositor wraps instantly. Do not wait for the next 100 ms sample
+    // to move the small set of mounted previews back to the start of the belt.
+    const wrap = (event: AnimationEvent) => {
+      if (event.target === belt) flushSync(() => updateWindow(read()));
+    };
+    belt.addEventListener("animationiteration", wrap);
+    const moveTo = (value: number, dragging = false) => {
+      const length = count * pitch;
+      const offset = ((value % length) + length) % length;
+      if (animation) animation.currentTime = offset / length * duration;
+      else belt.style.transform = `translateX(${-offset}px)`;
+      if (dragging && Math.abs(offset - lastOffset) > length / 2) flushSync(() => updateWindow(offset));
+      else updateWindow(offset);
+    };
+    seek.current = moveTo;
+    if (!restored.current) {
+      restored.current = true;
+      const visit = readRowVisit("gallery");
+      if (visit) {
+        const index = row.items.findIndex(item => item.href === visit.href);
+        if (index >= 0) {
+          moveTo(width === visit.width ? visit.offset : index * pitch - (width - pitch) / 2);
+          if (visit.keyboard) pendingFocus.current = index;
+        }
+      }
+    }
+    const forget = rememberRow(element, "gallery", read);
+    const connect = () => enableRowDrag(plane, media.matches, position, {
+      read, seek: value => moveTo(value, true),
+    });
+    let disconnect = connect();
+    const changeMotion = () => {
+      disconnect();
+      animation = belt.getAnimations()[0];
+      duration = Number(animation?.effect?.getTiming().duration);
+      if (animation) belt.style.transform = "";
+      disconnect = connect();
+      measure();
+    };
+    media.addEventListener("change", changeMotion);
+    // CSS drives autoplay. Only manual seeks need immediate window updates.
     const sample = (time: number) => {
-      if (time - lastSample >= 100) { measure(); lastSample = time; }
+      if (time - lastSample >= 100 && !plane.matches("[data-grabbing], [data-gliding]")) {
+        updateWindow(read());
+        lastSample = time;
+      }
       frame = requestAnimationFrame(sample);
     };
     if (near) frame = requestAnimationFrame(sample);
-    return () => { resize.disconnect(); cancelAnimationFrame(frame); };
-  }, [near, count]);
+    return () => {
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      belt.removeEventListener("animationiteration", wrap);
+      media.removeEventListener("change", changeMotion);
+      forget();
+      disconnect();
+      position.destroy();
+    };
+  }, [near, count, row]);
 
   useLayoutEffect(() => {
     const slot = pendingFocus.current;
@@ -126,59 +198,23 @@ function MarqueeRow({ row, near }: { row: typeof ROWS[number]; near: boolean }) 
     }
   });
 
-  // Drag and keyboard navigation seek the existing loop so it resumes from the same card.
-  const seek = (offset: number) => {
-    const belt = track.current;
-    if (!belt) return;
-    const animation = belt.getAnimations()[0];
-    if (animation) {
-      const duration = Number(animation.effect?.getTiming().duration);
-      animation.currentTime = offset / (count * window.pitch) * duration;
-    } else belt.style.transform = `translateX(${-offset}px)`;
-  };
-
   const focusItem = (index: number) => {
     const belt = track.current;
     const element = root.current;
     if (!belt || !element) return;
     const slot = Math.max(0, Math.min(count - 1, index));
     const offset = Math.max(0, slot * window.pitch - (element.clientWidth - window.pitch) / 2);
-    seek(offset);
+    seek.current(offset);
     pendingFocus.current = slot;
     setFocused(slot);
-    setWindow(previous => ({ ...previous,
-      start: Math.max(0, Math.floor(offset / previous.pitch) - 1),
-      end: Math.min(count * 2, Math.ceil((offset + element.clientWidth) / previous.pitch) + 1),
-    }));
   };
   const slots = Array.from({ length: Math.max(0, window.end - window.start) }, (_, i) => window.start + i);
-  // Keep the actual focused anchor mounted even when the window is resized.
-  if (focused !== undefined && !slots.includes(focused)) slots.push(focused);
+  // At the seam, slots 0 and count refer to the same mounted, focusable link.
+  if (focused !== undefined && !slots.some(slot => (slot - focused) % count === 0)) slots.push(focused);
   slots.sort((a, b) => a - b);
 
   return <div ref={root} className="marquee"
     onDragStart={event => event.preventDefault()}
-    onPointerDown={event => {
-      const belt = track.current;
-      if (!event.isPrimary || event.button !== 0 || !belt) return;
-      const offset = -new DOMMatrixReadOnly(getComputedStyle(belt).transform).m41;
-      drag.current = { x: event.clientX, offset, moved: false };
-    }}
-    onPointerMove={event => {
-      const start = drag.current;
-      if (!start || !event.isPrimary || !(event.buttons & 1)) return;
-      const delta = start.x - event.clientX;
-      if (Math.abs(delta) < 6 && !start.moved) return;
-      if (!start.moved) event.currentTarget.setPointerCapture(event.pointerId);
-      start.moved = true;
-      const length = count * window.pitch;
-      seek((start.offset + delta + length) % length);
-    }}
-    onPointerCancel={() => { drag.current = null; }}
-    onClickCapture={event => {
-      if (drag.current?.moved && event.detail) event.preventDefault();
-      drag.current = null;
-    }}
     onKeyDown={event => {
     if (focused === undefined) return;
     const index = focused % count;
@@ -197,16 +233,19 @@ function MarqueeRow({ row, near }: { row: typeof ROWS[number]; near: boolean }) 
       focusItem(fromAfter ? count - 1 : 0);
     } else setFocused(Number(slot.dataset.marqueeSlot));
   }} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(undefined); }}>
-    <div ref={track} className="marquee-track [--marquee-pitch:286px] sm:[--marquee-pitch:460px]" data-ready="" data-in-view={near ? "" : undefined}
-      style={{ "--marquee-duration": row.duration, width: `calc(var(--marquee-pitch) * ${count * 2})` } as React.CSSProperties}>
-      <ul className={`relative ${ROW_HEIGHT}`} style={{ width: `calc(var(--marquee-pitch) * ${count * 2})` }}>
-        {slots.map(slot => <li key={slot} data-marquee-slot={slot}
-          className="absolute inset-y-0" style={{ left: `calc(var(--marquee-pitch) * ${slot})` }}>
-          <GalleryCard component={row.items[slot % count]}
-            focusable={focused === undefined ? slot === window.start + (window.start > 0 ? 1 : 0) : slot === focused}
-            mediaActive={near} />
-        </li>)}
-      </ul>
+    <div className="marquee-plane">
+      <div ref={track} className="marquee-track [--marquee-pitch:286px] sm:[--marquee-pitch:460px]" data-ready="" data-in-view={near ? "" : undefined}
+        style={{ "--marquee-duration": row.duration, width: `calc(var(--marquee-pitch) * ${count * 2})` } as React.CSSProperties}>
+        <ul className={`relative ${ROW_HEIGHT}`} style={{ width: `calc(var(--marquee-pitch) * ${count * 2})` }}>
+          {slots.map(slot => {
+            const item = row.items[(slot + count) % count];
+            return <li key={item.href} data-marquee-slot={slot}
+              className="absolute inset-y-0" style={{ left: `calc(var(--marquee-pitch) * ${slot})` }}>
+              <GalleryCard component={item} focusable={(slot - (focused ?? window.start + 1)) % count === 0} mediaActive={near} />
+            </li>;
+          })}
+        </ul>
+      </div>
     </div>
   </div>;
 }

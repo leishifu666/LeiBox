@@ -1,0 +1,169 @@
+{
+  "slug": "entrance-gradient-sweep",
+  "name": {
+    "en": "Gradient Sweep",
+    "zh": "径向渐变扫场"
+  },
+  "description": {
+    "en": "A pool of light recedes upward before the image and type emerge.",
+    "zh": "亮光从两侧向上收拢，暗场中依次亮起图片和文字。"
+  },
+  "keywords": "径向渐变扫场 入场动画 开场 预加载 preloader entrance 光晕 明暗 渐变 radial mask koppkev",
+  "docsPath": "/docs/animations/entrance-gradient-sweep",
+  "detailPath": "/ai/components/entrance-gradient-sweep.json",
+  "markdownPath": "/ai/components/entrance-gradient-sweep.md",
+  "previewPath": "/assets/components/entrance-gradient-sweep.webp",
+  "discovery": {
+    "category": "layout",
+    "useCases": [
+      "径向渐变扫场",
+      "亮光从两侧向上收拢，暗场中依次亮起图片和文字。",
+      "A pool of light recedes upward before the image and type emerge."
+    ],
+    "searchTerms": [
+      "Gradient Sweep",
+      "径向渐变扫场",
+      "入场动画",
+      "开场",
+      "预加载",
+      "preloader",
+      "entrance",
+      "光晕",
+      "明暗",
+      "渐变",
+      "radial",
+      "mask",
+      "koppkev",
+      "页面入场",
+      "首屏加载",
+      "page intro"
+    ],
+    "visualTags": [
+      "preloader",
+      "entrance",
+      "gradient-sweep"
+    ],
+    "interactions": [
+      "autoplay",
+      "replay",
+      "keyboard",
+      "touch"
+    ],
+    "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+    "designReference": "https://x.com/koppkev/status/2136816805565870579/video/4",
+    "designAuthor": "@koppkev",
+    "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/entrance-gradient-sweep/react.json",
+      "component": "EntranceGradientSweep",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { EntranceGradientSweep } from \"./EntranceGradientSweep\";\n\nexport default function App() {\n  return <EntranceGradientSweep />;\n}",
+      "files": [
+        "EntranceGradientSweep.tsx",
+        "EntranceGradientSweepEngine.js",
+        "motion-runtime.ts",
+        "EntranceGradientSweepEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/entrance-gradient-sweep/vue.json",
+      "component": "EntranceGradientSweep",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport EntranceGradientSweep from \"./EntranceGradientSweep.vue\";\n</script>\n<template><EntranceGradientSweep /></template>",
+      "files": [
+        "EntranceGradientSweep.vue",
+        "EntranceGradientSweepEngine.js",
+        "motion-runtime.ts",
+        "EntranceGradientSweepEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/entrance-gradient-sweep/svelte.json",
+      "component": "EntranceGradientSweep",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport EntranceGradientSweep from \"./EntranceGradientSweep.svelte\";\n</script>\n<EntranceGradientSweep />",
+      "files": [
+        "EntranceGradientSweep.svelte",
+        "EntranceGradientSweepEngine.js",
+        "motion-runtime.ts",
+        "EntranceGradientSweepEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/entrance-gradient-sweep/solid.json",
+      "component": "EntranceGradientSweep",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { EntranceGradientSweep } from \"./EntranceGradientSweep.solid\";\n\nexport default function App() {\n  return <EntranceGradientSweep />;\n}",
+      "files": [
+        "EntranceGradientSweep.solid.tsx",
+        "EntranceGradientSweepEngine.js",
+        "motion-runtime.ts",
+        "EntranceGradientSweepEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/entrance-gradient-sweep/preact.json",
+      "component": "EntranceGradientSweep",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { EntranceGradientSweep } from \"./EntranceGradientSweep.preact\";\n\nexport default function App() {\n  return <EntranceGradientSweep />;\n}",
+      "files": [
+        "EntranceGradientSweep.preact.tsx",
+        "EntranceGradientSweepEngine.js",
+        "motion-runtime.ts",
+        "EntranceGradientSweepEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/entrance-gradient-sweep/vanilla.json",
+      "component": "EntranceGradientSweep",
+      "dependencies": [],
+      "usage": "import { mount } from \"./EntranceGradientSweep\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "EntranceGradientSweep.ts",
+        "EntranceGradientSweepEngine.js",
+        "motion-runtime.ts",
+        "EntranceGradientSweepEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Click or tap the scene to replay. With the scene focused, press Enter or Space.",
+    "zh": "点击画面重播。聚焦画面后，按回车或空格也能重播。"
+  }
+}

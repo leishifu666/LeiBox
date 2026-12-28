@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageMain } from "@/components/common/page-main";
 import { T } from "@/components/common/language-provider";
 import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
@@ -20,7 +21,7 @@ const sections = [
 ];
 
 export default function CopyrightPage() {
-  return <><Navbar /><main className="legal-page page-enter flex flex-1 flex-col">
+  return <><Navbar /><PageMain className="legal-page page-enter flex flex-1 flex-col">
     <article className="mx-auto w-full max-w-2xl px-5 pt-28 pb-24 text-[15px] leading-7 text-muted-foreground sm:px-8 sm:pt-36">
       <h1 className="text-3xl font-medium tracking-tighter text-foreground sm:text-4xl"><T>Sources and permissions</T></h1>
       <p className="mt-4 text-sm"><T>Updated October 28, 2026</T></p>
@@ -29,5 +30,5 @@ export default function CopyrightPage() {
       <p className="mt-3"><T>The learning notice describes this project&apos;s purpose. It does not replace a license, transfer copyright, or grant permission to copy, distribute or use third-party material commercially.</T></p>
       {sections.map(section => <section key={section.heading} className="mt-10"><h2 className="text-lg font-medium text-foreground"><T>{section.heading}</T></h2>{section.paragraphs.map(text => <p key={text} className="mt-3"><T>{text}</T></p>)}</section>)}
       <a href="mailto:leir0491@gmail.com" className="mt-3 inline-block text-foreground underline underline-offset-4">leir0491@gmail.com</a>
-    </article><Footer /></main></>;
+    </article><Footer /></PageMain></>;
 }

@@ -562,6 +562,69 @@ html[data-locale="zh"] h1.hero-enter, html[lang="zh-CN"] h1.hero-enter {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  :is(main.page-enter, main > .page-enter) {
+    animation: none;
+  }
+
+  :root[data-page-motion="enter"] :is(main.page-enter, main > .page-enter) {
+    animation: leibox-page-in 290ms 70ms cubic-bezier(.23, 1, .32, 1) backwards;
+  }
+
+  /* The component carrier already animates its own layers, including the return trip. */
+  :root[data-page-motion="card"]::view-transition-group(*),
+  :root[data-page-motion="card"]::view-transition-old(*),
+  :root[data-page-motion="card"]::view-transition-new(*) {
+    animation: none;
+  }
+
+  :root[data-page-motion="card"]::view-transition-old(*) {
+    opacity: 0;
+  }
+
+  ::view-transition-group(leibox-page) {
+    animation: none;
+  }
+
+  .docs-outline {
+    view-transition-name: docs-outline;
+  }
+
+  :root[data-page-motion="native"]::view-transition-new(docs-sidebar):only-child,
+  :root[data-page-motion="native"]::view-transition-new(docs-outline):only-child {
+    animation-delay: 70ms;
+    animation-fill-mode: both;
+  }
+
+  ::view-transition-old(leibox-page),
+  ::view-transition-new(leibox-page) {
+    height: auto;
+    object-position: left top;
+    mix-blend-mode: normal;
+  }
+
+  :root[data-page-motion="native"]::view-transition-old(leibox-page) {
+    /* Keep the source's intrinsic width as the destination gains or loses side rails. */
+    width: auto;
+    left: 50%;
+    translate: -50% var(--page-scroll-delta, 0px);
+    clip-path: inset(calc(var(--bar-h) - var(--page-scroll-delta, 0px)) 0 0);
+    animation: leibox-page-out 115ms ease-in both;
+  }
+
+  :root[data-page-motion="native"]::view-transition-new(leibox-page) {
+    animation: leibox-page-in 290ms 70ms cubic-bezier(.23, 1, .32, 1) both;
+  }
+}
+
+@keyframes leibox-page-out {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes leibox-page-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-enter {
     animation: none;

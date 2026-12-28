@@ -7,11 +7,13 @@ export type InteractionPreviewEntry = Pick<MotionEntry, "slug" | "href" | "name"
 export { ORBIT_NOT_FOUND };
 
 export const INTERACTION_PREVIEWS: InteractionPreviewEntry[] = [
-  ...previews.map(entry => {
-    const preview = entry.preview ?? `/assets/components/${entry.slug}.png`;
+  ...previews.map(({ size, preview: poster, ...item }) => {
+    const entry = { ...item, slug: item.href.slice(item.href.lastIndexOf("/") + 1) };
+    const preview = !poster || poster === "webp" ? `/assets/components/${entry.slug}.${poster ?? "png"}` : poster;
+    const sourceFile = entry.native ? undefined : `${entry.slug}.html`;
     return isLiquidGlass(entry.slug)
-      ? {...entry,preview,category:'Liquid Glass UI',canvasWidth:800,canvasHeight:480,responsive:true,keywords:liquidGlassKeywords(entry.slug.slice('liquid-glass-'.length))}
-      : {...entry,preview} as InteractionPreviewEntry;
+      ? {...entry,preview,sourceFile,category:'Liquid Glass UI',canvasWidth:800,canvasHeight:480,responsive:true,keywords:liquidGlassKeywords(entry.slug.slice('liquid-glass-'.length))}
+      : { ...entry, preview, sourceFile, canvasWidth: size?.[0], canvasHeight: size?.[1] } as InteractionPreviewEntry;
   }),
   ORBIT_NOT_FOUND,
 ];

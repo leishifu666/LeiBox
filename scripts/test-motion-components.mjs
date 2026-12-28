@@ -623,6 +623,111 @@ try{
    await expect(page.locator('#demo button')).toHaveText('GitHub');
    await page.locator('#demo button').hover();
   }
+  if (item.slug.startsWith('garden-')) {
+    const first = page.locator('#demo canvas'), slider = page.locator('#demo input[type=range]');
+    const ink = () => first.evaluate(canvas => {
+      const ctx = canvas.getContext('2d');
+      return ctx.getImageData(0,0,canvas.width,canvas.height).data.some((v,i) => i%4 === 3 && v > 0);
+    });
+    await expect(first).toHaveAttribute('data-garden', item.slug.slice(7));
+    await page.evaluate(() => {
+      window.gardenChanges = [];
+      window.__update({ percent:0, reducedMotion:true, onChange:p=>window.gardenChanges.push(p) });
+      window.__update({ percent:55, stripOnly:true, reducedMotion:true },'second');
+    });
+    await expect.poll(ink).toBe(false);
+    await expect(page.locator('#second textarea')).toBeHidden();
+    await expect(page.locator('#second canvas')).toBeVisible();
+    await slider.press('End');
+    await expect.poll(ink).toBe(true);
+    await expect(page.locator('#demo output')).toHaveText('100%');
+    await page.evaluate(()=>window.__update({percent:100,reducedMotion:false}));
+    await page.locator('#demo .compress').click();
+    await expect(first).toHaveAttribute('data-phase','back');
+    await expect(page.locator('#demo output')).toHaveText('33%');
+    assert.deepEqual(await page.evaluate(()=>window.gardenChanges),[100,33]);
+    await expect(page.locator('#second output')).toHaveText('55%');
+    await page.locator('#demo .theme').click();
+    await expect(page.locator('#demo .theme')).toHaveAttribute('aria-pressed','true');
+  }
+  if (item.slug.startsWith("type-")) {
+    const first = page.locator('#demo .stage'), second = page.locator('#second .stage');
+    const control = first.locator('.scrub');
+    const time = () => first.evaluate(n => n.getRootNode().getAnimations()[0].currentTime);
+    assert.equal(await time(),0,'mounting and resizing must not start playback');
+    await page.evaluate(() => {
+      window.completions = 0;
+      window.__update({scrollDistance:1200,onComplete:()=>window.completions++});
+      window.__update({reducedMotion:true},'second');
+    });
+    await expect(second).toHaveAttribute('data-state','finished');
+    await expect.poll(()=>control.evaluate(el=>el.scrollHeight-el.clientHeight)).toBe(1200);
+    const duration = await first.evaluate(n=>n.getRootNode().getAnimations()[0].effect.getTiming().duration);
+    if (item.slug === "type-color-sweep") {
+      const lines = first.locator(".sweep-line");
+      await expect(lines).toHaveText(["Powered by", "designers in motion", "& experts in code"]);
+      const positions = () => lines.evaluateAll(rows => rows.map(line =>
+        Math.round(parseFloat(getComputedStyle(line).backgroundPositionX))));
+      // Each gradient covers a complete line. Only one line can be in transition.
+      expect(await positions()).toEqual([100, 100, 100]);
+      for (const [frame, expected] of [
+        [22.5, [50, 100, 100]], [43.5, [0, 50, 100]], [64.5, [0, 0, 50]],
+        [76, [0, 0, 0]], [43.5, [0, 50, 100]], [0, [100, 100, 100]],
+      ]) {
+        await control.evaluate((el, p) => { el.scrollTop = p * (el.scrollHeight - el.clientHeight); }, frame / 78);
+        await expect.poll(positions).toEqual(expected);
+      }
+    }
+    await control.evaluate(el=>{el.scrollTop=600});
+    await expect.poll(time).toBeCloseTo(duration*.5,2);
+    await control.press('ArrowUp');
+    await expect.poll(time).toBeCloseTo(duration*.45,2);
+    await page.evaluate(()=>window.__update({paused:true,time:.7}));
+    await expect(first).toHaveAttribute('data-state','paused');
+    assert(Math.abs(await time()-700)<.01);
+    await page.evaluate(()=>window.__update({paused:false}));
+    await expect(first).toHaveAttribute('data-state','idle');
+    await control.press('End');
+    await expect(first).toHaveAttribute('data-state','finished');
+    assert.equal(await page.evaluate(()=>window.completions),1);
+    await control.press('Home');
+    await expect.poll(time).toBe(0);
+    await expect(second).toHaveAttribute('data-state','finished');
+    await first.evaluate(n=>{
+      window.entranceTracks=n.getRootNode().getAnimations();
+      window.entranceVideo=null;
+    });
+  }
+  if (item.slug.startsWith("entrance-")) {
+    const first = page.locator('#demo .stage'), second = page.locator('#second .stage');
+    const time = () => first.evaluate(n => n.getRootNode().getAnimations()[0].currentTime);
+    await page.evaluate(() => {
+      window.__update({ paused: true, time: .7 });
+      window.__update({ reducedMotion: true }, 'second');
+    });
+    await expect(first).toHaveAttribute('data-state', 'paused');
+    await expect(second).toHaveAttribute('data-state', 'finished');
+    const held = await time();
+    assert(Math.abs(held - 700) < 1, `seek holds a precise frame, got ${held} ms`);
+    await first.locator('button').press('Enter');
+    assert.equal(await time(), 0, 'keyboard rewinds a paused entrance');
+    await page.evaluate(() => window.__update({ paused: false }));
+    await expect.poll(time).toBeGreaterThan(60);
+    await first.evaluate(n => {
+      const duration = n.getRootNode().getAnimations()[0].effect.getTiming().duration;
+      window.completions = 0;
+      window.__update({ time: duration / 1000 - .12, onComplete: () => window.completions++ });
+    });
+    await expect(first).toHaveAttribute('data-state', 'finished');
+    assert.equal(await page.evaluate(() => window.completions), 1);
+    await first.locator('button').click();
+    await expect(first).toHaveAttribute('data-state', 'playing');
+    await expect(second).toHaveAttribute('data-state', 'finished');
+    await first.evaluate(n => {
+      window.entranceTracks = n.getRootNode().getAnimations();
+      window.entranceVideo = n.querySelector('video');
+    });
+  }
   if (item.slug.startsWith('nav-')) {
     const toggle = page.locator('#demo .toggle');
     await page.evaluate(() => {
@@ -840,6 +945,11 @@ try{
    });
   }
   await page.evaluate(()=>window.__unmount('second'));await page.evaluate(()=>window.__unmount());assert.equal(await page.locator('[data-motion-surface]').count(),0);
+  if (/^(entrance|type)-/.test(item.slug)) {
+    assert(await page.evaluate(() => window.entranceTracks.every(a => a.playState === 'idle')
+      && (!window.entranceVideo || (window.entranceVideo.paused && !window.entranceVideo.hasAttribute('src')))),
+      'unmount cancels every timeline and releases video');
+  }
   if(item.slug==='model-ring-lookbook')assert(await page.evaluate(()=>window.__lookbookAnimations.every(a=>a.playState!=='running'&&a.playState!=='paused')),'unmount cancels interrupted lookbook animations');
   if(item.slug==='multi-cursor-builder'){
    assert.equal(await page.evaluate(()=>[...document.fonts].filter(f=>f.family.startsWith('LeiBoxBuilder')).length),0,'last unmount releases its font faces');

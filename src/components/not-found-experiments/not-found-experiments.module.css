@@ -47,28 +47,20 @@
 .orbit {
   height: 100dvh;
   min-height: 0;
-  --ink: #181818;
-  --paper: #fafaf9;
-  --soft: #656560;
-  --home: #565651;
+  --ink: inherit;
+  --paper: inherit;
+  --soft: var(--ink-muted);
+  --home: var(--ink-muted);
   --theme-border: #18181826;
   --wordmark-filter: invert(1);
   color-scheme: light;
 }
 :global(.dark) .orbit {
-  --ink: #e8e6e1;
-  --paper: #090909;
-  --soft: #999894;
-  --home: #bdbbb6;
   --theme-border: #ffffff26;
   --wordmark-filter: none;
   color-scheme: dark;
 }
-.orbit:has(> :global(.site-header)) {
-  --ink: inherit;
-  --paper: inherit;
-  padding-top: var(--bar-h);
-}
+.orbit > :global(.site-header) { margin-bottom: 0; }
 .orbit .wordmark { filter: var(--wordmark-filter); }
 .orbitMain { display: flex; min-height: 0; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 10px 24px 26px; container-type: size; }
 .orbitComposition { position: relative; display: grid; width: min(1200px, 100%); height: min(630px, 100cqh); place-items: center; isolation: isolate; }
@@ -86,12 +78,10 @@
 .componentCard[data-active="true"]::after { background: transparent; }
 .componentCard > div { border-radius: inherit; }
 .componentCard .video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none !important; }
-.cardArrow { position: absolute; z-index: 3; top: 5px; right: 5px; display: grid; width: 21px; height: 21px; place-items: center; border-radius: 50%; color: #111; background: #ffffffe6; opacity: 0; transition: opacity 160ms; }
-.componentCard[data-active="true"] .cardArrow { opacity: 1; }
 .orbitCenter { position: absolute; top: 50%; left: 50%; width: 58%; text-align: center; transform: translate(-50%, -50%); }
 .eyebrow { color: var(--soft); font-family: var(--font-geist-mono), monospace; font-size: 9px; letter-spacing: .19em; }
 .orbitTitle { margin-top: 14px; font-size: clamp(14px, calc(var(--diameter) * .06), 31px); font-weight: 300; letter-spacing: -.055em; white-space: nowrap; }
-.orbitHome { display: inline-flex; min-height: 40px; align-items: center; gap: 6px; margin-top: 10px; padding: 0 5px; color: var(--home); font-size: 11px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: color-mix(in srgb, var(--home) 40%, transparent); }
+.orbitHome { display: inline-flex; min-height: 40px; align-items: center; margin-top: 10px; padding: 0 5px; color: var(--home); font-size: 14px; transition: color .15s var(--ui); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: color-mix(in srgb, var(--home) 40%, transparent); }
 .orbitHome:hover { color: var(--ink); }
 
 @media (min-width: 1600px) {
@@ -131,14 +121,12 @@
   .orbitComposition { height: min(470px, 100cqh); }
   .orbitStage { --diameter: min(340px, 91vw, 86cqh); --card-width: min(clamp(67px, 20.3vw, 90px), calc(var(--diameter) * .256)); }
   .orbitPosition { aspect-ratio: 1.26; }
-  .expressiveFour { font-size: min(60vw, 76cqh); opacity: .65; }
-  .leftFour { left: -5%; }
-  .rightFour { right: -2%; }
+  /* At phone widths the ring already fills the viewport. Keep the 404 inside it. */
+  .expressiveFour { display: none; }
   .orbitCenter { width: 58%; }
-  .eyebrow { font-size: 7px; }
+  .eyebrow { font-size: 11px; }
   .orbitTitle { margin-top: 11px; }
-  .orbitHome { margin-top: 4px; font-size: 10px; }
-  .cardArrow { width: 16px; height: 16px; }
+  .orbitHome { margin-top: 4px; font-size: 13px; }
 }
 @media (max-height: 500px) {
   .orbit .header { height: 64px; }

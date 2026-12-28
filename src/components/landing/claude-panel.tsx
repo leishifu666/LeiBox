@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 import { optimizedImage } from "@/lib/optimized-image";
 import panels from "./claude-panels.generated.json";
 import { claudeDictionary, mountClaudePanel } from "./claude-panels.generated.js";
+import { bindFrameworkMotion } from "./framework-motion";
+import { bindFrameworkCopy } from "./framework-copy";
 
 type PanelKind = keyof typeof panels;
 function panelMarkup(html: string, sizes: string) {
@@ -52,23 +54,44 @@ export function ClaudePanel({ kind, className, stepRequest, onStepChange }: {
     if (!root) return;
     let alive = true;
     const english = claudeDictionary.en as Record<string, string>;
+    const motion = kind === "frameworks" ? bindFrameworkMotion(root) : null;
+    const copy = kind === "frameworks" ? bindFrameworkCopy(root, key => translate.current(key)) : null;
     const instance = mountClaudePanel(root, {
       locale: "zh-CN", theme: "light", active: false,
+      onFrameworkCode: copy?.setSource,
       translate: (key: string, values?: Record<string, string | number>) => {
         const source = key === "f.title" ? "Component source" : key === "d.title" ? "Component collection" : english[key] ?? key;
         return translate.current(source).replace(/\{(\w+)\}/g, (match: string, name: string) => values?.[name] === undefined ? match : String(values[name]));
       },
       onStepChange: (index: number) => {
+        motion?.change(index);
         // Native initialization can emit immediately; React updates stay outside the effect call.
         queueMicrotask(() => { if (alive) notify.current?.(index); });
       },
     }) as PanelController;
-    controller.current = instance;
+    controller.current = motion ? {
+      ...instance,
+      setLocale(language) {
+        instance.setLocale(language);
+        copy?.refresh();
+      },
+      setActive(active) {
+        instance.setActive(active);
+        if (!active) motion.settle();
+      },
+    } : instance;
     const syncTheme = () => instance.setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
     const observer = new MutationObserver(syncTheme);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     syncTheme();
-    return () => { alive = false; observer.disconnect(); instance.destroy(); controller.current = null; };
+    return () => {
+      alive = false;
+      observer.disconnect();
+      copy?.destroy();
+      motion?.destroy();
+      instance.destroy();
+      controller.current = null;
+    };
   }, [kind, ref]);
 
   useEffect(() => { controller.current?.setLocale(locale === "en" ? "en" : "zh-CN"); }, [locale, kind]);

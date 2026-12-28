@@ -1,0 +1,174 @@
+{
+  "slug": "garden-lotus",
+  "name": {
+    "en": "Lotus Rain",
+    "zh": "小荷听雨"
+  },
+  "description": {
+    "en": "A dragonfly glides over lotus leaves and flowers.",
+    "zh": "荷叶和莲花沿输入框铺开，蜻蜓在花间盘旋。"
+  },
+  "keywords": "小荷听雨 输入框花园 雷师傅 原创 LeiShiFu 上下文 用量 压缩 生长 开花 AI context composer garden 荷花 蜻蜓 夏天",
+  "docsPath": "/docs/animations/garden-lotus",
+  "detailPath": "/ai/components/garden-lotus.json",
+  "markdownPath": "/ai/components/garden-lotus.md",
+  "previewPath": "/assets/components/garden-lotus.webp",
+  "discovery": {
+    "category": "input",
+    "useCases": [
+      "小荷听雨",
+      "荷叶和莲花沿输入框铺开，蜻蜓在花间盘旋。",
+      "A dragonfly glides over lotus leaves and flowers."
+    ],
+    "searchTerms": [
+      "Lotus Rain",
+      "小荷听雨",
+      "输入框花园",
+      "雷师傅",
+      "原创",
+      "LeiShiFu",
+      "上下文",
+      "用量",
+      "压缩",
+      "生长",
+      "开花",
+      "AI",
+      "context",
+      "composer",
+      "garden",
+      "荷花",
+      "蜻蜓",
+      "夏天"
+    ],
+    "visualTags": [
+      "garden",
+      "canvas",
+      "lotus"
+    ],
+    "interactions": [
+      "pointer",
+      "touch",
+      "keyboard",
+      "growth",
+      "compression"
+    ],
+    "caveat": "用 percent 传入用量百分比，组件不读取对话内容。设置 stripOnly 仅显示花园条。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "雷师傅原创 · LeiBox Composer Garden",
+    "designReference": null,
+    "designAuthor": "雷师傅",
+    "original": true,
+    "author": "雷师傅",
+    "license": "Retain source notices and design-reference attribution; no blanket license is assigned by the catalog."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/garden-lotus/react.json",
+      "component": "GardenLotus",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { GardenLotus } from \"./GardenLotus\";\n\nexport default function App() {\n  return <GardenLotus />;\n}",
+      "files": [
+        "GardenLotus.tsx",
+        "GardenLotusEngine.js",
+        "motion-runtime.ts",
+        "GardenLotusEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/garden-lotus/vue.json",
+      "component": "GardenLotus",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport GardenLotus from \"./GardenLotus.vue\";\n</script>\n<template><GardenLotus /></template>",
+      "files": [
+        "GardenLotus.vue",
+        "GardenLotusEngine.js",
+        "motion-runtime.ts",
+        "GardenLotusEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/garden-lotus/svelte.json",
+      "component": "GardenLotus",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport GardenLotus from \"./GardenLotus.svelte\";\n</script>\n<GardenLotus />",
+      "files": [
+        "GardenLotus.svelte",
+        "GardenLotusEngine.js",
+        "motion-runtime.ts",
+        "GardenLotusEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/garden-lotus/solid.json",
+      "component": "GardenLotus",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { GardenLotus } from \"./GardenLotus.solid\";\n\nexport default function App() {\n  return <GardenLotus />;\n}",
+      "files": [
+        "GardenLotus.solid.tsx",
+        "GardenLotusEngine.js",
+        "motion-runtime.ts",
+        "GardenLotusEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/garden-lotus/preact.json",
+      "component": "GardenLotus",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { GardenLotus } from \"./GardenLotus.preact\";\n\nexport default function App() {\n  return <GardenLotus />;\n}",
+      "files": [
+        "GardenLotus.preact.tsx",
+        "GardenLotusEngine.js",
+        "motion-runtime.ts",
+        "GardenLotusEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/garden-lotus/vanilla.json",
+      "component": "GardenLotus",
+      "dependencies": [],
+      "usage": "import { mount } from \"./GardenLotus\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "GardenLotus.ts",
+        "GardenLotusEngine.js",
+        "motion-runtime.ts",
+        "GardenLotusEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Drag the percentage to grow the garden, brush the plants, or compress to reduce usage.",
+    "zh": "拖动用量滑杆让花园生长，划过花草或点「压缩」看它们收拢。"
+  }
+}

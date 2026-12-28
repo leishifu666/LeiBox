@@ -1,4 +1,7 @@
 import { navigationTranslations } from "../../data/navigation-ideas.ts";
+import { gardenTranslations } from "../../data/composer-gardens.ts";
+import { typeTranslations } from "../../data/type-motion.ts";
+import { entranceTranslations } from "../../data/entrances.ts";
 import { liquidGlassTranslations } from "../../data/liquid-glass.ts";
 import { glassBadgeUpgradeTranslations } from "../../data/glass-badge-upgrade.ts";
 import { librariesDevTranslations } from "../../data/libraries-dev.ts";
@@ -14,6 +17,10 @@ import { dotStatusTranslations } from "../../data/dot-status.ts";
 export const interactionTranslations: Record<string, string> = {
   ...liquidGlassTranslations,
   ...navigationTranslations,
+  ...entranceTranslations,
+  ...typeTranslations,
+  ...gardenTranslations,
+  "No runtime dependencies. Use TypeScript or a bundler to compile the entry file.": "无需安装运行时依赖。用 TypeScript 或打包工具编译入口文件即可。",
   "Set the open state without emitting a change.": "设置开合状态，不触发回调。",
   "Receive user-initiated menu changes.": "接收用户操作引起的开合变化。",
   "Handle a selection in the host application.": "在宿主应用中处理选中的菜单项。",
@@ -332,8 +339,12 @@ export const interactionTranslations: Record<string, string> = {
   "Initial or updated collection layout; the three image nodes remain mounted.": "初始化或运行中切换列表、卡片、叠放布局，三张图像始终保留原节点。",
   "Brand Poster Cards": "品牌海报三联卡片",
   "Brand layout": "品牌排版",
-  "Three portrait posters pair a small corner symbol, a centered brand wordmark, and a shared introduction. The photographs gently zoom while the branding stays fixed.": "三张人像海报统一搭配左上角标、中央品牌字标与底部介绍，图片轻缓缩放，标志和文字保持固定。",
-  "Hover or focus a portrait for a gentle photo zoom. Tap, Enter or Space pins it; Escape clears it. Copy the component to replace the three photos, wordmark, corner symbol, and description.": "悬停或聚焦卡片，图片轻缓放大。轻触、Enter 或空格固定选中，Escape 取消；复制后可替换三张图片、中央字标、角标及介绍。",
+  "Three LeiBox posters pair glass, a galloping horse and rippling water with bilingual titles for Form, Motion and Echo.": "玻璃折射出「构成」，奔马带出「动势」，花与涟漪留下「回响」。三张海报以中英双语排版呈现 LeiBox。",
+  "Hover or focus to zoom. Click, tap, Enter or Space to pin a poster. Use the arrow keys to switch, or Escape to clear. Swipe on small screens.": "悬停或聚焦可放大画面。点击、轻触、回车或空格固定选中，方向键切换，Esc 取消。窄屏可左右滑动。",
+  "Three image URLs or objects. Each can override the image position, alt text, title and vertical subtitle.": "三张图片的地址或对象，可逐张替换裁切位置、替代文字、标题和竖排副标题。",
+  "Optional caption above each wordmark. Omitted by default.": "每张字标上方的共用短句，默认留空。",
+  "Wordmark at the lower left. Defaults to the LeiBox vector logo.": "左下角的品牌字标，默认使用 LeiBox 矢量标志。",
+  "Replace the three line drawings at the lower right with one shared mark.": "用同一个标志替换三张海报右下角的线形图案。",
   "User-provided screenshot; author unknown": "用户提供截图，作者未知",
   "Reference": "参考",
   "Three image URLs or objects with src, alt and position. Default portraits are embedded.": "三张图片地址，或含 src、alt、position 的对象；默认人像已内嵌。",

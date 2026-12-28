@@ -82,7 +82,7 @@ async function enter(page,slug='spider-music-player',{keyboard=false,screenshots
   const before=await card.boundingBox();
   await page.evaluate(()=>{window.__entryFrames=[]});
   if(keyboard){await card.locator('a').focus();await page.keyboard.press('Enter');}
-  else await card.locator('h2').click();
+  else await card.locator('h2, h3').click();
   await expect(page.locator('main')).toHaveAttribute('data-component-entry-state','entering',{timeout:60000});
   if(screenshots){await page.waitForTimeout(240);await page.screenshot({path:path.join(output,`${page.viewportSize().width}-middle.png`)});}
   await page.waitForURL(url=>url.pathname.endsWith('/'+slug));
@@ -111,7 +111,7 @@ async function enter(page,slug='spider-music-player',{keyboard=false,screenshots
 async function back(page,{link=false,menu=false,screenshot=false,slug='spider-music-player'}={}){
   const detailLines=await page.locator('main [data-component-document] h1').evaluate(node=>{const range=document.createRange();range.selectNodeContents(node);return new Set([...range.getClientRects()].filter(rect=>rect.width>0).map(rect=>Math.round(rect.top))).size});
   await page.evaluate(()=>{window.__entryFrames=[]});
-  if(menu){await page.locator('header button[aria-expanded]:visible').first().click();await page.locator('[role="dialog"] a[href="/components"]').click();}
+  if(menu){await page.getByRole("button",{name:/打开文档导航|Open docs navigation/}).click();await page.getByRole('dialog').locator('a[href="/components"]').click();}
   else if(link)await page.locator('aside a[href="/components"]').first().click();
   else await page.goBack();
   await expect(page.locator('main')).toHaveAttribute('data-component-entry-state','returning');
@@ -126,10 +126,11 @@ async function back(page,{link=false,menu=false,screenshot=false,slug='spider-mu
   assert(Math.abs(last.mediaX-destination.x)<4&&Math.abs(last.mediaY-destination.y)<4,'Return did not land in the corresponding card');
   const titles=frames.filter(f=>f.titleSize>0);
   assert(titles.length>4 && Math.max(...titles.map(f=>f.titleSize))-Math.min(...titles.map(f=>f.titleSize))>8,'The title did not shrink back with the demo');
-  const titleDestination=await page.locator(`main [data-component-card$="/${slug}"] h2`).boundingBox();
-  const cardLines=await page.locator(`main [data-component-card$="/${slug}"] h2`).evaluate(node=>{const range=document.createRange();range.selectNodeContents(node);return new Set([...range.getClientRects()].filter(rect=>rect.width>0).map(rect=>Math.round(rect.top))).size});
+  const titleDestination=await page.locator(`main [data-component-card$="/${slug}"] :is(h2,h3)`).boundingBox();
+  const cardLines=await page.locator(`main [data-component-card$="/${slug}"] :is(h2,h3)`).evaluate(node=>{const range=document.createRange();range.selectNodeContents(node);return new Set([...range.getClientRects()].filter(rect=>rect.width>0).map(rect=>Math.round(rect.top))).size});
   if(detailLines===1&&cardLines===1)assert(titles.filter(f=>f.titleOpacity>.05).every(f=>f.titleLines===1),'A single-line title wrapped during return');
-  assert(Math.abs(titles.at(-1).titleX-titleDestination.x)<4&&Math.abs(titles.at(-1).titleY-titleDestination.y)<4,'The title did not return to its card');
+  assert(Math.abs(titles.at(-1).titleX-titleDestination.x)<4&&Math.abs(titles.at(-1).titleY-titleDestination.y)<4,
+    `The title did not return to its card: ${titles.at(-1).titleX},${titles.at(-1).titleY} vs ${titleDestination.x},${titleDestination.y}`);
   return{via:menu?'mobile Browse all':link?'Browse all':'browser back',movingFrames:frames.length,shrinks:first.mediaWidth-last.mediaWidth>8||first.mediaHeight-last.mediaHeight>8,landsInCard:true};
 }
 try{
@@ -172,11 +173,16 @@ try{
     await page.locator('.marquee-track[data-ready]').first().waitFor({timeout:45000});
     await page.evaluate(()=>window.scrollTo(0,document.querySelector('#gallery-heading').getBoundingClientRect().top+scrollY-150));
     const cards=page.locator('main [data-component-home-card]');
+    // On narrow screens the moving track can show two partial cards at once.
+    await page.waitForFunction(()=>Array.from(document.querySelectorAll('[data-component-home-card]')).some(card=>{
+      const rect=card.getBoundingClientRect(),center=rect.left+rect.width/2;
+      return center>=24&&center<=innerWidth-24&&rect.top>=0&&rect.bottom<=innerHeight;
+    }));
     let selected;
     for(let i=0;i<await cards.count();i++){
       const candidate=cards.nth(i),r=await candidate.boundingBox();
       const href=await candidate.getAttribute('href');
-      if(r&&r.x>=0&&r.x+r.width<=width&&r.y>=0&&r.y+r.height<=1000&&(!selected||href.endsWith('/brand-poster-cards'))){selected={candidate,r,href};if(href.endsWith('/brand-poster-cards'))break;}
+      if(r&&r.x+r.width/2>=24&&r.x+r.width/2<=width-24&&r.y>=0&&r.y+r.height<=1000&&(!selected||href.endsWith('/brand-poster-cards'))){selected={candidate,r,href};if(href.endsWith('/brand-poster-cards'))break;}
     }
     assert(selected,'No carousel card visible to click');
     await page.mouse.move(selected.r.x+selected.r.width/2,selected.r.y+selected.r.height/2);
@@ -185,7 +191,8 @@ try{
     const origin=await selected.candidate.locator('h3').boundingBox();
     await page.screenshot({path:path.join(output,`${width}-home-source.png`)});
     await page.evaluate(()=>{window.__entryFrames=[]});
-    await selected.candidate.click();
+    // Click the hovered point without scrolling a partially visible card to the center.
+    await page.mouse.click(selected.r.x+selected.r.width/2,selected.r.y+selected.r.height/2);
     await expect(page.locator('main')).toHaveAttribute('data-component-entry-state','entering',{timeout:60000});
     await page.screenshot({path:path.join(output,`${width}-home-entry.png`)});
     await page.waitForURL(url=>url.pathname===selected.href);
@@ -195,7 +202,7 @@ try{
     const overlay=await page.evaluate(()=>window.__captionSamples.at(-1));
     assert(overlay&&Math.abs(overlay.before-overlay.after)<.03,`The homepage hover overlay jumped on click: ${JSON.stringify(overlay)}`);
     assert(frames.length>4,'Homepage title did not animate');
-    assert(Math.abs(frames[0].titleX-origin.x)<25&&Math.abs(frames[0].titleY-origin.y)<25,'Homepage title did not begin at the clicked moving card');
+    assert(Math.abs(frames[0].titleX-origin.x)<25&&Math.abs(frames[0].titleY-origin.y)<25,`Homepage title did not begin at the clicked moving card: ${frames[0].titleX},${frames[0].titleY} vs ${origin.x},${origin.y}`);
     assert(Math.max(...frames.map(f=>f.titleSize))-Math.min(...frames.map(f=>f.titleSize))>8,'Homepage title did not grow');
     for(const f of frames.filter(frame=>frame.titleOpacity>.05)){
       const channels=(f.titleColor.match(/[\d.]+/g)||[]).slice(0,3).map(Number);
@@ -229,7 +236,7 @@ try{
   await expect(page.locator('main')).toHaveAttribute('data-component-entry-state','entering');
   await page.goBack();await page.waitForURL('**/components');await clean(page);
   results.interruptedBack=true;
-  await page.locator('main [data-component-card]').first().locator('h2').click();
+  await page.locator('main [data-component-card]').first().locator('h2, h3').click();
   await expect(page.locator('main')).toHaveAttribute('data-component-entry-state','entering');
   await page.setViewportSize({width:768,height:1000});await clean(page);
   assert.equal(new URL(page.url()).pathname,firstHref);
@@ -251,7 +258,7 @@ try{
 
   const reduced=await pageFor(375,{reducedMotion:'reduce'});await collection(reduced);
   await reduced.evaluate(()=>{window.__entryFrames=[]});
-  await reduced.locator('main [data-component-card]').first().locator('h2').click();
+  await reduced.locator('main [data-component-card]').first().locator('h2, h3').click();
   await reduced.waitForURL(url=>url.pathname===firstHref);await clean(reduced);
   assert.equal(await reduced.evaluate(()=>window.__entryFrames.filter(f=>['waiting','entering'].includes(f.state)).length),0);
   results.reducedMotion=true;await reduced.close();

@@ -1,0 +1,169 @@
+{
+  "slug": "entrance-spinning-cube",
+  "name": {
+    "en": "Spinning Cube",
+    "zh": "立方体旋转入场"
+  },
+  "description": {
+    "en": "A rotating cube becomes a wordmark as a photo rises to fill the frame.",
+    "zh": "旋转的方块变成品牌标志，照片从底部升起并放大。"
+  },
+  "keywords": "立方体旋转入场 入场动画 开场 预加载 preloader entrance 3D 方块 旋转 logo cube koppkev",
+  "docsPath": "/docs/animations/entrance-spinning-cube",
+  "detailPath": "/ai/components/entrance-spinning-cube.json",
+  "markdownPath": "/ai/components/entrance-spinning-cube.md",
+  "previewPath": "/assets/components/entrance-spinning-cube.webp",
+  "discovery": {
+    "category": "layout",
+    "useCases": [
+      "立方体旋转入场",
+      "旋转的方块变成品牌标志，照片从底部升起并放大。",
+      "A rotating cube becomes a wordmark as a photo rises to fill the frame."
+    ],
+    "searchTerms": [
+      "Spinning Cube",
+      "立方体旋转入场",
+      "入场动画",
+      "开场",
+      "预加载",
+      "preloader",
+      "entrance",
+      "3D",
+      "方块",
+      "旋转",
+      "logo",
+      "cube",
+      "koppkev",
+      "页面入场",
+      "首屏加载",
+      "page intro"
+    ],
+    "visualTags": [
+      "preloader",
+      "entrance",
+      "spinning-cube"
+    ],
+    "interactions": [
+      "autoplay",
+      "replay",
+      "keyboard",
+      "touch"
+    ],
+    "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+    "designReference": "https://x.com/koppkev/status/2136816805565870579/video/5",
+    "designAuthor": "@koppkev",
+    "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/entrance-spinning-cube/react.json",
+      "component": "EntranceSpinningCube",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { EntranceSpinningCube } from \"./EntranceSpinningCube\";\n\nexport default function App() {\n  return <EntranceSpinningCube />;\n}",
+      "files": [
+        "EntranceSpinningCube.tsx",
+        "EntranceSpinningCubeEngine.js",
+        "motion-runtime.ts",
+        "EntranceSpinningCubeEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/entrance-spinning-cube/vue.json",
+      "component": "EntranceSpinningCube",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport EntranceSpinningCube from \"./EntranceSpinningCube.vue\";\n</script>\n<template><EntranceSpinningCube /></template>",
+      "files": [
+        "EntranceSpinningCube.vue",
+        "EntranceSpinningCubeEngine.js",
+        "motion-runtime.ts",
+        "EntranceSpinningCubeEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/entrance-spinning-cube/svelte.json",
+      "component": "EntranceSpinningCube",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport EntranceSpinningCube from \"./EntranceSpinningCube.svelte\";\n</script>\n<EntranceSpinningCube />",
+      "files": [
+        "EntranceSpinningCube.svelte",
+        "EntranceSpinningCubeEngine.js",
+        "motion-runtime.ts",
+        "EntranceSpinningCubeEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/entrance-spinning-cube/solid.json",
+      "component": "EntranceSpinningCube",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { EntranceSpinningCube } from \"./EntranceSpinningCube.solid\";\n\nexport default function App() {\n  return <EntranceSpinningCube />;\n}",
+      "files": [
+        "EntranceSpinningCube.solid.tsx",
+        "EntranceSpinningCubeEngine.js",
+        "motion-runtime.ts",
+        "EntranceSpinningCubeEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/entrance-spinning-cube/preact.json",
+      "component": "EntranceSpinningCube",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { EntranceSpinningCube } from \"./EntranceSpinningCube.preact\";\n\nexport default function App() {\n  return <EntranceSpinningCube />;\n}",
+      "files": [
+        "EntranceSpinningCube.preact.tsx",
+        "EntranceSpinningCubeEngine.js",
+        "motion-runtime.ts",
+        "EntranceSpinningCubeEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/entrance-spinning-cube/vanilla.json",
+      "component": "EntranceSpinningCube",
+      "dependencies": [],
+      "usage": "import { mount } from \"./EntranceSpinningCube\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "EntranceSpinningCube.ts",
+        "EntranceSpinningCubeEngine.js",
+        "motion-runtime.ts",
+        "EntranceSpinningCubeEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Click or tap the scene to replay. With the scene focused, press Enter or Space.",
+    "zh": "点击画面重播。聚焦画面后，按回车或空格也能重播。"
+  }
+}

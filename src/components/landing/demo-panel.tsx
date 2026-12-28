@@ -6,20 +6,24 @@ import { Terminal } from "lucide-react";
 import { CopyButton } from "@/components/docs/copy-button";
 
 /** Shared playback gate for the small homepage demonstrations. */
-export function useDemoActivity() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [activity, setActivity] = useState({ active: false, reduced: false });
+export function useDemoActivity<T extends HTMLElement = HTMLDivElement>(playAt = .2) {
+  const ref = useRef<T>(null);
+  const [activity, setActivity] = useState({ visible: false, active: false, reduced: false });
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    let visible = false;
+    let ratio = 0;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setActivity({ active: visible && !document.hidden && !media.matches, reduced: media.matches });
+    const sync = () => setActivity({
+      visible: ratio > 0 && !document.hidden,
+      active: ratio >= playAt && !document.hidden && !media.matches,
+      reduced: media.matches,
+    });
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+      ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
       sync();
-    }, { threshold: [0, 0.2] });
+    }, { threshold: [0, .01, playAt] });
     observer.observe(node);
     document.addEventListener("visibilitychange", sync);
     media.addEventListener("change", sync);
@@ -28,7 +32,7 @@ export function useDemoActivity() {
       document.removeEventListener("visibilitychange", sync);
       media.removeEventListener("change", sync);
     };
-  }, []);
+  }, [playAt]);
 
   return { ref, ...activity };
 }

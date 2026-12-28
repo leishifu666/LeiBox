@@ -160,7 +160,7 @@ export default async function GlyphRainPage() {
       <ComponentDoc
         title="Glyph Rain"
         description={DESCRIPTION}
-        variants={[]} installation={<OriginalEffectSource slug="glyph-rain" />} code={<OriginalEffectSource slug="glyph-rain" code />}
+        variants={[]} code={<OriginalEffectSource slug="glyph-rain" />}
         installItem="glyph-rain"
         tags={["html-in-canvas"]}
         apiReference={API_REFERENCE}

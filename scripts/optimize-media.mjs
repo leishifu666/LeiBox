@@ -14,12 +14,14 @@ if(await fs.realpath(output)!==output)throw new Error('Optimized image directory
 let protectedFiles=new Set();
 try{await fs.access(path.join(root,'.git'));protectedFiles=new Set(execFileSync('git',['status','--porcelain=v1','-z','--untracked-files=all','--','public/assets/optimized'],{cwd:root,encoding:'utf8'}).split('\0').map(line=>line.slice(3)).filter(file=>file.startsWith('public/assets/optimized/')).map(file=>path.basename(file)));}catch(error){if(error.code!=='ENOENT')throw error;}
 const images=(await fs.readdir(path.join(root,'public/assets/components'))).filter(name=>/\.(png|jpe?g)$/.test(name)).map(name=>'/assets/components/'+name);
-images.push('/landing/agent-demo/alpine-lake.png');
+const landscape='/landing/agent-demo/misty-hills.webp';
+images.push('/landing/agent-demo/alpine-lake.png', landscape);
 const index={},retained=new Set();
 for(const source of images){
  const bytes=await fs.readFile(path.join(root,'public',source)), hash=createHash('sha256').update(bytes).digest('hex').slice(0,12), name=path.basename(source,path.extname(source));
  const metadata=await sharp(bytes).metadata(), variants=[];
- for(const width of [...new Set([320,640,960,1200,Math.min(metadata.width,1200)])].filter(width=>width<=metadata.width).sort((a,b)=>a-b)){
+ const widths=source===landscape?[960,1200,metadata.width]:[320,640,960,1200,Math.min(metadata.width,1200)];
+ for(const width of [...new Set(widths)].filter(width=>width<=metadata.width).sort((a,b)=>a-b)){
   const url=`/assets/optimized/${name}-${hash}-${width}.webp`;
   retained.add(path.basename(url));
   try{await fs.access(path.join(root,'public',url));}catch{await sharp(bytes).resize({width,withoutEnlargement:true}).webp({quality:82,effort:5}).toFile(path.join(root,'public',url));}

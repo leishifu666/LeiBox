@@ -113,7 +113,7 @@ export default async function ParticleScrollPage() {
       <ComponentDoc
         title="Particle Scroll"
         description={DESCRIPTION}
-        variants={[]} installation={<OriginalEffectSource slug="particle-scroll" />} code={<OriginalEffectSource slug="particle-scroll" code />}
+        variants={[]} code={<OriginalEffectSource slug="particle-scroll" />}
         installItem="particle-scroll"
         tags={["html-in-canvas"]}
         apiReference={API_REFERENCE}

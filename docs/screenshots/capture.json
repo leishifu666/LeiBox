@@ -1,81 +1,89 @@
 {
-  "captureDate": "2026-10-29",
-  "capturedAt": "2026-10-29T19:52:21.978+08:00",
+  "captureDate": "2026-12-26",
+  "capturedAt": "2026-12-26T19:28:59.045+08:00",
   "timezone": "Asia/Shanghai",
-  "base": "http://127.0.0.1:3107",
-  "baseCommit": "eb57f07c0696d951db6bcd9eef33406cc7865876",
-  "workingTreeDirty": true,
-  "buildId": "SlyG6uKtFttNiZXFYV0E3",
-  "version": "Current local production export, including retained local changes. These captures do not verify public domain availability.",
+  "base": "https://leibox.pantoria.cn",
+  "buildId": "LTi1juxCmLk_moRyVgaix",
+  "version": "Live LeiBox website. The HTML of each page matched the production release manifest at capture time.",
   "locale": "zh",
   "theme": "light",
   "reducedMotion": "reduce",
-  "method": "Direct ego-browser screenshots of the running production export. No generated images, compositing, DOM replacement or screenshot-only CSS.",
+  "method": "Direct browser captures using ego-browser. The Glass Folder demo was opened with a click. No compositing or screenshot-only styles.",
   "records": [
     {
       "route": "/",
       "filename": "leibox-home.png",
       "label": "首页",
-      "state": "首页首屏与真实交互演示",
+      "state": "首页首屏与完整的组件库演示",
       "title": "LeiBox — UI inspiration and component collection",
       "viewport": {
         "width": 1440,
-        "height": 1280
+        "height": 1527
       },
-      "bytes": 418626,
-      "sha256": "9fc305b0d213b5a94153c14a5c14714791e8c17fa72734bb8738b36e6f19c1f8"
+      "capturedAt": "2026-12-26T19:24:22.619+08:00",
+      "bytes": 920404,
+      "sha256": "c95d04d4f1389e9625dfdd5f360e12327a5c2f88dc6700068c01f7faae6cc5b3",
+      "pageSha256": "c641285ef1b03b2873ace4f9fc8721d438556a2e5734906035d1092a11c0a409"
     },
     {
       "route": "/components",
       "filename": "leibox-components.png",
-      "label": "组件浏览",
-      "state": "无外框的组件列表（39 项）",
+      "label": "组件库",
+      "state": "网格视图，共 122 项",
       "title": "Components | LeiBox",
       "viewport": {
         "width": 1440,
-        "height": 1100
+        "height": 1040
       },
-      "bytes": 418226,
-      "sha256": "00a247c38b4aec482ba5ec052dc52e5682d1f9fc94215723fc9315dd2ef0bcba"
+      "capturedAt": "2026-12-26T19:25:04.758+08:00",
+      "bytes": 367098,
+      "sha256": "0f177ac79e4e18edf371fea49416b2ea61f9a1c82ffb2f819e07c97abda00630",
+      "pageSha256": "5e19a7295bb91ef0f21ac75b8549a71d23176fedb36c48164dee1ebfc2217086"
     },
     {
       "route": "/docs/animations/glass-folder",
       "filename": "leibox-glass-folder.png",
-      "label": "玻璃文件夹交互",
-      "state": "键盘打开 My Files 文件夹",
+      "label": "玻璃文件夹",
+      "state": "展开 My Files，显示三份文件",
       "title": "玻璃文件夹展开 | LeiBox",
       "viewport": {
         "width": 1440,
-        "height": 1100
+        "height": 1040
       },
-      "bytes": 276473,
-      "sha256": "13319ceb410d1b36e3f3ea72ac94169cbdd3651b2abf356b2af385d316fa4557"
+      "capturedAt": "2026-12-26T19:28:59.045+08:00",
+      "bytes": 273806,
+      "sha256": "7427dd3a92ba754939981c218b3e1f5d81c7d85a21d51f0a44b50979d27a7aae",
+      "pageSha256": "0d02026371a6e10a2650e610594c4e676b8fe2bdfd347633ac99742cfffeb472"
     },
     {
       "route": "/docs/components/glass-object",
       "filename": "leibox-glass-object.png",
-      "label": "玻璃物体与自定义背景",
-      "state": "真实模型加载完成，使用雪山湖泊背景",
+      "label": "玻璃物体",
+      "state": "雪山湖泊背景中的三维玻璃标志",
       "title": "Glass Object | LeiBox",
       "viewport": {
         "width": 1440,
         "height": 1100
       },
-      "bytes": 721062,
-      "sha256": "4325658e8be57206e982987361a5d574f65beac827e3aefc581e3195d91378c2"
+      "capturedAt": "2026-12-26T19:24:43.152+08:00",
+      "bytes": 795065,
+      "sha256": "65cc427b55a7bc6e8c32e890f6cd21e6672c8a8c163e482c91e7a8177aed84b6",
+      "pageSha256": "2f76a1882455d9711934ffb15edb65783849f475207aa2404893f05cd38a10e9"
     },
     {
       "route": "/docs/mcp",
       "filename": "leibox-ai-integration.png",
       "label": "AI 接入",
-      "state": "新域名的 Skill 安装命令与实时组件检索说明",
+      "state": "Skill 安装命令、使用示例与组件索引",
       "title": "AI integration | LeiBox",
       "viewport": {
         "width": 1440,
         "height": 1100
       },
-      "bytes": 205898,
-      "sha256": "a637bc036250b99954f30ded3ff6da6043295eaa5d1c5da0290f4e252b4c9c5c"
+      "capturedAt": "2026-12-26T19:25:07.193+08:00",
+      "bytes": 169106,
+      "sha256": "ec312f2e2e2b2458eb492bbe8df616ddc3c76abd3ab88a5ab20ddbc78a3c9c42",
+      "pageSha256": "337a93ea64d6c53c2b4a5e154234af07f056e49542b079baf6dbc01af70bae8f"
     }
   ]
 }

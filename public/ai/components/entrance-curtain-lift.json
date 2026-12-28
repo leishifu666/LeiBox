@@ -1,0 +1,168 @@
+{
+  "slug": "entrance-curtain-lift",
+  "name": {
+    "en": "Curtain Lift",
+    "zh": "幕布上提"
+  },
+  "description": {
+    "en": "A solid curtain lifts while the centered monogram glides to the top.",
+    "zh": "幕布向上揭开背景，居中的字标缓缓移到顶部。"
+  },
+  "keywords": "幕布上提 入场动画 开场 预加载 preloader entrance 揭幕 上拉 curtain reveal koppkev",
+  "docsPath": "/docs/animations/entrance-curtain-lift",
+  "detailPath": "/ai/components/entrance-curtain-lift.json",
+  "markdownPath": "/ai/components/entrance-curtain-lift.md",
+  "previewPath": "/assets/components/entrance-curtain-lift.webp",
+  "discovery": {
+    "category": "layout",
+    "useCases": [
+      "幕布上提",
+      "幕布向上揭开背景，居中的字标缓缓移到顶部。",
+      "A solid curtain lifts while the centered monogram glides to the top."
+    ],
+    "searchTerms": [
+      "Curtain Lift",
+      "幕布上提",
+      "入场动画",
+      "开场",
+      "预加载",
+      "preloader",
+      "entrance",
+      "揭幕",
+      "上拉",
+      "curtain",
+      "reveal",
+      "koppkev",
+      "页面入场",
+      "首屏加载",
+      "page intro"
+    ],
+    "visualTags": [
+      "preloader",
+      "entrance",
+      "curtain-lift"
+    ],
+    "interactions": [
+      "autoplay",
+      "replay",
+      "keyboard",
+      "touch"
+    ],
+    "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+    "designReference": "https://x.com/koppkev/status/2136816805565870579/video/3",
+    "designAuthor": "@koppkev",
+    "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/entrance-curtain-lift/react.json",
+      "component": "EntranceCurtainLift",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { EntranceCurtainLift } from \"./EntranceCurtainLift\";\n\nexport default function App() {\n  return <EntranceCurtainLift />;\n}",
+      "files": [
+        "EntranceCurtainLift.tsx",
+        "EntranceCurtainLiftEngine.js",
+        "motion-runtime.ts",
+        "EntranceCurtainLiftEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/entrance-curtain-lift/vue.json",
+      "component": "EntranceCurtainLift",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport EntranceCurtainLift from \"./EntranceCurtainLift.vue\";\n</script>\n<template><EntranceCurtainLift /></template>",
+      "files": [
+        "EntranceCurtainLift.vue",
+        "EntranceCurtainLiftEngine.js",
+        "motion-runtime.ts",
+        "EntranceCurtainLiftEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/entrance-curtain-lift/svelte.json",
+      "component": "EntranceCurtainLift",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport EntranceCurtainLift from \"./EntranceCurtainLift.svelte\";\n</script>\n<EntranceCurtainLift />",
+      "files": [
+        "EntranceCurtainLift.svelte",
+        "EntranceCurtainLiftEngine.js",
+        "motion-runtime.ts",
+        "EntranceCurtainLiftEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/entrance-curtain-lift/solid.json",
+      "component": "EntranceCurtainLift",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { EntranceCurtainLift } from \"./EntranceCurtainLift.solid\";\n\nexport default function App() {\n  return <EntranceCurtainLift />;\n}",
+      "files": [
+        "EntranceCurtainLift.solid.tsx",
+        "EntranceCurtainLiftEngine.js",
+        "motion-runtime.ts",
+        "EntranceCurtainLiftEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/entrance-curtain-lift/preact.json",
+      "component": "EntranceCurtainLift",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { EntranceCurtainLift } from \"./EntranceCurtainLift.preact\";\n\nexport default function App() {\n  return <EntranceCurtainLift />;\n}",
+      "files": [
+        "EntranceCurtainLift.preact.tsx",
+        "EntranceCurtainLiftEngine.js",
+        "motion-runtime.ts",
+        "EntranceCurtainLiftEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/entrance-curtain-lift/vanilla.json",
+      "component": "EntranceCurtainLift",
+      "dependencies": [],
+      "usage": "import { mount } from \"./EntranceCurtainLift\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "EntranceCurtainLift.ts",
+        "EntranceCurtainLiftEngine.js",
+        "motion-runtime.ts",
+        "EntranceCurtainLiftEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Click or tap the scene to replay. With the scene focused, press Enter or Space.",
+    "zh": "点击画面重播。聚焦画面后，按回车或空格也能重播。"
+  }
+}

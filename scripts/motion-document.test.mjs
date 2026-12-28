@@ -61,3 +61,44 @@ test('a same-commit handoff does not abort, failures retry and the settled cache
   const bad = retry.acquire('/retry'); await assert.rejects(bad.promise); bad.release();
   const good = retry.acquire('/retry'); assert.equal(await good.promise, 'ok'); good.release();
 });
+test('default browser loader cancels via XHR without triggering a fetch inspector log', async () => {
+  const create = await factory();
+  const originalXhr = globalThis.XMLHttpRequest;
+  const originalFetch = globalThis.fetch;
+  let fetchCalls = 0, aborted = 0, inspectorErrors = 0;
+  class FakeXHR {
+    responseType = '';
+    status = 0;
+    responseText = '';
+    onloadend = null;
+    open(_method, _url) {}
+    send() {}
+    abort() {
+      aborted++;
+      this.status = 0;
+      this.responseText = '';
+      if (this.responseType !== '' && this.responseType !== 'text') throw new Error('InvalidStateError');
+      this.onloadend?.();
+    }
+  }
+  globalThis.XMLHttpRequest = FakeXHR;
+  globalThis.fetch = async (...args) => {
+    fetchCalls++;
+    try { return await originalFetch(...args); }
+    catch (error) { inspectorErrors++; throw error; }
+  };
+  try {
+    const loader = create();
+    const lease = loader.acquire('/motion/slow.html');
+    const rejection = assert.rejects(lease.promise, { name: 'AbortError' });
+    lease.release();
+    await tick();
+    await rejection;
+    assert.equal(aborted, 1);
+    assert.equal(fetchCalls, 0);
+    assert.equal(inspectorErrors, 0);
+  } finally {
+    globalThis.XMLHttpRequest = originalXhr;
+    globalThis.fetch = originalFetch;
+  }
+});

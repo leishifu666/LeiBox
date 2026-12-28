@@ -1,0 +1,169 @@
+{
+  "slug": "entrance-portfolio-zoom",
+  "name": {
+    "en": "Portfolio Zoom",
+    "zh": "作品墙推近"
+  },
+  "description": {
+    "en": "Columns slide past one another, then a single work fills the screen.",
+    "zh": "图片分列交错滑入，镜头推近其中一张，铺满画面。"
+  },
+  "keywords": "作品墙推近 入场动画 开场 预加载 preloader entrance 画廊 图片墙 放大 grid zoom koppkev",
+  "docsPath": "/docs/animations/entrance-portfolio-zoom",
+  "detailPath": "/ai/components/entrance-portfolio-zoom.json",
+  "markdownPath": "/ai/components/entrance-portfolio-zoom.md",
+  "previewPath": "/assets/components/entrance-portfolio-zoom.webp",
+  "discovery": {
+    "category": "layout",
+    "useCases": [
+      "作品墙推近",
+      "图片分列交错滑入，镜头推近其中一张，铺满画面。",
+      "Columns slide past one another, then a single work fills the screen."
+    ],
+    "searchTerms": [
+      "Portfolio Zoom",
+      "作品墙推近",
+      "入场动画",
+      "开场",
+      "预加载",
+      "preloader",
+      "entrance",
+      "画廊",
+      "图片墙",
+      "放大",
+      "grid",
+      "zoom",
+      "koppkev",
+      "页面入场",
+      "首屏加载",
+      "page intro"
+    ],
+    "visualTags": [
+      "preloader",
+      "entrance",
+      "portfolio-zoom"
+    ],
+    "interactions": [
+      "autoplay",
+      "replay",
+      "keyboard",
+      "touch"
+    ],
+    "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+    "designReference": "https://x.com/koppkev/status/2136816805565870579/video/1",
+    "designAuthor": "@koppkev",
+    "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/entrance-portfolio-zoom/react.json",
+      "component": "EntrancePortfolioZoom",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { EntrancePortfolioZoom } from \"./EntrancePortfolioZoom\";\n\nexport default function App() {\n  return <EntrancePortfolioZoom />;\n}",
+      "files": [
+        "EntrancePortfolioZoom.tsx",
+        "EntrancePortfolioZoomEngine.js",
+        "motion-runtime.ts",
+        "EntrancePortfolioZoomEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/entrance-portfolio-zoom/vue.json",
+      "component": "EntrancePortfolioZoom",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport EntrancePortfolioZoom from \"./EntrancePortfolioZoom.vue\";\n</script>\n<template><EntrancePortfolioZoom /></template>",
+      "files": [
+        "EntrancePortfolioZoom.vue",
+        "EntrancePortfolioZoomEngine.js",
+        "motion-runtime.ts",
+        "EntrancePortfolioZoomEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/entrance-portfolio-zoom/svelte.json",
+      "component": "EntrancePortfolioZoom",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport EntrancePortfolioZoom from \"./EntrancePortfolioZoom.svelte\";\n</script>\n<EntrancePortfolioZoom />",
+      "files": [
+        "EntrancePortfolioZoom.svelte",
+        "EntrancePortfolioZoomEngine.js",
+        "motion-runtime.ts",
+        "EntrancePortfolioZoomEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/entrance-portfolio-zoom/solid.json",
+      "component": "EntrancePortfolioZoom",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { EntrancePortfolioZoom } from \"./EntrancePortfolioZoom.solid\";\n\nexport default function App() {\n  return <EntrancePortfolioZoom />;\n}",
+      "files": [
+        "EntrancePortfolioZoom.solid.tsx",
+        "EntrancePortfolioZoomEngine.js",
+        "motion-runtime.ts",
+        "EntrancePortfolioZoomEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/entrance-portfolio-zoom/preact.json",
+      "component": "EntrancePortfolioZoom",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { EntrancePortfolioZoom } from \"./EntrancePortfolioZoom.preact\";\n\nexport default function App() {\n  return <EntrancePortfolioZoom />;\n}",
+      "files": [
+        "EntrancePortfolioZoom.preact.tsx",
+        "EntrancePortfolioZoomEngine.js",
+        "motion-runtime.ts",
+        "EntrancePortfolioZoomEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/entrance-portfolio-zoom/vanilla.json",
+      "component": "EntrancePortfolioZoom",
+      "dependencies": [],
+      "usage": "import { mount } from \"./EntrancePortfolioZoom\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "EntrancePortfolioZoom.ts",
+        "EntrancePortfolioZoomEngine.js",
+        "motion-runtime.ts",
+        "EntrancePortfolioZoomEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Click or tap the scene to replay. With the scene focused, press Enter or Space.",
+    "zh": "点击画面重播。聚焦画面后，按回车或空格也能重播。"
+  }
+}

@@ -59,26 +59,58 @@ export async function buildLiquidGlass() {
   const fontLicense=await read('node_modules/geist/LICENSE.txt');
   const upstreamStyles=await read('src/lib/liquid-glass/demo-upstream.css');
   const cssInput=upstreamStyles.replace("@import 'tailwindcss';", "@import 'tailwindcss' source(none);\n@source '../../components/liquid-glass';\n@source './demos';") +
-    '\nhtml,body,#root{margin:0;min-height:100%;width:100%}body{overflow-x:hidden}#root{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;box-sizing:border-box}.lg-preview-tools{position:fixed;top:8px;right:10px;z-index:100;display:flex;gap:6px}.lg-preview-tools :is(button,select){font:12px system-ui;color:var(--foreground);background:var(--background);border:1px solid var(--border-strong);border-radius:8px;padding:5px 8px}.lg-preview-tools:focus-within{outline-offset:3px}@media(max-width:480px){#root{padding-top:44px}}';
-  const css=(await postcss([tailwind({base:root,optimize:true})]).process(cssInput,{from:path.join(root,'src/lib/liquid-glass/demo-upstream.css')})).css + `\n/* ${fontLicense.replaceAll('*/','* /')} */\n@font-face{font-family:Geist;src:url(data:font/woff2;base64,${font}) format('woff2');font-style:normal;font-weight:100 900;font-display:swap}body{background:var(--stage)}html{overflow-x:clip}.lg-preview-tools select{max-width:calc(100vw - 90px)}`;
+    '\nhtml,body,#root{margin:0;min-height:100%;width:100%}body{overflow-x:hidden}#root{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;box-sizing:border-box}.lg-preview-tools{position:fixed;top:8px;right:10px;z-index:100;display:flex;gap:6px}.lg-preview-tools>button{font:13px Geist,system-ui;cursor:pointer;min-height:32px;color:var(--foreground);background:var(--background);border:1px solid var(--border-strong);border-radius:999px;padding:5px 10px}.lg-preview-tools .standalone-choice{border-radius:999px;max-width:calc(100vw - 90px);padding:6px 12px;gap:6px}html[data-theme=dark]{--ink:#f4f4f4;--paper:#111;--tile:#202020;--ink-muted:#adadad}.lg-preview-tools:focus-within{outline-offset:3px}@media(max-width:480px){#root{padding-top:44px}}';
+  const css=(await postcss([tailwind({base:root,optimize:true})]).process(cssInput,{from:path.join(root,'src/lib/liquid-glass/demo-upstream.css')})).css + `\n/* ${fontLicense.replaceAll('*/','* /')} */\n@font-face{font-family:Geist;src:url(data:font/woff2;base64,${font}) format('woff2');font-style:normal;font-weight:100 900;font-display:swap}body{background:var(--stage)}html{overflow-x:clip}`;
   const matrix=[];
   await fs.mkdir(path.join(root,'public/motion'),{recursive:true});
   for(const page of catalog.pages) {
     const slug=`liquid-glass-${page.slug}`;
     const demoIds=[...new Set([page.hero,...page.blocks.filter(b=>b.type==='demo').map(b=>b.id)])];
     const imports=demoIds.map((id,i)=>`import Demo${i} from './demos/${id}';`).join('\n');
-    const demoEntry=`import React,{useState,useSyncExternalStore} from 'react';import{createRoot}from'react-dom/client';\n${imports}
+    const demoEntry=`import React,{useState,useSyncExternalStore} from 'react';import{createRoot}from'react-dom/client';import{StandaloneChoice}from'@/components/ui/standalone-choice';import{exampleLabel}from'./example-label';\n${imports}
 const demos=[${demoIds.map((_,i)=>`Demo${i}`).join(',')}];
-function theme(next){document.documentElement.dataset.theme=next;document.documentElement.style.colorScheme=next;dispatchEvent(new Event('liquid-glass-theme'))}
-addEventListener('message',event=>{if(event.source===parent&&event.data?.type==='leibox-liquid-glass-theme'&&(event.data.theme==='dark'||event.data.theme==='light'))theme(event.data.theme)});
-const watchTheme=cb=>{addEventListener('liquid-glass-theme',cb);return()=>removeEventListener('liquid-glass-theme',cb)};
-function Preview(){const [index,setIndex]=useState(0);const dark=useSyncExternalStore(watchTheme,()=>document.documentElement.dataset.theme==='dark',()=>false);const Demo=demos[index];return <><div className="lg-preview-tools"><select aria-label="Example" value={index} onChange={e=>setIndex(Number(e.target.value))}>${demoIds.map((id,i)=>`<option value={${i}}>${id}</option>`).join('')}</select><button type="button" aria-label="Toggle preview theme" onClick={()=>theme(dark?'light':'dark')}>{dark?'Light':'Dark'}</button></div><Demo key={index}/></>};
+const ids = ${JSON.stringify(demoIds)};
+const root = document.documentElement;
+root.lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+function theme(next) {
+  root.dataset.theme = next;
+  root.style.colorScheme = next;
+  dispatchEvent(new Event('liquid-glass-theme'));
+}
+addEventListener('message', event => {
+  if (event.source !== parent || event.data?.type !== 'leibox-liquid-glass-theme') return;
+  if (event.data.locale === 'en' || event.data.locale === 'zh') root.lang = event.data.locale;
+  if (event.data.theme === 'dark' || event.data.theme === 'light') theme(event.data.theme);
+});
+const watch = cb => {
+  addEventListener('liquid-glass-theme', cb);
+  return () => removeEventListener('liquid-glass-theme', cb);
+};
+function Preview() {
+  const [index, setIndex] = useState(0);
+  const dark = useSyncExternalStore(watch, () => root.dataset.theme === 'dark');
+  const locale = useSyncExternalStore(watch, () => root.lang);
+  const zh = locale === 'zh';
+  const Demo = demos[index];
+  return <>
+    <div className="lg-preview-tools">
+      <StandaloneChoice label={zh ? '示例' : 'Example'} options={ids.map(id => exampleLabel(id, locale))}
+        index={index} onChange={setIndex}/>
+      <button type="button" aria-label={zh ? '切换演示主题' : 'Toggle preview theme'} onClick={() => theme(dark ? 'light' : 'dark')}>
+        {zh ? (dark ? '浅色' : '深色') : (dark ? 'Light' : 'Dark')}
+      </button>
+    </div>
+    <Demo key={index}/>
+  </>;
+}
 createRoot(document.getElementById('root')).render(<Preview/>);`;
     const js=await build({stdin:{contents:demoEntry,loader:'tsx',resolveDir:path.join(root,'src/lib/liquid-glass')},
-      bundle:true,write:false,minify:true,format:'iife',platform:'browser',target:'es2020',jsx:'automatic',
+      bundle:true,write:false,minify:true,outdir:'preview',loader:{'.module.css':'local-css'},format:'iife',platform:'browser',target:'es2020',jsx:'automatic',
       define:{'process.env.NODE_ENV':'"production"'},legalComments:'inline',logLevel:'silent',tsconfig:path.join(root,'tsconfig.json')});
+    const pickerCss=js.outputFiles.find(file=>file.path.endsWith('.css'))?.text ?? '';
     const license=await read('src/components/liquid-glass/LICENSE');
-    const html=`<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${page.title.en} · Liquid Glass UI</title><style>${css}</style></head><body><!-- ${license} --><div id="root"></div><script>${js.outputFiles[0].text.replaceAll('</script','<\\/script')}</script></body></html>`;
+    const html=`<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${page.title.en} · Liquid Glass UI</title><style>${css}
+${pickerCss}</style></head><body><!-- ${license} --><div id="root"></div><script>${js.outputFiles.find(file=>file.path.endsWith('.js')).text.replaceAll('</script','<\\/script')}</script></body></html>`;
     await fs.writeFile(path.join(root,`public/motion/${slug}.html`),html);
 
     const item=catalog.registry.find(item=>item.name===page.slug);

@@ -5,10 +5,10 @@
     "zh": "品牌海报三联卡片"
   },
   "description": {
-    "en": "Three portrait posters pair a small corner symbol, a centered brand wordmark, and a shared introduction. The photographs gently zoom while the branding stays fixed.",
-    "zh": "三张人像海报统一搭配左上角标、中央品牌字标与底部介绍，图片轻缓缩放，标志和文字保持固定。"
+    "en": "Three LeiBox posters pair glass, a galloping horse and rippling water with bilingual titles for Form, Motion and Echo.",
+    "zh": "玻璃折射出「构成」，奔马带出「动势」，花与涟漪留下「回响」。三张海报以中英双语排版呈现 LeiBox。"
   },
-  "keywords": "品牌 海报 三联 卡片 人像 图片 肖像 字标 标志 排版 LeiBox brand poster cards portrait triptych logo identity photography",
+  "keywords": "品牌 海报 三联 卡片 玻璃 雪山 奔马 花 涟漪 双语 字标 排版 构成 动势 回响 LeiBox brand poster cards triptych form motion echo editorial typography",
   "docsPath": "/docs/animations/brand-poster-cards",
   "detailPath": "/ai/components/brand-poster-cards.json",
   "markdownPath": "/ai/components/brand-poster-cards.md",
@@ -17,17 +17,19 @@
     "category": "cards",
     "useCases": [
       "品牌海报展示",
-      "人物作品集",
+      "系列作品集",
       "brand poster portfolio"
     ],
     "searchTerms": [
       "品牌",
       "海报",
-      "人物",
+      "三联",
+      "双语",
       "作品集",
       "brand",
       "poster",
-      "portrait",
+      "triptych",
+      "typography",
       "portfolio"
     ],
     "visualTags": [
@@ -39,7 +41,7 @@
       "click",
       "keyboard"
     ],
-    "caveat": "替换演示人像、品牌标志和文案，并确认素材使用权限。"
+    "caveat": "建议使用 3:4 竖图，上下留出暗部。可逐张修改标题与副标题，发布前替换 LeiBox 字标。"
   },
   "frameworks": [
     "react",
@@ -53,10 +55,12 @@
   "source": {
     "kind": "project-source",
     "provider": "LeiBox",
-    "implementation": "Independent DOM/CSS/GSAP reconstruction of a user-provided screenshot, with user-provided portrait assets and existing LeiBox brand vectors.",
+    "implementation": "LeiBox HTML, CSS, and GSAP. The editable headings, native buttons, and line motifs are separate from the three embedded images.",
     "designReference": null,
-    "designAuthor": "User-provided screenshot; author unknown",
-    "license": "Original layout designer/license unknown. User supplied the replacement portraits and requested reuse of the site's own LeiBox brand assets; no original Ninja images, logo or copy are redistributed."
+    "designAuthor": "LeiBox",
+    "original": true,
+    "author": "雷师傅",
+    "license": "AI-generated artwork for this series. The LeiBox wordmark belongs to its owner. Bodoni Moda and Noto Serif SC subsets are supplied under the SIL Open Font License 1.1."
   },
   "distribution": {
     "canRedistributeSource": true,
@@ -160,7 +164,7 @@
     }
   },
   "instructions": {
-    "en": "Hover or focus a portrait for a gentle photo zoom. Tap, Enter or Space pins it; Escape clears it. Copy the component to replace the three photos, wordmark, corner symbol, and description.",
-    "zh": "悬停或聚焦卡片，图片轻缓放大。轻触、Enter 或空格固定选中，Escape 取消；复制后可替换三张图片、中央字标、角标及介绍。"
+    "en": "Hover or focus to zoom. Click, tap, Enter or Space to pin a poster. Use the arrow keys to switch, or Escape to clear. Swipe on small screens.",
+    "zh": "悬停或聚焦可放大画面。点击、轻触、回车或空格固定选中，方向键切换，Esc 取消。窄屏可左右滑动。"
   }
 }

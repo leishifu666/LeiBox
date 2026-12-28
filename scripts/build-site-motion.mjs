@@ -17,7 +17,9 @@ export async function buildSiteMotion({ root = process.cwd(), slugs } = {}) {
   if (await fs.realpath(folder) !== folder) throw new Error('Motion output must not be a symlink');
   const viewportPlayback = new Set();
   if (!slugs) {
-    const entries = JSON.parse(await fs.readFile(path.join(root, 'src/data/interaction-previews.json'), 'utf8')).filter(entry => entry.sourceFile);
+    const entries = JSON.parse(await fs.readFile(path.join(root, 'src/data/interaction-previews.json'), 'utf8'))
+      .filter(entry => !entry.native)
+      .map(entry => ({ ...entry, slug: entry.href.split('/').pop() }));
     slugs = entries.map(entry => entry.slug);
     for (const entry of entries) if (entry.viewportPlayback) viewportPlayback.add(entry.slug);
   }
@@ -37,6 +39,15 @@ export async function buildSiteMotion({ root = process.cwd(), slugs } = {}) {
     const deferredResources = new Set();
     let modelPortrait = 0;
     let html = source;
+    // The card player marks its srcdoc before the external script runs. Keep
+    // the same cached URL and the full WebGL renderer for the detail page.
+    if (slug === 'elemental-card-carousel' || slug === 'focus-switch') {
+      const preview = "document.documentElement.hasAttribute('data-leibox-motion-preview')";
+      html = slug === 'elemental-card-carousel'
+        ? html.replace("let gl = glCanvas.getContext('webgl2'", `let gl = ${preview} ? null : glCanvas.getContext('webgl2'`)
+        : html.replace("const FORCE_NOGL = QS.has('nogl')", `const FORCE_NOGL = ${preview} || QS.has('nogl')`);
+      if (html === source) throw new Error(`Missing preview renderer switch in ${slug}`);
+    }
     if (slug === 'blister-dropdown') {
       // Ship the original Tailwind utilities without a blocking Play CDN script.
       const utilities = await fs.readFile(path.join(root, 'src/lib/motion-core/blister-dropdown-tailwind.css'), 'utf8');
@@ -100,7 +111,10 @@ export async function buildSiteMotion({ root = process.cwd(), slugs } = {}) {
     // Keep images origin-clean in opaque sandboxed frames, but put their bytes
     // in the versioned script rather than inflating the initial HTML document.
     const markupImages = [];
-    html = html.replace(/<img\b[^>]*>/gi, tag => {
+    // Script templates can mount later in a shadow root. The document-level
+    // image loader cannot reach those nodes, so keep their sources intact.
+    html = html.replace(/<script\b[\s\S]*?<\/script\s*>|<img\b[^>]*>/gi, tag => {
+      if (/^<script\b/i.test(tag)) return tag;
       const source = tag.match(/\bsrc\s*=\s*(["'])(data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+)\1/i);
       if (!source) return tag;
       const index = markupImages.push(source[2]) - 1;

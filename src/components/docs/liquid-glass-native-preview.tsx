@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, RotateCcw } from "lucide-react";
-import { T, useLanguage } from "@/components/common/language-provider";
+import { DemoControls } from "./demo-controls";
+import { ChoiceSelect } from "./choice-select";
+import { exampleLabel } from "@/lib/liquid-glass/example-label";
+import { useLanguage } from "@/components/common/language-provider";
 import { MotionDemoFrame } from "./component-doc-chrome";
 import MenuBasic from "@/lib/liquid-glass/demos/glass-menu-basic";
 import MenuSides from "@/lib/liquid-glass/demos/glass-menu-sides";
@@ -42,8 +44,8 @@ const demos = {
 export type NativeGlassSlug = keyof typeof demos;
 
 /** Popovers and page-wide ripples use the document's real viewport, like the original docs. */
-export default function LiquidGlassNativePreview({ slug }: { slug: NativeGlassSlug }) {
-  const { t } = useLanguage();
+export default function LiquidGlassNativePreview({ slug, instructions }: { slug: NativeGlassSlug; instructions?: string }) {
+  const { locale } = useLanguage();
   const [selected, setSelected] = useState(0);
   const [version, setVersion] = useState(0);
   const options = demos[slug];
@@ -51,16 +53,19 @@ export default function LiquidGlassNativePreview({ slug }: { slug: NativeGlassSl
   return <div data-liquid-glass-native={slug}>
     <MotionDemoFrame width={800} height={480} responsive borderless>
       <div className="relative flex h-full items-center justify-center bg-[#ececee] px-4 pt-8 dark:bg-[#121315]">
-        {options.length > 1 && <select aria-label={t("Example")} value={selected} onChange={event => setSelected(Number(event.target.value))}
-          className="absolute top-2 right-2 z-10 max-w-[calc(100%_-_16px)] rounded-lg border border-border bg-background px-2 py-1 text-xs text-foreground">
-          {options.map(({ id }, index) => <option key={id} value={index}>{id}</option>)}
-        </select>}
+        {options.length > 1 && (
+          <ChoiceSelect
+            label="Example"
+            options={options.map(({ id }) => ({ id, label: exampleLabel(id, locale) }))}
+            value={options[selected].id}
+            onValueChange={id => setSelected(options.findIndex(item => item.id === id))}
+            align="end"
+            className="absolute top-2 right-2 z-10 my-0 max-w-[calc(100%_-_16px)] rounded-full bg-background text-foreground max-sm:h-10"
+          />
+        )}
         <Component key={`${selected}:${version}`} />
       </div>
     </MotionDemoFrame>
-    <div className="mt-3 flex flex-wrap justify-center gap-3 text-xs text-muted-foreground">
-      <button type="button" onClick={() => setVersion(value => value + 1)} className="inline-flex items-center gap-1.5 rounded px-1 py-1 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"><RotateCcw aria-hidden className="size-3.5" /><T>Reset demo</T></button>
-      <a href={`/motion/${slug}.html`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded px-1 py-1 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"><ExternalLink aria-hidden className="size-3.5" /><T>Open full preview</T></a>
-    </div>
+    <DemoControls href={`/motion/${slug}.html?lang=${locale}`} reset={() => setVersion(value => value + 1)} instructions={instructions} />
   </div>;
 }

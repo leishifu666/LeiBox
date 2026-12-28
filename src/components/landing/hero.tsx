@@ -1,3 +1,6 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
 import { T } from "@/components/common/language-provider";
 import Link from "next/link";
 
@@ -6,10 +9,20 @@ import { HeroText } from "@/components/landing/hero-text";
 import { SoftArrow } from "@/components/landing/soft-arrow";
 import styles from "./hero-english.module.css";
 
+// A reload gets a fresh intro. Only navigation within this document skips it.
+let visitedHome = false;
+
 export function Hero() {
+  const copy = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const home = copy.current?.closest("main");
+    if (!home || home.hasAttribute("data-home-returning")) return;
+    home.dataset.homeReturning = String(visitedHome);
+    visitedHome = true;
+  }, []);
   return (
     <>
-      <div data-hero-copy className={`mx-auto flex w-full max-w-2xl flex-col items-start text-left sm:items-center sm:px-2.5 sm:text-center ${styles.copy}`}>
+      <div ref={copy} data-hero-copy className={`mx-auto flex w-full max-w-2xl flex-col items-start text-left sm:items-center sm:px-2.5 sm:text-center ${styles.copy}`}>
         <MorphMark />
         <h1
           data-hero-title
@@ -21,7 +34,7 @@ export function Hero() {
           data-hero-description
           style={{ "--enter-index": 1 } as React.CSSProperties}
           className="hero-enter mt-5 w-full max-w-md text-base leading-7 text-pretty text-muted-foreground sm:whitespace-pre-line"
-        ><HeroText text={"Free web interactions and motion. Try them out.\nFind your fit, explore the docs and code, and make it yours."} /></p>
+        ><HeroText text={"Preview web components and animations for free.\nOpen a demo to see the usage and source code."} /></p>
 
         <div
           data-hero-actions
@@ -30,7 +43,7 @@ export function Hero() {
         >
           <Link href="/components" className="primary-action">
             <span data-language-label><T>Browse components</T></span>
-            <span data-arrow-slot aria-hidden><SoftArrow /></span>
+            <SoftArrow />
           </Link>
         </div>
       </div>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 import { T } from "@/components/common/language-provider";
 import { ComponentDocHeader, MotionDemoSection } from "@/components/docs/component-doc-chrome";
@@ -19,15 +18,16 @@ export default function OrbitNotFoundDoc() {
     <div className="page-enter">
       <article className="mx-auto w-full max-w-3xl" data-component-document={ORBIT_NOT_FOUND.slug}>
         <ComponentDocHeader
+          slug={ORBIT_NOT_FOUND.slug}
           title={ORBIT_NOT_FOUND.name}
           description={ORBIT_NOT_FOUND.description}
           tags={[ORBIT_NOT_FOUND.category, "Next.js", "GSAP"]}
         />
-        <MotionDemoSection instructions="Hover over a card or focus it with Tab to pause the orbit. Select it to view the component.">
+        <MotionDemoSection>
           <OrbitNotFoundPreview />
           <div className="mt-3 flex justify-center">
             <Link href="/demos/orbit-not-found" prefetch={false} className="inline-flex items-center gap-1.5 rounded px-1 py-1 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2">
-              <T>Open full preview</T><ArrowUpRight aria-hidden className="size-3.5" />
+              <T>Full preview</T>
             </Link>
           </div>
         </MotionDemoSection>
@@ -37,7 +37,7 @@ export default function OrbitNotFoundDoc() {
             <T>LeiBox renders this component from Next.js app/not-found.tsx. The items prop supplies the previews and destination links.</T>
           </p>
           <a href={ORBIT_NOT_FOUND.sourceUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 rounded text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">
-            <T>View source on GitHub</T><ArrowUpRight aria-hidden className="size-3.5" />
+            <T>View source on GitHub</T>
           </a>
         </section>
       </article>

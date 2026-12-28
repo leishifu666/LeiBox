@@ -1,5 +1,8 @@
 import manifest from '@/data/site-motion.json';
 
+export type SitePreviewSlug = "glass-folder";
+export const hasSiteNativePreview = (slug: string): slug is SitePreviewSlug => slug === "glass-folder";
+
 const components: Record<string, { documentUrl: string; previewUrl: string; viewportPlayback?: boolean }> = manifest.components;
 
 export function siteMotionUrl(slug: string, preview = false): string {

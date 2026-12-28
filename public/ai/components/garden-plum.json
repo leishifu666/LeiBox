@@ -1,0 +1,174 @@
+{
+  "slug": "garden-plum",
+  "name": {
+    "en": "Winter Plum",
+    "zh": "雪里寻梅"
+  },
+  "description": {
+    "en": "A small bird hops between snowy plum blossoms.",
+    "zh": "红梅在积雪的枝头开放，小鸟在花枝间跳跃。"
+  },
+  "keywords": "雪里寻梅 输入框花园 雷师傅 原创 LeiShiFu 上下文 用量 压缩 生长 开花 AI context composer garden 梅花 冬天 小鸟",
+  "docsPath": "/docs/animations/garden-plum",
+  "detailPath": "/ai/components/garden-plum.json",
+  "markdownPath": "/ai/components/garden-plum.md",
+  "previewPath": "/assets/components/garden-plum.webp",
+  "discovery": {
+    "category": "input",
+    "useCases": [
+      "雪里寻梅",
+      "红梅在积雪的枝头开放，小鸟在花枝间跳跃。",
+      "A small bird hops between snowy plum blossoms."
+    ],
+    "searchTerms": [
+      "Winter Plum",
+      "雪里寻梅",
+      "输入框花园",
+      "雷师傅",
+      "原创",
+      "LeiShiFu",
+      "上下文",
+      "用量",
+      "压缩",
+      "生长",
+      "开花",
+      "AI",
+      "context",
+      "composer",
+      "garden",
+      "梅花",
+      "冬天",
+      "小鸟"
+    ],
+    "visualTags": [
+      "garden",
+      "canvas",
+      "plum"
+    ],
+    "interactions": [
+      "pointer",
+      "touch",
+      "keyboard",
+      "growth",
+      "compression"
+    ],
+    "caveat": "用 percent 传入用量百分比，组件不读取对话内容。设置 stripOnly 仅显示花园条。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "雷师傅原创 · LeiBox Composer Garden",
+    "designReference": null,
+    "designAuthor": "雷师傅",
+    "original": true,
+    "author": "雷师傅",
+    "license": "Retain source notices and design-reference attribution; no blanket license is assigned by the catalog."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/garden-plum/react.json",
+      "component": "GardenPlum",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { GardenPlum } from \"./GardenPlum\";\n\nexport default function App() {\n  return <GardenPlum />;\n}",
+      "files": [
+        "GardenPlum.tsx",
+        "GardenPlumEngine.js",
+        "motion-runtime.ts",
+        "GardenPlumEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/garden-plum/vue.json",
+      "component": "GardenPlum",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport GardenPlum from \"./GardenPlum.vue\";\n</script>\n<template><GardenPlum /></template>",
+      "files": [
+        "GardenPlum.vue",
+        "GardenPlumEngine.js",
+        "motion-runtime.ts",
+        "GardenPlumEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/garden-plum/svelte.json",
+      "component": "GardenPlum",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport GardenPlum from \"./GardenPlum.svelte\";\n</script>\n<GardenPlum />",
+      "files": [
+        "GardenPlum.svelte",
+        "GardenPlumEngine.js",
+        "motion-runtime.ts",
+        "GardenPlumEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/garden-plum/solid.json",
+      "component": "GardenPlum",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { GardenPlum } from \"./GardenPlum.solid\";\n\nexport default function App() {\n  return <GardenPlum />;\n}",
+      "files": [
+        "GardenPlum.solid.tsx",
+        "GardenPlumEngine.js",
+        "motion-runtime.ts",
+        "GardenPlumEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/garden-plum/preact.json",
+      "component": "GardenPlum",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { GardenPlum } from \"./GardenPlum.preact\";\n\nexport default function App() {\n  return <GardenPlum />;\n}",
+      "files": [
+        "GardenPlum.preact.tsx",
+        "GardenPlumEngine.js",
+        "motion-runtime.ts",
+        "GardenPlumEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/garden-plum/vanilla.json",
+      "component": "GardenPlum",
+      "dependencies": [],
+      "usage": "import { mount } from \"./GardenPlum\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "GardenPlum.ts",
+        "GardenPlumEngine.js",
+        "motion-runtime.ts",
+        "GardenPlumEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Drag the percentage to grow the garden, brush the plants, or compress to reduce usage.",
+    "zh": "拖动用量滑杆让花园生长，划过花草或点「压缩」看它们收拢。"
+  }
+}

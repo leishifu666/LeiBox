@@ -23,6 +23,22 @@
   transition-timing-function: var(--menu-close-ease);
 }
 
+.options {
+  display: grid;
+  gap: 2px;
+}
+.options [data-slot="select-item"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.check {
+  flex: none;
+  visibility: hidden;
+}
+[data-selected] > .check { visibility: visible; }
+
 @media (prefers-reduced-motion: reduce) {
   .popup {
     transition: none;

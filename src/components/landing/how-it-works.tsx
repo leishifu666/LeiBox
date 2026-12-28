@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { T } from "@/components/common/language-provider";
 import { ClaudePanel } from "@/components/landing/claude-panel";
 import { Reveal } from "@/components/landing/reveal";
@@ -13,6 +13,29 @@ export function HowItWorks() {
   const [phase, setPhase] = useState(0);
   const [stepRequest, setStepRequest] = useState<{ index: number; version: number }>();
   const goTo = (index: number) => { setPhase(index); setStepRequest(previous => ({ index, version: (previous?.version ?? 0) + 1 })); };
+  const panelRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const stepsRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    const content = contentRef.current;
+    const steps = stepsRef.current;
+    if (!panel || !content || !steps) return;
+
+    // Measure outside the animated box's flex sizing, including a wrapped step label.
+    const measure = () => {
+      panel.style.height = `${content.getBoundingClientRect().height + steps.getBoundingClientRect().height}px`;
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(content);
+    observer.observe(steps);
+    return () => {
+      observer.disconnect();
+      panel.style.removeProperty("height");
+    };
+  }, []);
 
   return (
     <section aria-labelledby="how-it-works-heading" className="landing-section features">
@@ -21,26 +44,31 @@ export function HowItWorks() {
       </Reveal>
       <Reveal className="flow-width feature-grid" delay={180}>
         {["focus-switch", "card-swap", "elemental-card-carousel"].map(slug => (
-          <LiveExample key={slug} slug={slug} play />
+          <LiveExample key={slug} slug={slug} interactive />
         ))}
-        <div className="feature-panel">
-          {phase === 0 ? (
-            <div className="feature-collection">
-              <h3><T>Component collection</T></h3>
-              <div className="feature-examples">
-                {["glass-folder", "dot-matrix-trio", "brand-poster-cards", "cosmic-panels"].map(slug => (
-                  <LiveExample key={slug} slug={slug} />
-                ))}
-              </div>
+        <div ref={panelRef} className="feature-panel feature-discovery">
+          <div className="overflow-hidden">
+            <div ref={contentRef}>
+              {phase === 0 ? (
+                <div className="feature-collection">
+                  <h3><T>Component collection</T></h3>
+                  <div className="feature-examples">
+                    {["glass-folder", "dot-matrix-trio", "brand-poster-cards", "cosmic-panels"].map(slug => (
+                      <LiveExample key={slug} slug={slug} interactive />
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <ClaudePanel kind="discovery" stepRequest={stepRequest} onStepChange={setPhase} />
+              )}
             </div>
-          ) : (
-            <ClaudePanel kind="discovery" stepRequest={stepRequest} onStepChange={setPhase} />
-          )}
-          <div className="feature-steps">
+          </div>
+          <div ref={stepsRef} className="feature-steps">
+            <span aria-hidden><T>{steps[phase]}</T></span>
             {steps.map((step, index) => (
               <button key={step} type="button" aria-current={phase === index ? "step" : undefined}
                 onClick={() => goTo(index)}>
-                <span className={phase === index ? "" : "sr-only"}><T>{step}</T></span>
+                <span className="sr-only"><T>{step}</T></span>
               </button>
             ))}
           </div>

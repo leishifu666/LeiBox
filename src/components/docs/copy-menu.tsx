@@ -3,7 +3,7 @@ import { T as TranslatedText, useLanguage } from "@/components/common/language-p
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { play } from "cuelume";
 import { Check, ChevronDown, FileText, LoaderCircle, Sparkles, SquareCode } from "lucide-react";
-import { Fragment, useEffect, useRef, useState, type ComponentType, type SVGProps } from "react";
+import { Fragment, useEffect, useRef, useState, type Ref, type SVGProps } from "react";
 import { MotionPackageDownloadButton, useMotionPackageDownload } from "@/components/docs/motion-package-download";
 import type { CodeContent } from "@/lib/doc-asset-types";
 import { loadDocAsset } from "@/lib/load-doc-asset";
@@ -13,7 +13,6 @@ import { siteUrl } from "@/lib/site-url";
 import { MENU_POPUP_MOTION } from "@/lib/menu-popup-motion";
 export interface StandaloneCopyContent { href: string; prompt?: string; promptUrl?: string; code: string; codeLabel: string; markdown: string; bundleUrl?: string }
 interface CopyMenuProps { title: string; standalone: StandaloneCopyContent }
-type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 const copyFeedbackLabels = {
   copying: "Copying",
   copied: "Copied",
@@ -37,16 +36,24 @@ function ClaudeIcon(props: SVGProps<SVGSVGElement>) {
 }
 
 
+const items = [
+  { id: "prompt", label: "Copy prompt", icon: Sparkles },
+  { id: "source", label: "Copy full code bundle", icon: SquareCode },
+  { id: "markdown", label: "Copy page as markdown", icon: FileText },
+  { id: "chatgpt", label: "Open in ChatGPT", icon: OpenAiIcon },
+  { id: "claude", label: "Open in Claude", icon: ClaudeIcon },
+] as const;
+type ItemId = (typeof items)[number]["id"];
+type Feedback = { id: ItemId; status: keyof typeof copyFeedbackLabels; bundleUrl?: string };
+
 export function CopyMenu({ title, standalone }: CopyMenuProps) {
-  const { t } = useLanguage();
-  const shouldReduceMotion = useReducedMotion();
   const motionPackage = useMotionPackageDownload()?.active;
   const docsUrl = siteUrl(standalone.href);
   const promptUrl = motionPackage?.promptUrl ?? standalone.promptUrl;
   const aiPrompt = motionPackage?.prompt ?? standalone.prompt ?? `Help me use the ${title} example from LeiBox. Reference: ${docsUrl}${promptUrl ? `\nRead the complete recreation specification: ${siteUrl(promptUrl)}` : ""}`;
   const [open, setOpen] = useState(false);
   const bundleUrl = motionPackage?.bundleUrl ?? standalone.bundleUrl;
-  const [copyFeedback, setFeedback] = useState<{ id: string; status: keyof typeof copyFeedbackLabels; bundleUrl?: string } | null>(null);
+  const [copyFeedback, setFeedback] = useState<Feedback | null>(null);
   const feedback = copyFeedback?.bundleUrl === bundleUrl ? copyFeedback : null;
   const feedbackLabel = feedback?.id === "source" && feedback.status === "failed" && motionPackage
     ? "Copy failed, you can download the ZIP"
@@ -69,7 +76,7 @@ export function CopyMenu({ title, standalone }: CopyMenuProps) {
     return () => clearTimeout(timeout);
   }, [feedback]);
 
-  const copyItem = async (id: string, getText: () => string | Promise<string>) => {
+  const copyItem = async (id: ItemId, getText: () => string | Promise<string>) => {
     copyInFlight.current = true;
     setFeedback({ id, status: "copying", bundleUrl });
     try {
@@ -85,33 +92,52 @@ export function CopyMenu({ title, standalone }: CopyMenuProps) {
 
   const source = async () => bundleUrl ? (await loadDocAsset<CodeContent>(bundleUrl)).source : standalone.code;
   const prompt = () => promptUrl ? loadDocAsset<CodeContent>(promptUrl).then(data => data.source) : motionPackage?.prompt ?? standalone.prompt ?? "";
-  const items: { id: string; label: string; icon: IconComponent; action: { copy: () => string | Promise<string> } | { open: string } }[] = [
-    { id: "prompt", label: "Copy prompt", icon: Sparkles, action: { copy: prompt } },
-    { id: "source", label: "Copy full code bundle", icon: SquareCode, action: { copy: source } },
-    { id: "markdown", label: "Copy page as markdown", icon: FileText, action: { copy: async () => { const [code, specification] = await Promise.all([source(), prompt()]); return code + "\n\n## Recreation prompt\n" + specification; } } },
-    { id: "chatgpt", label: "Open in ChatGPT", icon: OpenAiIcon, action: { open: `https://chatgpt.com/?q=${encodeURIComponent(aiPrompt)}` } },
-    { id: "claude", label: "Open in Claude", icon: ClaudeIcon, action: { open: `https://claude.ai/new?q=${encodeURIComponent(aiPrompt)}` } },
-  ];
-  const handleSelect = (item: (typeof items)[number]) => {
-    if ("copy" in item.action) {
-      if (copyInFlight.current) return;
-      void copyItem(item.id, item.action.copy);
-    } else {
-      window.open(item.action.open, "_blank", "noopener,noreferrer");
+  const handleSelect = (id: ItemId) => {
+    if (id === "chatgpt" || id === "claude") {
+      const url = id === "chatgpt" ? "https://chatgpt.com/?q=" : "https://claude.ai/new?q=";
+      window.open(url + encodeURIComponent(aiPrompt), "_blank", "noopener,noreferrer");
       setOpen(false);
+    } else {
+      if (copyInFlight.current) return;
+      const markdown = async () => {
+        const [code, specification] = await Promise.all([source(), prompt()]);
+        return code + "\n\n## Recreation prompt\n" + specification;
+      };
+      void copyItem(id, { prompt, source, markdown }[id]);
     }
     play("bloom");
   };
 
+  return <CopyMenuView rootRef={rootRef} open={open} toggle={() => setOpen(prev => !prev)}
+    onSelect={handleSelect} feedback={feedback} feedbackLabel={feedbackLabel} />;
+}
+
+// No action handlers, URLs or clipboard access are mounted in the guided preview.
+export function CopyMenuPreview({ step }: { step: "closed" | "open" | "copied" }) {
+  return <CopyMenuView open={step !== "closed"}
+    feedback={step === "copied" ? { id: "prompt", status: "copied" } : null}
+    feedbackLabel={step === "copied" ? copyFeedbackLabels.copied : ""} />;
+}
+
+function CopyMenuView({ rootRef, open, toggle, onSelect, feedback, feedbackLabel }: {
+  rootRef?: Ref<HTMLDivElement>;
+  open: boolean;
+  toggle?: () => void;
+  onSelect?: (id: ItemId) => void;
+  feedback: Feedback | null;
+  feedbackLabel: string;
+}) {
+  const { t } = useLanguage();
+  const shouldReduceMotion = useReducedMotion();
   return (
     <div ref={rootRef} className="relative shrink-0">
       <button
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
-        onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border/70 px-3 text-[13px] text-muted-foreground transition-[color,transform] duration-150 ease-out hover:text-foreground active:scale-95 motion-reduce:transition-none"
-      ><TranslatedText>
+        onClick={toggle}
+        className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--tile)] px-3 text-[13px] transition-colors duration-150 ease-out hover:bg-[var(--tile-hover)] active:bg-[var(--tile-hover)] aria-expanded:bg-[var(--tile-hover)] motion-reduce:transition-none"
+      ><Sparkles size={14} aria-hidden /><TranslatedText>
         Copy for AI
         </TranslatedText><ChevronDown
           aria-hidden
@@ -134,7 +160,7 @@ export function CopyMenu({ title, standalone }: CopyMenuProps) {
             }
             animate={{ ...MENU_POPUP_MOTION.open, transition: shouldReduceMotion ? { duration: 0 } : MENU_POPUP_MOTION.enter }}
             exit={{ ...MENU_POPUP_MOTION.closed, transition: shouldReduceMotion ? { duration: 0 } : MENU_POPUP_MOTION.exit }}
-            className="absolute right-0 top-full z-40 mt-2 w-56 origin-top-right rounded-xl border border-border/70 bg-background p-1 shadow-lg"
+            className="absolute right-0 top-full z-40 mt-2 grid w-56 gap-0.5 origin-top-right site-options"
           >
             {items.map((item) => {
               const status = feedback?.id === item.id ? feedback.status : undefined;
@@ -144,15 +170,16 @@ export function CopyMenu({ title, standalone }: CopyMenuProps) {
                 <Fragment key={item.id}>
                   <button
                     role="menuitem"
+                    data-copy-item={item.id}
                     type="button"
-                    aria-disabled={(feedback?.status === "copying" && "copy" in item.action) || undefined}
-                    onClick={() => handleSelect(item)}
-                    className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] text-muted-foreground transition-colors duration-100 hover:bg-muted/60 hover:text-foreground aria-disabled:cursor-progress"
+                    aria-disabled={(feedback?.status === "copying" && item.id !== "chatgpt" && item.id !== "claude") || undefined}
+                    onClick={onSelect && (() => onSelect(item.id))}
+                    className="flex w-full cursor-pointer items-center gap-2.5 text-left aria-disabled:cursor-progress"
                   >
                     <Icon aria-hidden className={cn("size-4 shrink-0", copying && "motion-safe:animate-spin")} />
                     <TranslatedText>{status ? feedbackLabel : item.label}</TranslatedText>
                   </button>
-                  {item.id === "source" && <MotionPackageDownloadButton menuItem />}
+                  {item.id === "source" && <MotionPackageDownloadButton menuItem preview={!onSelect} />}
                 </Fragment>
               );
             })}

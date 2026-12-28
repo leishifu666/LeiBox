@@ -1,7 +1,7 @@
 "use client";
 
 import { Select as SelectPrimitive } from "@base-ui/react/select";
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { MENU_POPUP_STYLE } from "@/lib/menu-popup-motion";
@@ -20,7 +20,7 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        "inline-flex h-8 cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-transparent px-2.5 text-[13px] whitespace-nowrap text-muted-foreground transition-[color,background-color,transform] duration-150 ease-out outline-none select-none hover:bg-muted/60 hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] data-popup-open:bg-muted/60 data-popup-open:text-foreground motion-reduce:transition-none",
+        "inline-flex h-8 cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-transparent px-2.5 text-[13px] whitespace-nowrap text-muted-foreground transition-colors duration-150 ease-out outline-none select-none hover:bg-muted/60 hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted data-popup-open:bg-muted/60 data-popup-open:text-foreground motion-reduce:transition-none",
         className,
       )}
       {...props}
@@ -57,13 +57,13 @@ function SelectContent({
           data-slot="select-content"
           className={cn(
             styles.popup,
-            "max-h-[var(--available-height)] min-w-[var(--anchor-width)] origin-[var(--transform-origin)] overflow-y-auto rounded-xl border border-border/70 bg-background p-1 shadow-lg outline-none",
+            "max-h-[var(--available-height)] min-w-[var(--anchor-width)] origin-[var(--transform-origin)] overflow-y-auto site-options outline-none",
             className,
           )}
           style={(state) => ({ ...MENU_POPUP_STYLE, ...(typeof style === "function" ? style(state) : style) })}
           {...props}
         >
-          <SelectPrimitive.List>{children}</SelectPrimitive.List>
+          <SelectPrimitive.List className={styles.options}>{children}</SelectPrimitive.List>
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>
@@ -79,7 +79,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "flex cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-[13px] text-muted-foreground transition-colors duration-100 outline-none select-none data-highlighted:bg-muted/60 data-highlighted:text-foreground data-selected:bg-muted/60 data-selected:font-medium data-selected:text-foreground",
+        "flex cursor-pointer items-center outline-none select-none",
         className,
       )}
       {...props}
@@ -87,6 +87,7 @@ function SelectItem({
       <SelectPrimitive.ItemText className="whitespace-nowrap">
         {children}
       </SelectPrimitive.ItemText>
+      <Check className={styles.check} size={14} aria-hidden />
     </SelectPrimitive.Item>
   );
 }

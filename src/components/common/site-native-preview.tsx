@@ -2,10 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import type { MotionController } from "@/lib/motion-core/motion-runtime";
+import type { SitePreviewSlug } from "@/lib/site-motion";
 import { interactionPreviewCss } from "./interaction-preview-player";
-
-export type SitePreviewSlug = "glass-folder";
-export const hasSiteNativePreview = (slug: string): slug is SitePreviewSlug => slug === "glass-folder";
 
 /** The guided demo mounts the same native engine delivered in its source package. */
 export function SiteNativePreview({ slug, height, onReady }: { slug: SitePreviewSlug; height: number; onReady: () => void }) {

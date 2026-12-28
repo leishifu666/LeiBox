@@ -16,9 +16,9 @@ export default async function ShareInvitePage() {
     <ComponentDoc {...doc} title="Share Invite Panel"
       description="An expandable sharing panel with email invitations, member roles, and a real copy-link action."
       installItem="share-invite" tags={["Panel morphing", "6 frameworks", "TypeScript", "GSAP"]}
-      beforeInstall={<section className="mt-8" aria-label="Demo">
-        <h2 className="text-lg font-semibold tracking-[-0.01em]"><T>Demo</T></h2>
-        <p className="mt-2 text-[13px] text-muted-foreground"><T>Try closing the panel, adding an email, or changing a role. Invitations stay in this preview; no email is sent.</T></p>
+      beforeInstall={<section className="component-preview-section" aria-label="Demo">
+        <h2 className="sr-only" id="demo"><T>Demo</T></h2>
+        <p className="text-[13px] text-muted-foreground"><T>Invitations only update the demo. No email is sent.</T></p>
         <div className="mt-3"><ShareInviteDemo /></div>
       </section>}
       afterCode={<>{doc.afterCode}<p className="mt-3 text-xs text-muted-foreground"><a className="rounded py-1 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2" href="https://x.com/sucodeee" target="_blank" rel="noreferrer"><T>Author</T> · sucodee</a></p></>}

@@ -32,6 +32,18 @@ async function recordMotion(page) {
 
 const panel = (root, category) => root.locator('[data-sidebar-category-panel="' + category + '"]');
 
+async function checkOutlineScroll(page, smooth) {
+  const code = page.locator('.docs-outline a[href="#code"]');
+  await page.evaluate(() => {
+    window.addEventListener("scroll", () => { window.__firstOutlineY = scrollY; }, { once: true });
+  });
+  await code.click();
+  await expect(code).toHaveAttribute("aria-current", "location");
+  const [first, end] = await page.evaluate(() => [window.__firstOutlineY, scrollY]);
+  assert(first > 0, "The outline scrolls the document");
+  assert.equal(first < end, smooth, "Only normal motion should expose an intermediate scroll position");
+}
+
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   page.on("pageerror", error => errors.push(error.message));
@@ -41,10 +53,13 @@ try {
   await expect(navigation).toHaveAttribute("aria-hidden", "false");
   await expect.poll(() => navigation.evaluate(node => node.style.height)).toBe("auto");
 
+  const pager = page.getByRole("navigation", { name: "Component pagination" });
+  await expect(pager).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(pager).toHaveCSS("border-top-left-radius", "0px");
+
   // The adjacent component crosses from navigation into dragging and editing.
   await recordMotion(page);
-  await page.getByRole("navigation", { name: "Component pagination" })
-    .locator('a[rel="next"]').press("Enter");
+  await pager.locator('a[rel="next"]').press("Enter");
   await expect(page).toHaveURL(/\/docs\/animations\/retro-computer-cord$/);
   await expect.poll(() => panel(sidebar, "editing").evaluate(node => node.style.height)).toBe("auto");
   const frames = await page.evaluate(() => window.__sidebarFrames);
@@ -85,15 +100,33 @@ try {
   assert(await navigation.evaluate(node => node.clientHeight >= node.firstElementChild.offsetHeight));
   await sidebar.locator('a[href="/components?category=navigation"]').press("Enter");
   await expect(page).toHaveURL(/\/components\?category=navigation$/);
-  await expect(navigation).toHaveCSS("height", "0px");
-  assert.equal(await navigation.evaluate(node => node.inert), true);
-  await expect(sidebar.getByRole("link", { name: "SVG Metaball Menu", exact: true })).toHaveCount(0);
+  const catalogue = page.locator(".docs-rail");
+  const selected = catalogue.locator('a[aria-current="page"]');
+  await expect(selected).toHaveAttribute("href", "/components?category=navigation");
+  await expect(page.locator("#components-title")).toHaveText("Menus and Navigation");
+  await expect(catalogue.locator("[data-sidebar-category-panel]")).toHaveCount(0);
+  await expect(catalogue.getByRole("link", { name: "SVG Metaball Menu", exact: true })).toHaveCount(0);
+  const cards = page.locator("[data-component-card]");
+  await expect(cards).toHaveCount(Number(await selected.locator("span:last-child").innerText()));
+  await expect.poll(async () => {
+    const tools = await page.locator(".catalog-tools").boundingBox();
+    const preview = await cards.first().boundingBox();
+    const title = await page.locator("#components-title").boundingBox();
+    return Math.max(Math.abs(title.x - preview.x), Math.abs(tools.x - preview.x));
+  }, { message: "Title, view controls and first preview share a left edge" }).toBeLessThan(1);
+  await expect(catalogue.locator('a[href="/docs"]')).toBeVisible();
+  await expect(catalogue).toHaveCSS("border-left-width", "0px");
   report.checks.push("Language changes keep content complete and category links retain catalogue navigation");
 
   for (const width of [375, 768, 1440]) {
-    const viewport = await browser.newPage({ viewport: { width, height: 1000 } });
+    const viewport = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: "no-preference" });
     viewport.on("pageerror", error => errors.push(error.message));
     await viewport.goto(base + "/docs/animations/metaball-menu");
+    const pager = viewport.getByRole("navigation", { name: "Component pagination" });
+    await expect(pager).toHaveCSS("border-top-width", "0px");
+    const spacing = await pager.evaluate(nav =>
+      nav.firstElementChild.getBoundingClientRect().top - nav.previousElementSibling.getBoundingClientRect().bottom);
+    assert.equal(Math.round(spacing), width < 640 ? 28 : 40, "Pagination follows the section spacing");
     let root = viewport.locator("aside").filter({ has: viewport.locator("nav [data-sidebar-category-panel]") });
     if (width < 1024) {
       await viewport.getByRole("button", { name: /打开文档导航|Open docs navigation/ }).click();
@@ -116,6 +149,8 @@ try {
       await panel(root, "navigation").locator('a[href="/docs/animations/knoll-morph-menu"]').press("Enter");
       await expect(viewport).toHaveURL(/\/knoll-morph-menu$/);
       await expect(viewport.getByRole("dialog")).toHaveCount(0);
+    } else {
+      await checkOutlineScroll(viewport, true);
     }
     await viewport.close();
   }
@@ -134,11 +169,37 @@ try {
       natural: nav.firstElementChild.getBoundingClientRect().height,
     })).observe(nav, { attributes: true, attributeFilter: ["aria-hidden", "style"] });
   });
-  await reducedSidebar.locator('a[href="/components?category=navigation"]').click();
-  await expect(reduced).toHaveURL(/\/components\?category=navigation$/);
+  await reduced.getByRole("navigation", { name: "Component pagination" }).locator('a[rel="next"]').press("Enter");
+  await expect(reduced).toHaveURL(/\/retro-computer-cord$/);
+  await expect(panel(reducedSidebar, "navigation")).toHaveCSS("height", "0px");
   const reducedSamples = await reduced.evaluate(() => window.__reducedSamples);
+  assert(reducedSamples.some(item => !item.expanded), "reduced motion observer captured the category change");
   assert(reducedSamples.every(item => item.height < 1 || Math.abs(item.height - item.natural) < 1), "reduced motion has no intermediate heights");
   report.checks.push("Reduced motion applies the target state immediately");
+
+  await reduced.goto(base + "/components", { waitUntil: "domcontentloaded" });
+  const collection = reduced.locator("main [data-component-card]");
+  await expect(reduced.locator(".docs-outline a").first()).toBeVisible();
+  const all = await collection.evaluateAll(nodes => nodes.map(node => node.dataset.componentCard));
+  assert.equal(new Set(all).size, all.length, "cross-listed components appear only once in the overview");
+  assert.equal(all.length, Number(await reduced.locator('.docs-rail a[href="/components"] span:last-child').innerText()));
+  await reduced.locator('.docs-rail a[href$="category=navigation"]').click();
+  await reduced.locator(".catalog-switch button").last().click();
+  const filter = reduced.getByRole("searchbox");
+  await filter.fill("country-menu");
+  await expect(reduced.locator(".catalog-list [data-component-card]")).toHaveCount(1);
+  await expect(reduced).toHaveURL(/q=country-menu/);
+  const filtered = reduced.url();
+  await collection.locator("a").press("Enter");
+  await expect(reduced.locator('[data-component-document="country-menu"]')).toBeVisible();
+  await expect(reduced.locator('.docs-rail [aria-current="page"]')).toHaveCount(1);
+  await checkOutlineScroll(reduced, false);
+  report.checks.push("The right outline scrolls smoothly unless reduced motion is enabled");
+  await reduced.locator("[data-back-to-catalog]").click();
+  await expect(reduced).toHaveURL(filtered);
+  await expect(filter).toHaveValue("country-menu");
+  await expect(reduced.locator(".catalog-list [data-component-card]")).toHaveCount(1);
+  report.checks.push("The outline and detail toolbar preserve the filtered category, layout and query");
 
   assert.deepEqual(errors, []);
   report.errors = errors;

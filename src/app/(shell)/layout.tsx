@@ -1,5 +1,6 @@
+import { PageMain } from "@/components/common/page-main";
 import { DocsSidebar } from "@/components/docs/docs-sidebar";
-import { ContactCard } from "@/components/common/contact-card";
+import { DocsOutline } from "@/components/docs/docs-outline";
 import { Navbar } from "@/components/landing/navbar";
 
 export default function ShellLayout({
@@ -9,16 +10,10 @@ export default function ShellLayout({
     <div className="docs-shell">
       <Navbar docs />
       <DocsSidebar />
-      <main data-component-entry-state="idle">
+      <PageMain persistent data-component-entry-state="idle">
         {children}
-
-        <div
-          id="contact"
-          className="mx-auto mt-24 w-full max-w-3xl border-t border-border/60 pt-10 pb-4 xl:hidden"
-        >
-          <ContactCard />
-        </div>
-      </main>
+      </PageMain>
+      <DocsOutline />
     </div>
   );
 }

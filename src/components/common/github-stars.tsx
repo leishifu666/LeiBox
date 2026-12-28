@@ -13,16 +13,13 @@ function formatStars(n: number): string {
   return `${n}`;
 }
 
-function readCache(): number | null {
+function readCache() {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const { value, time } = JSON.parse(raw) as { value: number; time: number };
-    if (
-      !Number.isSafeInteger(value) || value < 0 ||
-      !Number.isFinite(time) || Date.now() - time >= CACHE_TTL
-    ) return null;
-    return value;
+    if (!Number.isSafeInteger(value) || value < 0 || !Number.isFinite(time)) return null;
+    return { value, time };
   } catch {
     return null;
   }
@@ -39,33 +36,49 @@ function writeCache(value: number) {
 
 let inflight: Promise<number | null> | null = null;
 let nextAttemptAt = 0;
-function deferRetry(response?: Response) {
+function deferRetry(headers = "") {
   const now = Date.now();
-  const retryAfter = Number(response?.headers.get("retry-after")) * 1000;
-  const resetAfter = Number(response?.headers.get("x-ratelimit-reset")) * 1000 - now;
-  const delay = Math.max(60_000, Number.isFinite(retryAfter) ? retryAfter : 0, Number.isFinite(resetAfter) ? resetAfter : 0);
+  // Only inspect headers exposed by CORS. Asking for a hidden header logs a browser error.
+  const retryAfter = Number(headers.match(/^retry-after:\s*(\d+)/im)?.[1] ?? 0) * 1000;
+  const resetAfter = Number(headers.match(/^x-ratelimit-reset:\s*(\d+)/im)?.[1] ?? 0) * 1000 - now;
+  const delay = Math.max(60_000, retryAfter, resetAfter);
   nextAttemptAt = now + Math.min(delay, 60 * 60 * 1000);
+}
+
+function parseStarCount(text: string): number | null {
+  try {
+    const value: unknown = JSON.parse(text)?.stargazers_count;
+    return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : null;
+  } catch {
+    return null;
+  }
 }
 
 async function fetchStars(): Promise<number | null> {
   if (Date.now() < nextAttemptAt) return null;
-  inflight ??= (async () => {
-    try {
-      const res = await fetch(`https://api.github.com/repos/${REPO}`, { cache: "no-cache" });
-      if (!res.ok) { deferRetry(res); return null; }
-      const data = (await res.json()) as { stargazers_count?: unknown };
-      const value = data.stargazers_count;
-      if (typeof value === "number" && Number.isSafeInteger(value) && value >= 0) return value;
-      deferRetry(); return null;
-    } catch {
-      deferRetry();
-      return null;
-    } finally {
-      setTimeout(() => {
-        inflight = null;
-      }, 0);
-    }
-  })();
+  // An inspector can log a rejected window.fetch before the caller handles it.
+  // Use loadend for this optional counter, including network errors and timeouts.
+  inflight ??= new Promise<number | null>(resolve => {
+    const request = new XMLHttpRequest();
+    request.open("GET", `https://api.github.com/repos/${REPO}`);
+    // Keep responseText readable for browser inspectors, even on failed requests.
+    request.responseType = "text";
+    request.timeout = 8_000;
+    request.onloadend = () => {
+      const value = request.status === 200 ? parseStarCount(request.responseText) : null;
+      if (value !== null) {
+        writeCache(value);
+        resolve(value);
+      } else {
+        deferRetry(request.status >= 400 ? request.getAllResponseHeaders() : "");
+        resolve(null);
+      }
+    };
+    request.send();
+  }).catch(() => {
+    deferRetry();
+    return null;
+  }).finally(() => { inflight = null; });
   return inflight;
 }
 
@@ -75,25 +88,30 @@ export function GitHubStars() {
 
   useEffect(() => {
     let cancelled = false;
-    const refresh = async (force = false) => {
+    let timer: number | undefined;
+    const refresh = async () => {
       const cached = readCache();
-      if (cached !== null && !force) {
-        if (!cancelled) setStars(cached);
-        return;
+      if (cached) setStars(cached.value);
+      if (document.hidden || !navigator.onLine) return;
+      const remaining = cached ? cached.time + CACHE_TTL - Date.now() : 0;
+      if (remaining <= 0) {
+        const fetched = await fetchStars();
+        if (cancelled) return;
+        if (fetched !== null) setStars(fetched);
       }
-      const fetched = await fetchStars();
-      if (fetched === null) return;
-      writeCache(fetched);
-      if (!cancelled) setStars(fetched);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(refresh, remaining > 0 ? remaining : CACHE_TTL);
     };
     void refresh();
-    const interval = window.setInterval(() => { void refresh(true); }, CACHE_TTL);
-    const onFocus = () => { void refresh(); };
-    window.addEventListener("focus", onFocus);
+    window.addEventListener("focus", refresh);
+    window.addEventListener("online", refresh);
+    document.addEventListener("visibilitychange", refresh);
     return () => {
       cancelled = true;
-      window.clearInterval(interval);
-      window.removeEventListener("focus", onFocus);
+      window.clearTimeout(timer);
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("online", refresh);
+      document.removeEventListener("visibilitychange", refresh);
     };
   }, []);
 

@@ -1,7 +1,6 @@
 "use client";
 
 import { gsap } from "gsap";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
@@ -133,16 +132,14 @@ function NotFoundDesign({ design, typography, items, preview = false }: {
                       {item.video ? <PreviewVideo src={item.video} className={styles.video} /> : (
                         <InteractionPreview slug={item.slug} poster={item.poster!} source={item.source} width={item.width} height={item.height} active={active === index} />
                       )}
-                      <span className={styles.cardArrow}><ArrowUpRight size={14} aria-hidden="true" /></span>
                     </Link>
                   </div>
                 ))}
               </div>
               <div className={styles.orbitCenter}>
                 <div data-arrive>
-                  <p className={styles.eyebrow}><T>ERROR 404</T></p>
-                  <p className={styles.orbitTitle}>{zh ? "这一页，走丢了" : "Page not found"}</p>
-                  <Link href="/" target={target} prefetch={preview ? false : undefined} className={styles.orbitHome}><T>Back home</T><ArrowUpRight size={14} aria-hidden="true" /></Link>
+                  <p className={styles.orbitTitle}>{zh ? "页面未找到" : "Page not found"}</p>
+                  <Link href="/" target={target} prefetch={preview ? false : undefined} className={styles.orbitHome}><T>Back home</T></Link>
                 </div>
               </div>
             </div>
@@ -159,7 +156,7 @@ function NotFoundDesign({ design, typography, items, preview = false }: {
             <span className={styles.solidFour}>4</span>
           </div>
           <div className={styles.brandActions} data-arrive>
-            <Link href="/" className={styles.homeButton}><T>Back home</T><ArrowUpRight size={16} aria-hidden="true" /></Link>
+            <Link href="/" className={styles.homeButton}><T>Back home</T></Link>
             <Link href="/components" className={styles.browseLink}><T>Browse components</T></Link>
           </div>
         </main>
@@ -168,7 +165,7 @@ function NotFoundDesign({ design, typography, items, preview = false }: {
       {!orbit && <footer className={styles.footer}>
         <span>© LEIBOX</span>
         <span className={styles.footerCenter}><T>EVERY GOOD IDEA STARTS SOMEWHERE</T></span>
-        <span className={styles.footerIndex}>01 <span>/</span> 02 <ArrowDownRight size={14} aria-hidden="true" /></span>
+        <span className={styles.footerIndex}>01 <span>/</span> 02</span>
       </footer>}
     </div>
   );

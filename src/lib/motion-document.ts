@@ -1,8 +1,48 @@
 type Lease = { promise: Promise<string>; release(): void };
 type Entry = { promise: Promise<string>; controller: AbortController; users: number; settled: boolean; navigation?: ReturnType<typeof setTimeout> };
 
+function xhrFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  return new Promise((resolve, reject) => {
+    const signal = init?.signal;
+    if (signal?.aborted) {
+      reject(new DOMException("Aborted", "AbortError"));
+      return;
+    }
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    const request = new XMLHttpRequest();
+    const onAbort = () => {
+      request.abort();
+    };
+    request.open("GET", url);
+    // An inspector can log a rejected window.fetch before the caller handles it,
+    // and can read responseText on loadend even after an aborted or failed XHR.
+    request.responseType = "text";
+    request.onloadend = () => {
+      signal?.removeEventListener("abort", onAbort);
+      if (signal?.aborted) {
+        reject(new DOMException("Aborted", "AbortError"));
+        return;
+      }
+      if (request.status === 0) {
+        reject(new TypeError("Failed to fetch"));
+        return;
+      }
+      resolve({
+        ok: request.status >= 200 && request.status < 300,
+        status: request.status,
+        text: async () => request.responseText,
+      } as Response);
+    };
+    signal?.addEventListener("abort", onAbort, { once: true });
+    request.send();
+  });
+}
+
+const defaultFetch: typeof fetch = (...args) =>
+  typeof XMLHttpRequest !== "undefined" ? xhrFetch(...args) : fetch(...args);
+
 /** Share document bytes between cards and details, without keeping abandoned downloads alive. */
-export function createMotionDocumentLoader({ fetch: fetcher = (...args) => fetch(...args), capacity = 4, handoffMs = 10000 }: {
+export function createMotionDocumentLoader({ fetch: fetcher = defaultFetch, capacity = 4, handoffMs = 10000 }: {
   fetch?: typeof fetch; capacity?: number; handoffMs?: number;
 } = {}) {
   const entries = new Map<string, Entry>();

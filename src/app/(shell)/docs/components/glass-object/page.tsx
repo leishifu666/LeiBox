@@ -214,7 +214,7 @@ export default async function GlassObjectPage() {
       <ComponentDoc
         title="Glass Object"
         description={DESCRIPTION}
-        variants={[]} installation={<OriginalEffectSource slug="glass-object" />} code={<OriginalEffectSource slug="glass-object" code />}
+        variants={[]} code={<OriginalEffectSource slug="glass-object" />}
         installItem="glass-object"
         tags={["webgl", "three.js", "3D"]}
         apiReference={API_REFERENCE}

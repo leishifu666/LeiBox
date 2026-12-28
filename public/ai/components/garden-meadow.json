@@ -1,0 +1,174 @@
+{
+  "slug": "garden-meadow",
+  "name": {
+    "en": "Meadow Breeze",
+    "zh": "风吹花甸"
+  },
+  "description": {
+    "en": "Wildflowers sway along the top of the composer.",
+    "zh": "野花从输入框左侧长出，拂过花朵时花茎会弯曲回弹。"
+  },
+  "keywords": "风吹花甸 输入框花园 雷师傅 原创 LeiShiFu 上下文 用量 压缩 生长 开花 AI context composer garden 草地 野花 蝴蝶",
+  "docsPath": "/docs/animations/garden-meadow",
+  "detailPath": "/ai/components/garden-meadow.json",
+  "markdownPath": "/ai/components/garden-meadow.md",
+  "previewPath": "/assets/components/garden-meadow.webp",
+  "discovery": {
+    "category": "input",
+    "useCases": [
+      "风吹花甸",
+      "野花从输入框左侧长出，拂过花朵时花茎会弯曲回弹。",
+      "Wildflowers sway along the top of the composer."
+    ],
+    "searchTerms": [
+      "Meadow Breeze",
+      "风吹花甸",
+      "输入框花园",
+      "雷师傅",
+      "原创",
+      "LeiShiFu",
+      "上下文",
+      "用量",
+      "压缩",
+      "生长",
+      "开花",
+      "AI",
+      "context",
+      "composer",
+      "garden",
+      "草地",
+      "野花",
+      "蝴蝶"
+    ],
+    "visualTags": [
+      "garden",
+      "canvas",
+      "meadow"
+    ],
+    "interactions": [
+      "pointer",
+      "touch",
+      "keyboard",
+      "growth",
+      "compression"
+    ],
+    "caveat": "用 percent 传入用量百分比，组件不读取对话内容。设置 stripOnly 仅显示花园条。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "雷师傅原创 · LeiBox Composer Garden",
+    "designReference": null,
+    "designAuthor": "雷师傅",
+    "original": true,
+    "author": "雷师傅",
+    "license": "Retain source notices and design-reference attribution; no blanket license is assigned by the catalog."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/garden-meadow/react.json",
+      "component": "GardenMeadow",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { GardenMeadow } from \"./GardenMeadow\";\n\nexport default function App() {\n  return <GardenMeadow />;\n}",
+      "files": [
+        "GardenMeadow.tsx",
+        "GardenMeadowEngine.js",
+        "motion-runtime.ts",
+        "GardenMeadowEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/garden-meadow/vue.json",
+      "component": "GardenMeadow",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport GardenMeadow from \"./GardenMeadow.vue\";\n</script>\n<template><GardenMeadow /></template>",
+      "files": [
+        "GardenMeadow.vue",
+        "GardenMeadowEngine.js",
+        "motion-runtime.ts",
+        "GardenMeadowEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/garden-meadow/svelte.json",
+      "component": "GardenMeadow",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport GardenMeadow from \"./GardenMeadow.svelte\";\n</script>\n<GardenMeadow />",
+      "files": [
+        "GardenMeadow.svelte",
+        "GardenMeadowEngine.js",
+        "motion-runtime.ts",
+        "GardenMeadowEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/garden-meadow/solid.json",
+      "component": "GardenMeadow",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { GardenMeadow } from \"./GardenMeadow.solid\";\n\nexport default function App() {\n  return <GardenMeadow />;\n}",
+      "files": [
+        "GardenMeadow.solid.tsx",
+        "GardenMeadowEngine.js",
+        "motion-runtime.ts",
+        "GardenMeadowEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/garden-meadow/preact.json",
+      "component": "GardenMeadow",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { GardenMeadow } from \"./GardenMeadow.preact\";\n\nexport default function App() {\n  return <GardenMeadow />;\n}",
+      "files": [
+        "GardenMeadow.preact.tsx",
+        "GardenMeadowEngine.js",
+        "motion-runtime.ts",
+        "GardenMeadowEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/garden-meadow/vanilla.json",
+      "component": "GardenMeadow",
+      "dependencies": [],
+      "usage": "import { mount } from \"./GardenMeadow\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "GardenMeadow.ts",
+        "GardenMeadowEngine.js",
+        "motion-runtime.ts",
+        "GardenMeadowEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Drag the percentage to grow the garden, brush the plants, or compress to reduce usage.",
+    "zh": "拖动用量滑杆让花园生长，划过花草或点「压缩」看它们收拢。"
+  }
+}

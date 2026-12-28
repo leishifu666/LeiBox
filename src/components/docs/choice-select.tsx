@@ -1,8 +1,6 @@
 "use client";
 
 import { T as TranslatedText, useLanguage } from "@/components/common/language-provider";
-
-
 import { play } from "cuelume";
 import { useState } from "react";
 
@@ -38,7 +36,7 @@ export function ChoiceSelect<T extends string>({
   /** Which trigger edge the popup hangs from. `"end"` for a right-flush row. */
   align?: "start" | "end";
   className?: string;
-  /** `"tabs"` shows a tablist on `sm`+ (for short lists); select otherwise. */
+  /** Keep short choices visible, including on touch screens. */
   variant?: "select" | "tabs";
 }) {
   // The trigger remounts when an effect wrapper flips between its native and
@@ -52,73 +50,49 @@ export function ChoiceSelect<T extends string>({
     play("bloom");
   };
 
-  return (
-    <>
-      {variant === "tabs" ? (
-        <div
-          role="tablist"
-          aria-label={t(label)}
-          className={cn("hidden items-center sm:flex", className)}
-        >
-          {options.map((option) => {
-            const selected = option.id === value;
-            return (
-              <button
-                key={option.id}
-                role="tab"
-                type="button"
-                aria-selected={selected}
-                onClick={() => select(option.id)}
-                className={cn(
-                  "relative shrink-0 px-3 py-2.5 text-[13px] transition-colors duration-150",
-                  selected
-                    ? "font-medium text-foreground"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                <TranslatedText>{option.label}</TranslatedText>
-                <span
-                  className={cn(
-                    "absolute inset-x-3 -bottom-px h-px bg-foreground transition-opacity duration-150",
-                    selected ? "opacity-100" : "opacity-0",
-                  )}
-                />
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
+  if (variant === "tabs") {
+    return (
+      <div role="group" aria-label={t(label)} className={cn("flex w-full gap-1", className)}>
+        {options.map(option => (
+          <button key={option.id} type="button" aria-pressed={option.id === value}
+            onClick={() => select(option.id)}
+            className="h-10 flex-1 rounded-[var(--item-radius)] text-[13px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 aria-pressed:bg-background aria-pressed:font-medium aria-pressed:text-foreground aria-pressed:shadow-sm sm:h-[30px] sm:flex-none sm:px-3">
+            <TranslatedText>{option.label}</TranslatedText>
+          </button>
+        ))}
+      </div>
+    );
+  }
 
-      <Select<T>
-        value={value}
-        onValueChange={(next) => {
-          if (next === null) return;
-          select(next);
-        }}
+  return (
+    <Select<T>
+      value={value}
+      onValueChange={(next) => {
+        if (next === null) return;
+        select(next);
+      }}
+    >
+      <SelectTrigger
+        ref={setTrigger}
+        aria-label={t(label)}
+        className={cn(
+          "my-1.5 min-w-0",
+          className,
+        )}
       >
-        <SelectTrigger
-          ref={setTrigger}
-          aria-label={t(label)}
-          className={cn(
-            "my-1.5 min-w-0",
-            variant === "tabs" && "sm:hidden",
-            className,
-          )}
-        >
-          <SelectValue className="truncate">
-            {(current: T | null) =>
-              t(options.find((option) => option.id === current)?.label ?? label)
-            }
-          </SelectValue>
-        </SelectTrigger>
-        <SelectContent align={align} container={container}>
-          {options.map((option) => (
-            <SelectItem key={option.id} value={option.id}>
-              <TranslatedText>{option.label}</TranslatedText>
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </>
+        <SelectValue className="truncate">
+          {(current: T | null) =>
+            t(options.find((option) => option.id === current)?.label ?? label)
+          }
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent align={align} container={container}>
+        {options.map((option) => (
+          <SelectItem key={option.id} value={option.id}>
+            <TranslatedText>{option.label}</TranslatedText>
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }

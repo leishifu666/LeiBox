@@ -1,0 +1,172 @@
+{
+  "slug": "type-scattered-letters",
+  "name": {
+    "en": "Scattered Letters",
+    "zh": "字母散落归位"
+  },
+  "description": {
+    "en": "Scattered letters settle onto a baseline as the sentence travels left.",
+    "zh": "长句向左滑动，散开的字母逐个落回基线。"
+  },
+  "keywords": "字母散落归位 文字动效 文字动画 滚动驱动 scroll 排版 字体 文字 标题 text animation typography 横向滚动 散开 错落 marquee baseline koppkev",
+  "docsPath": "/docs/animations/type-scattered-letters",
+  "detailPath": "/ai/components/type-scattered-letters.json",
+  "markdownPath": "/ai/components/type-scattered-letters.md",
+  "previewPath": "/assets/components/type-scattered-letters.webp",
+  "discovery": {
+    "category": "text",
+    "useCases": [
+      "字母散落归位",
+      "长句向左滑动，散开的字母逐个落回基线。",
+      "Scattered letters settle onto a baseline as the sentence travels left."
+    ],
+    "searchTerms": [
+      "Scattered Letters",
+      "字母散落归位",
+      "文字动效",
+      "文字动画",
+      "滚动驱动",
+      "scroll",
+      "排版",
+      "字体",
+      "文字",
+      "标题",
+      "text",
+      "animation",
+      "typography",
+      "横向滚动",
+      "散开",
+      "错落",
+      "marquee",
+      "baseline",
+      "koppkev"
+    ],
+    "visualTags": [
+      "typography",
+      "kinetic type",
+      "scattered-letters"
+    ],
+    "interactions": [
+      "scroll",
+      "wheel",
+      "keyboard",
+      "touch"
+    ],
+    "caveat": "更换文字后需核对字宽、换行及动画的对齐位置。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "LeiBox scroll-driven typography with reversible tracks and local media.",
+    "designReference": "https://x.com/koppkev/status/2137501830749749572/video/1",
+    "designAuthor": "@koppkev",
+    "license": "Original designs belong to their creators. No license to the original sites or recordings is implied. Replace LeiBox branding and media for your own use."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/type-scattered-letters/react.json",
+      "component": "TypeScatteredLetters",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { TypeScatteredLetters } from \"./TypeScatteredLetters\";\n\nexport default function App() {\n  return <TypeScatteredLetters />;\n}",
+      "files": [
+        "TypeScatteredLetters.tsx",
+        "TypeScatteredLettersEngine.js",
+        "motion-runtime.ts",
+        "TypeScatteredLettersEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/type-scattered-letters/vue.json",
+      "component": "TypeScatteredLetters",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport TypeScatteredLetters from \"./TypeScatteredLetters.vue\";\n</script>\n<template><TypeScatteredLetters /></template>",
+      "files": [
+        "TypeScatteredLetters.vue",
+        "TypeScatteredLettersEngine.js",
+        "motion-runtime.ts",
+        "TypeScatteredLettersEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/type-scattered-letters/svelte.json",
+      "component": "TypeScatteredLetters",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport TypeScatteredLetters from \"./TypeScatteredLetters.svelte\";\n</script>\n<TypeScatteredLetters />",
+      "files": [
+        "TypeScatteredLetters.svelte",
+        "TypeScatteredLettersEngine.js",
+        "motion-runtime.ts",
+        "TypeScatteredLettersEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/type-scattered-letters/solid.json",
+      "component": "TypeScatteredLetters",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { TypeScatteredLetters } from \"./TypeScatteredLetters.solid\";\n\nexport default function App() {\n  return <TypeScatteredLetters />;\n}",
+      "files": [
+        "TypeScatteredLetters.solid.tsx",
+        "TypeScatteredLettersEngine.js",
+        "motion-runtime.ts",
+        "TypeScatteredLettersEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/type-scattered-letters/preact.json",
+      "component": "TypeScatteredLetters",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { TypeScatteredLetters } from \"./TypeScatteredLetters.preact\";\n\nexport default function App() {\n  return <TypeScatteredLetters />;\n}",
+      "files": [
+        "TypeScatteredLetters.preact.tsx",
+        "TypeScatteredLettersEngine.js",
+        "motion-runtime.ts",
+        "TypeScatteredLettersEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/type-scattered-letters/vanilla.json",
+      "component": "TypeScatteredLetters",
+      "dependencies": [],
+      "usage": "import { mount } from \"./TypeScatteredLetters\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "TypeScatteredLetters.ts",
+        "TypeScatteredLettersEngine.js",
+        "motion-runtime.ts",
+        "TypeScatteredLettersEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Scroll or swipe up over the preview to advance. Scroll back to reverse. Use arrow keys, Home or End when focused.",
+    "zh": "在预览区向下滚动或向上滑动，反向可退回。聚焦后也可用方向键、Home 和 End。"
+  }
+}

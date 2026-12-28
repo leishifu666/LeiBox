@@ -1,0 +1,174 @@
+{
+  "slug": "garden-sakura",
+  "name": {
+    "en": "Cherry Blossom",
+    "zh": "一枝春樱"
+  },
+  "description": {
+    "en": "Pink blossoms open along a growing cherry branch.",
+    "zh": "粉色樱花沿着枝条绽放，压缩时花瓣随枝条退回。"
+  },
+  "keywords": "一枝春樱 输入框花园 雷师傅 原创 LeiShiFu 上下文 用量 压缩 生长 开花 AI context composer garden 樱花 春天 粉色",
+  "docsPath": "/docs/animations/garden-sakura",
+  "detailPath": "/ai/components/garden-sakura.json",
+  "markdownPath": "/ai/components/garden-sakura.md",
+  "previewPath": "/assets/components/garden-sakura.webp",
+  "discovery": {
+    "category": "input",
+    "useCases": [
+      "一枝春樱",
+      "粉色樱花沿着枝条绽放，压缩时花瓣随枝条退回。",
+      "Pink blossoms open along a growing cherry branch."
+    ],
+    "searchTerms": [
+      "Cherry Blossom",
+      "一枝春樱",
+      "输入框花园",
+      "雷师傅",
+      "原创",
+      "LeiShiFu",
+      "上下文",
+      "用量",
+      "压缩",
+      "生长",
+      "开花",
+      "AI",
+      "context",
+      "composer",
+      "garden",
+      "樱花",
+      "春天",
+      "粉色"
+    ],
+    "visualTags": [
+      "garden",
+      "canvas",
+      "sakura"
+    ],
+    "interactions": [
+      "pointer",
+      "touch",
+      "keyboard",
+      "growth",
+      "compression"
+    ],
+    "caveat": "用 percent 传入用量百分比，组件不读取对话内容。设置 stripOnly 仅显示花园条。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "雷师傅原创 · LeiBox Composer Garden",
+    "designReference": null,
+    "designAuthor": "雷师傅",
+    "original": true,
+    "author": "雷师傅",
+    "license": "Retain source notices and design-reference attribution; no blanket license is assigned by the catalog."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/garden-sakura/react.json",
+      "component": "GardenSakura",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { GardenSakura } from \"./GardenSakura\";\n\nexport default function App() {\n  return <GardenSakura />;\n}",
+      "files": [
+        "GardenSakura.tsx",
+        "GardenSakuraEngine.js",
+        "motion-runtime.ts",
+        "GardenSakuraEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/garden-sakura/vue.json",
+      "component": "GardenSakura",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport GardenSakura from \"./GardenSakura.vue\";\n</script>\n<template><GardenSakura /></template>",
+      "files": [
+        "GardenSakura.vue",
+        "GardenSakuraEngine.js",
+        "motion-runtime.ts",
+        "GardenSakuraEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/garden-sakura/svelte.json",
+      "component": "GardenSakura",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport GardenSakura from \"./GardenSakura.svelte\";\n</script>\n<GardenSakura />",
+      "files": [
+        "GardenSakura.svelte",
+        "GardenSakuraEngine.js",
+        "motion-runtime.ts",
+        "GardenSakuraEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/garden-sakura/solid.json",
+      "component": "GardenSakura",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { GardenSakura } from \"./GardenSakura.solid\";\n\nexport default function App() {\n  return <GardenSakura />;\n}",
+      "files": [
+        "GardenSakura.solid.tsx",
+        "GardenSakuraEngine.js",
+        "motion-runtime.ts",
+        "GardenSakuraEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/garden-sakura/preact.json",
+      "component": "GardenSakura",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { GardenSakura } from \"./GardenSakura.preact\";\n\nexport default function App() {\n  return <GardenSakura />;\n}",
+      "files": [
+        "GardenSakura.preact.tsx",
+        "GardenSakuraEngine.js",
+        "motion-runtime.ts",
+        "GardenSakuraEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/garden-sakura/vanilla.json",
+      "component": "GardenSakura",
+      "dependencies": [],
+      "usage": "import { mount } from \"./GardenSakura\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "GardenSakura.ts",
+        "GardenSakuraEngine.js",
+        "motion-runtime.ts",
+        "GardenSakuraEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Drag the percentage to grow the garden, brush the plants, or compress to reduce usage.",
+    "zh": "拖动用量滑杆让花园生长，划过花草或点「压缩」看它们收拢。"
+  }
+}

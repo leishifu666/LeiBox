@@ -265,7 +265,7 @@ export default async function LiquidObjectPage() {
       <ComponentDoc
         title="Liquid Object"
         description={DESCRIPTION}
-        variants={[]} installation={<OriginalEffectSource slug="liquid-object" />} code={<OriginalEffectSource slug="liquid-object" code />}
+        variants={[]} code={<OriginalEffectSource slug="liquid-object" />}
         installItem="liquid-object"
         tags={["webgl", "three.js", "3D"]}
         apiReference={API_REFERENCE}

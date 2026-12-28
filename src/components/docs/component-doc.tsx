@@ -2,18 +2,14 @@ import { T as TranslatedText } from "@/components/common/language-provider";
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { ApiReference, type ApiProp } from "@/components/docs/api-reference";
-import { CodeTabs, type CodeVariant } from "@/components/docs/code-tabs";
+import type { CodeVariant } from "@/components/docs/code-tabs";
 import { CopyMenu, type StandaloneCopyContent } from "@/components/docs/copy-menu";
-import { CopyButton } from "@/components/docs/copy-button";
 import { ComponentDocHeader } from "@/components/docs/component-doc-chrome";
-import { DependencyTabs } from "@/components/docs/dependency-tabs";
 import { COMPONENT_CATALOG } from "@/data/component-catalog";
 import type { MotionPackageRef } from "@/lib/doc-asset-types";
-import { getDocAssets } from "@/lib/doc-assets";
-import { MotionPrompt } from "@/components/docs/motion-framework-tabs";
+import { MotionInstallTabs, MotionCodeTabs, MotionPrompt } from "@/components/docs/motion-framework-tabs";
 import { MotionPackageDownloadProvider } from "@/components/docs/motion-package-download";
 import { cn } from "@/lib/utils";
 
@@ -40,10 +36,8 @@ export interface ComponentDocProps {
   apiReference?: ApiProp[];
   /** Local sources use the same document layout without a registry install. */
   copyContent?: StandaloneCopyContent;
-  installation?: ReactNode;
   code?: ReactNode;
   afterCode?: ReactNode;
-  recreationPrompt?: string;
   motionPackages?: MotionPackageRef[];
 }
 
@@ -56,26 +50,19 @@ export async function ComponentDoc({
   tags,
   apiReference,
   copyContent,
-  installation,
   code,
   afterCode,
-  recreationPrompt,
   motionPackages,
-  requiresHtmlInCanvas = false,
 }: ComponentDocProps) {
-  const dependencies = motionPackages?.[0]?.dependencies ?? [];
-  const devDependencies: string[] = [];
-  const hasWebGPU = false;
-
   const content = (
     <article className="mx-auto w-full max-w-3xl" data-component-document={installItem}>
       <ComponentDocHeader
+        slug={installItem}
         title={title}
         description={description}
-        tags={hasWebGPU ? [...(tags ?? []), "webgl", "webgpu"] : tags}
+        tags={tags}
         actions={copyContent ? <CopyMenu title={title} standalone={copyContent} /> : null}
       />
-
 
       {preview ? (
         <section className="mt-8" aria-label="Preview">
@@ -87,66 +74,15 @@ export async function ComponentDoc({
 
       {beforeInstall}
 
-      <section className="mt-8" aria-label="Installation">
-        <h2
-          id="install"
-          className="scroll-mt-24 text-lg font-semibold tracking-[-0.01em]"
-        ><TranslatedText>
-          Install
-        </TranslatedText></h2>
-        <div className="mt-3">
-          {installation}
-        </div>
-      </section>
-
-      {dependencies.length > 0 || devDependencies.length > 0 || hasWebGPU ? (
-        <section className="mt-8" aria-label="Dependencies">
-          <h2
-            id="dependencies"
-            className="scroll-mt-24 text-lg font-semibold tracking-[-0.01em]"
-          ><TranslatedText>
-            Dependencies
-          </TranslatedText></h2>
-          <p className="mt-2 text-[13px] text-muted-foreground"><TranslatedText>
-            The install command above adds these automatically. If you copy the
-            source by hand, install them yourself.
-          </TranslatedText></p>
-          <div className="mt-3">
-            <DependencyTabs
-              dependencies={dependencies}
-              devDependencies={devDependencies}
-              webgpuDependencies={hasWebGPU ? [] : undefined}
-              webgpuDevDependencies={
-                hasWebGPU ? [] : undefined
-              }
-            />
-          </div>
-        </section>
-      ) : null}
-
-      <section className="mt-8" aria-label="Code">
-        <h2
-          id="code"
-          className="scroll-mt-24 text-lg font-semibold tracking-[-0.01em]"
-        ><TranslatedText>
-          Code
-        </TranslatedText></h2>
-        <div className="mt-3">
-          {code}
-        </div>
-      </section>
+      {motionPackages ? (
+        <>
+          <MotionInstallTabs packages={motionPackages} />
+          <MotionCodeTabs packages={motionPackages} />
+        </>
+      ) : code}
 
       {afterCode}
-
-      {motionPackages ? <MotionPrompt packages={motionPackages} /> : recreationPrompt ? (
-        <section className="mt-8" aria-label="Recreation prompt">
-          <div className="flex items-center justify-between gap-3">
-            <h2 id="prompt" className="scroll-mt-24 text-lg font-semibold tracking-[-0.01em]"><TranslatedText>Recreation prompt</TranslatedText></h2>
-            <CopyButton text={recreationPrompt} label="Copy prompt" />
-          </div>
-          <pre translate="no" className="mt-3 max-h-64 overflow-y-auto rounded-xl border border-border/60 p-4 font-sans text-[13px] leading-6 whitespace-pre-wrap">{recreationPrompt}</pre>
-        </section>
-      ) : null}
+      {motionPackages && <MotionPrompt packages={motionPackages} />}
 
       {apiReference && apiReference.length > 0 ? (
         <section className="mt-8" aria-label="API reference">
@@ -180,7 +116,8 @@ function ComponentPager({ slug }: { slug: string }) {
   return (
     <nav
       aria-label="Component pagination"
-      className="not-typeset mt-12 grid grid-cols-1 gap-3 border-t border-border/60 pt-6 sm:grid-cols-2"
+      data-not-typeset
+      className="mt-7 grid grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-2"
     >
       {prev ? <PagerLink entry={prev} direction="prev" /> : null}
       {next ? <PagerLink entry={next} direction="next" /> : null}
@@ -196,39 +133,24 @@ function PagerLink({
   direction: "prev" | "next";
 }) {
   const isPrev = direction === "prev";
-  const Arrow = isPrev ? ArrowLeft : ArrowRight;
-
-  const arrow = (
-    <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border/60 text-muted-foreground transition-colors duration-150 group-hover:border-foreground/20 group-hover:text-foreground">
-      <Arrow
-        aria-hidden
-        className={cn(
-          "size-4 transition-transform duration-200 ease-out",
-          isPrev ? "group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5",
-        )}
-      />
-    </span>
-  );
 
   return (
     <Link prefetch={false}
       href={entry.href}
       rel={direction}
       className={cn(
-        "group flex min-w-0 items-center gap-3 rounded-xl border border-border/60 px-4 py-3.5 transition-colors duration-150 hover:border-border hover:bg-muted/30",
+        "flex min-w-0 items-center rounded-[15px] bg-[var(--tile)] px-4 py-3.5 transition-colors duration-150 hover:bg-[var(--tile-hover)] focus-visible:outline-2 focus-visible:outline-offset-2",
         !isPrev && "text-right sm:col-start-2",
       )}
     >
-      {isPrev ? arrow : null}
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+        <span className="block text-xs font-medium text-muted-foreground">
           <TranslatedText>{isPrev ? "Previous" : "Next"}</TranslatedText>
         </span>
         <span className="mt-0.5 block truncate text-sm font-medium text-foreground">
           <TranslatedText>{entry.name}</TranslatedText>
         </span>
       </span>
-      {isPrev ? null : arrow}
     </Link>
   );
 }

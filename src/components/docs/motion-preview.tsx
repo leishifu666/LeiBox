@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ExternalLink, RotateCcw } from "lucide-react";
-import { T, useLanguage } from "@/components/common/language-provider";
+import { DemoControls } from "./demo-controls";
+import { useLanguage } from "@/components/common/language-provider";
 import { MotionDemoFrame } from "@/components/docs/component-doc-chrome";
 import { motionDocuments } from "@/lib/motion-document";
 import { sendMotionRenderSize } from "@/lib/motion-render-size";
@@ -16,15 +16,15 @@ import dynamic from "next/dynamic";
 const NativeGlassPreview = dynamic(() => import("./liquid-glass-native-preview"), { ssr: false });
 
 type MotionPreviewProps = {
-  slug: string; name: string; width: number; height: number; responsive?: boolean; poster?: string;
+  slug: string; name: string; width: number; height: number; responsive?: boolean; poster?: string; instructions?: string;
 };
 
 export function MotionPreview(props: MotionPreviewProps) {
-  if (props.slug === "liquid-glass-menu" || props.slug === "liquid-glass-toast" || props.slug === "liquid-glass-theme-toggle") return <NativeGlassPreview key={props.slug} slug={props.slug} />;
+  if (props.slug === "liquid-glass-menu" || props.slug === "liquid-glass-toast" || props.slug === "liquid-glass-theme-toggle") return <NativeGlassPreview key={props.slug} slug={props.slug} instructions={props.instructions} />;
   return <IframeMotionPreview {...props} />;
 }
 
-function IframeMotionPreview({ slug, name, width, height, responsive = false, poster }: MotionPreviewProps) {
+function IframeMotionPreview({ slug, name, width, height, responsive = false, poster, instructions }: MotionPreviewProps) {
   const { t, locale } = useLanguage();
   const { resolvedTheme } = useTheme();
   const ref = useRef<HTMLDivElement>(null);
@@ -44,8 +44,8 @@ function IframeMotionPreview({ slug, name, width, height, responsive = false, po
   }, [html, slug, url]);
   const library = html.includes("data-leibox-library");
   useEffect(() => {
-    if (isLiquidGlass(slug)) iframe.current?.contentWindow?.postMessage({type:"leibox-liquid-glass-theme",theme:resolvedTheme},"*");
-  }, [slug, resolvedTheme, html, version]);
+    if (isLiquidGlass(slug)) iframe.current?.contentWindow?.postMessage({type:"leibox-liquid-glass-theme",theme:resolvedTheme,locale},"*");
+  }, [slug, resolvedTheme, html, version, locale]);
   useEffect(() => {
     if (slug !== "github-cat" || !html) return;
     // A single fast move out of the sandbox can skip pointerleave inside the iframe.
@@ -101,11 +101,12 @@ function IframeMotionPreview({ slug, name, width, height, responsive = false, po
     let visible = false;
     const update = () => {
       const shouldPlay = visible && !document.hidden;
+      if (!shouldPlay && slug.startsWith("type-")) return; // Preserve the reader’s scroll position.
       setStarted(shouldPlay);
       if (!shouldPlay) setLoadedKey("");
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].isIntersecting;
       update();
     });
     observer.observe(ref.current);
@@ -114,9 +115,15 @@ function IframeMotionPreview({ slug, name, width, height, responsive = false, po
       observer.disconnect();
       document.removeEventListener("visibilitychange", update);
     };
-  }, [viewportPlayback]);
+  }, [viewportPlayback, slug]);
   const scale = responsive ? 1 : Math.min(1, available / width);
-  const previewHeight = slug === "dot-status" ? Math.min(height, available) : height;
+  const proportionalHeight = Math.max(240, Math.round(available * height / width));
+  const previewHeight = slug.startsWith("garden-") ? Math.min(height, proportionalHeight)
+    : slug.startsWith("entrance-") || slug.startsWith("type-")
+    ? proportionalHeight
+    : slug === "brand-poster-cards" && available > 0
+      ? Math.min(height, Math.round(available * (available <= 660 ? 1.18 : height / width)))
+      : slug === "dot-status" ? Math.min(height, available) : height;
   useEffect(() => sendMotionRenderSize(iframe.current, slug), [available, version, slug]);
   useEffect(() => {
     if (library) iframe.current?.contentWindow?.postMessage({ type: "leibox-library-locale", locale }, "*");
@@ -137,7 +144,7 @@ function IframeMotionPreview({ slug, name, width, height, responsive = false, po
         {poster && (!started || loadedKey !== key) && !failed && (
           // Use the card's image sizes to reuse its decoded cover through the handoff.
           // eslint-disable-next-line @next/next/no-img-element
-          <img {...optimizedImage(poster)} alt="" data-component-demo-poster className="pointer-events-none absolute inset-0 z-10 size-full object-cover" style={slug === "glass-badge-upgrade" ? { objectFit: "contain", background: "#f4f4f4" } : undefined} />
+          <img {...optimizedImage(poster)} alt="" data-component-demo-poster className="pointer-events-none absolute inset-0 z-10 size-full object-cover" style={slug.startsWith("garden-") ? { objectFit: "contain", background: "#f2f2f4" } : slug === "glass-badge-upgrade" ? { objectFit: "contain", background: "#f4f4f4" } : undefined} />
         )}
         {html ? (
           <iframe
@@ -147,7 +154,7 @@ function IframeMotionPreview({ slug, name, width, height, responsive = false, po
             srcDoc={isolatedDocument ? undefined : html}
             onLoad={() => {
               sendMotionRenderSize(iframe.current, slug);
-              if (isLiquidGlass(slug)) iframe.current?.contentWindow?.postMessage({type:"leibox-liquid-glass-theme",theme:resolvedTheme},"*");
+              if (isLiquidGlass(slug)) iframe.current?.contentWindow?.postMessage({type:"leibox-liquid-glass-theme",theme:resolvedTheme,locale},"*");
               if (library) iframe.current?.contentWindow?.postMessage({ type: "leibox-library-locale", locale }, "*");
               if (poster && !explicitReady) setLoadedKey(key);
             }}
@@ -163,10 +170,12 @@ function IframeMotionPreview({ slug, name, width, height, responsive = false, po
           </p>
         )}
       </MotionDemoFrame>
-      <div className="mt-3 flex flex-wrap justify-center gap-3 text-xs text-muted-foreground">
-          <button type="button" onClick={() => setVersion((current) => current + 1)} className="inline-flex items-center gap-1.5 rounded px-1 py-1 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"><RotateCcw aria-hidden className="size-3.5" /><T>Reset demo</T></button>
-          <a href={viewportPlayback ? `${url}?lang=${locale}` : url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded px-1 py-1 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"><ExternalLink aria-hidden className="size-3.5" /><T>Open full preview</T></a>
-      </div>
+      <DemoControls
+        href={viewportPlayback || isLiquidGlass(slug) ? `${url}?lang=${locale}` : url}
+        reset={() => setVersion(current => current + 1)}
+        instructions={instructions}
+        languageMenu={slug === "country-menu"}
+      />
     </div>
   );
 }

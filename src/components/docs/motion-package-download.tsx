@@ -77,18 +77,18 @@ export function MotionPackageDownloadProvider({ packages, children }: {
   );
 }
 
-export function MotionPackageDownloadButton({ menuItem = false }: { menuItem?: boolean }) {
+export function MotionPackageDownloadButton({ menuItem = false, preview = false }: { menuItem?: boolean; preview?: boolean }) {
   const { t } = useLanguage();
   const bundle = useMotionPackageDownload();
-  if (!bundle) return null;
-  const downloading = bundle.status === "downloading";
+  if (!bundle && !preview) return null;
+  const downloading = bundle?.status === "downloading";
   const Icon = downloading ? LoaderCircle : Download;
   return (
     <button
       type="button"
       role={menuItem ? "menuitem" : undefined}
       aria-disabled={downloading || undefined}
-      onClick={() => void bundle.download()}
+      onClick={preview ? undefined : bundle?.download}
       className={cn(
         "text-[13px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-muted-foreground aria-disabled:cursor-progress motion-reduce:transition-none",
         menuItem
@@ -97,7 +97,7 @@ export function MotionPackageDownloadButton({ menuItem = false }: { menuItem?: b
       )}
     >
       <Icon aria-hidden className={cn("size-4 shrink-0", downloading && "motion-safe:animate-spin")} />
-      {t(downloadLabels[bundle.status])}
+      {t(downloadLabels[bundle?.status ?? "idle"])}
     </button>
   );
 }

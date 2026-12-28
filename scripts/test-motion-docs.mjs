@@ -44,15 +44,31 @@ try{
   const packages=JSON.parse(await fs.readFile(path.join(packageRoot,slug,'packages.json'),'utf8'));
   const response=await page.goto(base+route(slug),{waitUntil:'networkidle'});assert.equal(response.status(),200);
   const code=page.locator('section[aria-label="Code"]'),install=page.locator('section[aria-label="Installation"]');
+  await expect(page.locator('[data-component-document] select')).toHaveCount(0);
+  const prompt=page.locator('section[aria-label="Recreation prompt"]');
+  const expand=prompt.locator('button[aria-controls="prompt-body"]');
+  await expect(expand).toHaveAttribute('aria-expanded','false');
   for(const pack of packages){
-   const trigger=code.locator('button[aria-label="框架"]');
-   await trigger.scrollIntoViewIfNeeded();
-   await trigger.click();
-   await page.getByRole('option',{name:pack.label,exact:true}).click();
-   await expect(trigger).toContainText(pack.label);await expect(install.locator('button[aria-label="框架"]')).toContainText(pack.label);
-   await expect(install.locator('code')).toHaveText(pack.install);
+   if(packages.length>1){
+    const trigger=code.getByRole('combobox',{name:'框架'});
+    await trigger.click();
+    await page.getByRole('option',{name:pack.label,exact:true}).click();
+    await expect(trigger).toContainText(pack.label);
+    await expect(install.getByRole('combobox',{name:'框架'})).toContainText(pack.label);
+    if(pack.dependencies.length){
+     await expect(install.locator('code')).toHaveCount(1);
+     await install.getByRole('button',{name:'pnpm',exact:true}).click();
+     await expect(install.locator('code')).toHaveText('pnpm add '+pack.dependencies.join(' '));
+     await install.getByRole('button',{name:'npm',exact:true}).click();
+    }
+   }
+   if(pack.dependencies.length) await expect(install.locator('code').first()).toHaveText(pack.install);
+   else {
+    await expect(install.locator('code')).toHaveCount(0);
+    await expect(install).toContainText('无需安装运行时依赖');
+   }
    await expect(page.locator('section[aria-label="Usage"] code')).toHaveText(pack.usage);
-   const copy=code.getByRole('button',{name:'复制完整代码包',exact:true});await copy.click();
+   const copy=code.getByRole('button',{name:'复制全部',exact:true});await copy.click();
    await expect(code.getByRole('button',{name:'已复制',exact:true})).toBeVisible();
    assert.equal(normal(await page.evaluate(()=>navigator.clipboard.readText())),normal(pack.bundle));
    const menuTrigger=page.getByRole('button',{name:'复制给 AI',exact:true});await menuTrigger.click();
@@ -60,9 +76,12 @@ try{
    await menu.getByRole('menuitem',{name:'复制提示词',exact:true}).click();
    await expect(menu.getByRole('menuitem',{name:'已复制',exact:true})).toBeVisible();
    assert.equal(normal(await page.evaluate(()=>navigator.clipboard.readText())),normal(pack.prompt));
-   const prompt=page.locator('section[aria-label="Recreation prompt"]');
-   await prompt.scrollIntoViewIfNeeded();
+   await page.keyboard.press('Escape');
+   await expand.click();
+   await expect(prompt.locator('pre')).toBeVisible();
    assert.equal(normal(await prompt.locator('pre').innerText()),normal(pack.prompt));
+   await expand.click();
+   await expect(prompt.locator('pre')).toBeHidden();
    await expect(menu).toHaveCount(0);
    checks.push({slug,framework:pack.framework,selector:true,install:true,usage:true,bundle:true,prompt:true});
    console.log(`PASS DOC ${slug} ${pack.framework}`);
@@ -138,6 +157,30 @@ try{
   for(const width of [375,768,1440]){
    await page.setViewportSize({width,height:1000});await page.evaluate(()=>window.scrollTo(0,0));
    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   if(slug.startsWith('type-')){
+    const scene=page.locator('main [data-component-demo-panel] iframe').contentFrame().locator('.stage');
+    const scroller=scene.locator('.scrub');
+    const progress=()=>scene.evaluate(el=>{
+     const clock=el.getRootNode().getAnimations()[0];
+     return clock.currentTime/clock.effect.getTiming().duration;
+    });
+    await scroller.press('Home');
+    await expect.poll(progress).toBe(0);
+    await scroller.hover();await page.mouse.wheel(0,180);
+    await expect.poll(progress).toBeGreaterThan(.05);
+    await expect(scene).toHaveAttribute('data-state','idle');
+    const held=await progress();await page.waitForTimeout(220);
+    assert.equal(await progress(),held,'stays at the selected pose');
+    await page.mouse.wheel(0,-90);
+    await expect.poll(progress).toBeLessThan(held);
+    await expect(scene).toHaveAttribute('data-state','idle');
+   }
+   if(slug.startsWith('entrance-')){
+    const scene=page.locator('main [data-component-demo-panel] iframe').contentFrame().locator('.stage');
+    await scene.locator('button.replay').press('Space');
+    await expect(scene).toHaveAttribute('data-state','playing');
+    await expect.poll(()=>scene.evaluate(el=>el.getRootNode().getAnimations()[0].currentTime)).toBeGreaterThan(550);
+   }
    if(slug==='spider-music-player')await page.waitForTimeout(300);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await page.screenshot({path:path.join(out,`${slug}-${width}.png`)});
@@ -153,6 +196,31 @@ try{
  await page.mouse.move(300,20);
  await card.hover();
  await expect(page.locator('[data-preview-state="playing"]')).toHaveCount(1);
+ if(filters.length && slugs[0].startsWith('type-')){
+  const stage=card.frameLocator('iframe').locator('.stage');
+  await expect(stage).toHaveAttribute('data-state','idle');
+  const clock=()=>stage.evaluate(el=>el.getRootNode().getAnimations()[0].currentTime);
+  await page.waitForTimeout(360);
+  assert.equal(await clock(),0,'hover does not autoplay a scroll study');
+  await page.mouse.wheel(0,240);
+  await expect.poll(clock).toBeGreaterThan(100);
+  await page.mouse.wheel(0,-240);
+  await expect.poll(clock).toBe(0);
+ }
+ if(filters.length && slugs[0].startsWith('entrance-')){
+  const stage=card.frameLocator('iframe').locator('.stage');
+  const samples=await stage.evaluate(async el=>{
+   const clock=el.getRootNode().getAnimations()[0];
+   const timeline=[clock.currentTime], start=performance.now();
+   while(performance.now()-start<480){
+    await new Promise(requestAnimationFrame);
+    timeline.push(clock.currentTime);
+   }
+   return timeline;
+  });
+  assert(samples.at(-1)>samples[0],'card plays on hover');
+  assert(samples.every((v,i)=>i===0||v>=samples[i-1]),'the cover handoff must never rewind a playing entrance');
+ }
  await page.mouse.move(300,20);await expect(page.locator('[data-preview-state="playing"]')).toHaveCount(0);
  if(slugs.includes('ink-spread-carousel'))await verifyInkSpreadPreviews(page,base,out);
  if(slugs.includes('ascii-sharks'))await verifyAsciiSharksPreviews(page,base,out);

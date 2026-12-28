@@ -46,8 +46,8 @@ const pieces: PieceSpec[] = [
     route: [[42,-63],[49,-42],[37,-7],[7,11],[-4,2]] },
 ];
 
-function Piece({ piece, progress, mouseX, mouseY, playing }: {
-  piece: PieceSpec; progress: MotionValue<number>; mouseX: MotionValue<number>; mouseY: MotionValue<number>; playing: boolean;
+function Piece({ piece, progress, mouseX, mouseY, reduced }: {
+  piece: PieceSpec; progress: MotionValue<number>; mouseX: MotionValue<number>; mouseY: MotionValue<number>; reduced: boolean;
 }) {
   const { t } = useLanguage();
   const { photo, slug, icon: Icon, label, start, end, angle, route, depth } = piece;
@@ -57,11 +57,26 @@ function Piece({ piece, progress, mouseX, mouseY, playing }: {
   const x = useTransform(() => `calc(${dx.get()}vw + ${mouseX.get() * depth}px)`);
   const y = useTransform(() => `calc(${dy.get()}svh + ${mouseY.get() * depth}px)`);
   const rotate = useTransform(progress, [start, (start + end) / 2, end], [-angle * 2, angle * 1.8, angle]);
-  const opacity = useTransform(progress, [start, start + .065], [0, 1]);
+  // A native view timeline interpolates back to the underlying opacity after
+  // its last keyframe. Hold both ends explicitly throughout the sticky scene.
+  const opacity = useTransform(progress, [0, start, start + .065, 1], [0, 0, 1, 1]);
+  const interactiveAt = Math.min(end, .69);
+  const [interactive, setInteractive] = useState(() => progress.get() >= interactiveAt);
+  const [landed, setLanded] = useState(() => progress.get() >= end);
+  useMotionValueEvent(progress, "change", value => {
+    // A small hysteresis avoids dropping a link as the wheel settles at its stop.
+    const ready = value >= interactiveAt - (interactive ? .01 : 0);
+    if (!label && ready !== interactive) setInteractive(ready);
+    if (piece.autoplay && (value >= end) !== landed) setLanded(value >= end);
+  });
   return (
     <motion.div className={label ? "story-label" : slug ? "story-preview" : "story-image"} data-demo={slug}
+      inert={!label && !reduced && !interactive}
       style={{ left: piece.x + "%", top: piece.y + "%", width: piece.w + "%", x, y, rotate, opacity }}>
-      {slug ? <LiveExample slug={slug} play={playing && piece.autoplay ? true : undefined} /> : photo ? (
+      {slug ? (
+        <LiveExample slug={slug} play={landed && !reduced && piece.autoplay ? true : undefined}
+          posterSizes="auto, (max-width: 639px) 64vw, 38vw" />
+      ) : photo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img {...optimizedImage(photo, "22vw")} alt="" loading="lazy" />
       ) : Icon && label && <><Icon size={18} /><span>{t(label)}</span></>}
@@ -72,21 +87,22 @@ function Piece({ piece, progress, mouseX, mouseY, playing }: {
 export function ScrollStory() {
   const ref = useRef<HTMLElement>(null);
   const { t } = useLanguage();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  // The page already smooths wheel input. Only pointer parallax needs a spring.
+  const { scrollYProgress: progress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const reduced = useReducedMotion();
-  const progress = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: .0001 });
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const mouseX = useSpring(pointerX, { stiffness: 72, damping: 18 });
   const mouseY = useSpring(pointerY, { stiffness: 72, damping: 18 });
-  const [interactive, setInteractive] = useState(false);
-  useMotionValueEvent(progress, "change", value => {
-    if (interactive !== (value > .69)) setInteractive(value > .69);
-  });
   const lift = useTransform(progress, [0, .18, .36, .84, 1], ["-20svh", "-20svh", "0svh", "0svh", "-4svh"]);
   const scale = useTransform(progress, [0, .18, .28, .42, .5], [.065, .065, .31, .93, 1]);
-  const first = useTransform(progress, [0, .11, 1], ["0% 100%", "100% 100%", "100% 100%"]);
-  const second = useTransform(progress, [0, .09, .18, 1], ["0% 100%", "0% 100%", "100% 100%", "100% 100%"]);
+  // Clip a second, already painted copy instead of repainting a gradient
+  // through the glyphs on every scroll frame.
+  const hidden = "inset(0 100% 0 0)", shown = "inset(0 0% 0 0)";
+  const first = useTransform(progress, [0, .11, 1], [hidden, shown, shown]);
+  const second = useTransform(progress, [0, .09, .18, 1], [hidden, hidden, shown, shown]);
+  const opening = t("Good interfaces begin with a click");
+  const closing = t("you just can't resist.");
   const opacity = useTransform(progress, [0, .18, .235, 1], [1, 1, 0, 0]);
   const morph = useTransform(progress, [.2, .43], [0, 1]);
   return (
@@ -97,12 +113,12 @@ export function ScrollStory() {
         pointerY.set(event.clientY / window.innerHeight * 2 - 1);
       }} onPointerLeave={() => { pointerX.set(0); pointerY.set(0); }}>
         <motion.p style={{ opacity }}>
-          <motion.span style={{ backgroundSize: first }}>{t("Good interfaces begin with a click")}</motion.span>
-          <motion.span style={{ backgroundSize: second }}>{t("you just can't resist.")}</motion.span>
+          <span>{opening}<motion.span aria-hidden style={{ clipPath: first }}>{opening}</motion.span></span>
+          <span>{closing}<motion.span aria-hidden style={{ clipPath: second }}>{closing}</motion.span></span>
         </motion.p>
-        <div className="story-art" inert={!reduced && !interactive}>
+        <div className="story-art">
           {pieces.map(piece => <Piece key={piece.photo ?? piece.slug ?? piece.label} piece={piece} progress={progress}
-            mouseX={mouseX} mouseY={mouseY} playing={interactive} />)}
+            mouseX={mouseX} mouseY={mouseY} reduced={reduced} />)}
           <motion.div className="story-symbol" style={{ y: lift, scale }}>
             <MorphMark progress={morph} />
           </motion.div>

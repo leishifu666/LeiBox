@@ -12,11 +12,8 @@ export const COMPONENT_CATALOG: CatalogEntry[] = [
   ...COMPONENTS.map((entry): CatalogEntry => ({ ...entry, kind: "canvas" })),
 ];
 
-export const COMPONENT_CATALOG_GROUPS = COMPONENT_CATEGORIES.map(({ id, label }) => ({
-  id,
-  label,
-  entries: [
-    ...COMPONENT_CATALOG.filter(({ href }) => componentCategories(href).primary === id),
-    ...COMPONENT_CATALOG.filter(({ href }) => componentCategories(href).secondary === id),
-  ],
-})).filter(({ entries }) => entries.length > 0);
+export const COMPONENT_CATALOG_GROUPS = COMPONENT_CATEGORIES.map(({ id, label }) => {
+  const primary = COMPONENT_CATALOG.filter(({ href }) => componentCategories(href).primary === id);
+  const secondary = COMPONENT_CATALOG.filter(({ href }) => componentCategories(href).secondary === id);
+  return { id, label, primary, entries: [...primary, ...secondary] };
+}).filter(({ entries }) => entries.length > 0);

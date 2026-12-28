@@ -1,7 +1,6 @@
 "use client";
 
-import { gsap } from "gsap";
-import { ArrowUpRight, Box, MessageSquare, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
 import { CopyButton } from "@/components/docs/copy-button";
@@ -16,7 +15,9 @@ type Status = "idle" | "loading" | "success" | "error";
 type Delivery = "checking" | "ready" | "unconfigured" | "unavailable";
 type Fields = { name: string; email: string; topic: "message" | "submission"; message: string; url: string; website: string };
 type FieldErrors = Partial<Record<"message" | "email" | "url", string>>;
-const EMPTY_FIELDS: Fields = { name: "", email: "", topic: "message", message: "", url: "", website: "" };
+type Topic = Fields["topic"];
+const EMPTY_DRAFT = { message: "", url: "" };
+
 function errorCopy(status: number, error: unknown) {
   if (status === 503) return "Email is unavailable. Please use email instead.";
   if (status === 429) return "Too many messages. Try again later.";
@@ -36,12 +37,12 @@ export function ContactPanel() {
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const urlRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
-  const topicTrackRef = useRef<HTMLFieldSetElement>(null);
-  const topicIndicatorRef = useRef<HTMLSpanElement>(null);
-  const animateTopicRef = useRef(() => {});
   const closeRef = useRef(() => setContactOpen(false));
   const id = useId();
-  const [fields, setFields] = useState<Fields>(EMPTY_FIELDS);
+  const [identity, setIdentity] = useState({ name: "", email: "", website: "" });
+  const [topic, setTopic] = useState<Topic>("message");
+  const [drafts, setDrafts] = useState({ message: EMPTY_DRAFT, submission: EMPTY_DRAFT });
+  const fields: Fields = { ...identity, topic, ...drafts[topic] };
   const [status, setStatus] = useState<Status>("idle");
   const [delivery, setDelivery] = useState<Delivery>("checking");
   const [error, setError] = useState("");
@@ -75,71 +76,36 @@ export function ContactPanel() {
     return () => { disposed = true; window.clearTimeout(timer); controller.abort(); };
   }, [open, delivery]);
 
-  useEffect(() => {
-    const track = topicTrackRef.current;
-    const indicator = topicIndicatorRef.current;
-    if (!open || !track || !indicator) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const context = gsap.context(() => {}, track);
-    let timeline: gsap.core.Timeline | undefined;
-
-    const position = (animate: boolean) => {
-      const label = track.querySelector<HTMLInputElement>("input:checked")?.parentElement;
-      if (!label) return;
-      const x = label.offsetLeft - indicator.offsetLeft;
-      const width = label.offsetWidth;
-      timeline?.kill();
-      context.add(() => {
-        if (!animate || motion.matches) {
-          gsap.set(indicator, { x, width, scaleX: 1, scaleY: 1 });
-          return;
-        }
-        // 保留中途的位移和形变，反向点击时直接接续当前画面。
-        timeline = gsap.timeline()
-          .to(indicator, { scaleY: 0.85, scaleX: 0.95, duration: 0.15, ease: "power1.out" })
-          .to(indicator, { x, width, duration: 0.25, ease: "power2.inOut" }, 0)
-          .to(indicator, { scaleY: 1, scaleX: 1, duration: 0.22, ease: "back.out(1.5)" }, 0.15);
-      });
-    };
-    const settle = () => position(false);
-    position(false);
-    animateTopicRef.current = () => position(true);
-    const resize = new ResizeObserver(settle);
-    resize.observe(track);
-    motion.addEventListener("change", settle);
-
-    return () => {
-      animateTopicRef.current = () => {};
-      resize.disconnect();
-      motion.removeEventListener("change", settle);
-      timeline?.kill();
-      context.revert();
-    };
-  }, [open]);
-
-  useEffect(() => {
-    animateTopicRef.current();
-  }, [fields.topic]);
-
-  const update = <K extends keyof Fields>(key: K, value: Fields[K]) => {
-    setFields((current) => ({ ...current, [key]: value }));
+  function update(key: Exclude<keyof Fields, "topic">, value: string) {
+    if (key === "url" || key === "message") {
+      setDrafts(current => ({ ...current, [topic]: { ...current[topic], [key]: value } }));
+    } else {
+      setIdentity(current => ({ ...current, [key]: value }));
+    }
     setFieldErrors((current) => {
       const next = { ...current };
       if (key === "message") delete next.message;
       if (key === "email") delete next.email;
-      if (key === "url" || key === "topic") delete next.url;
+      if (key === "url") delete next.url;
       return next;
     });
     if (status === "error" || status === "success") { setStatus("idle"); setError(""); }
-  };
+  }
 
-  // A direct submission entry selects the right tab without discarding a draft.
+  function chooseTopic(next: Topic) {
+    setTopic(next);
+    setFieldErrors({});
+    setStatus("idle");
+    setError("");
+  }
+
+  // Shared identity, separate drafts. A footer submission must never include a private message.
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
-    if (open && !busy && status !== "success") {
-      const topic = getContactTrigger()?.dataset.contactTopic === "submission" ? "submission" : "message";
-      if (topic !== fields.topic) update("topic", topic);
+    if (open && !busy) {
+      const next = getContactTrigger()?.dataset.contactTopic === "submission" ? "submission" : "message";
+      if (topic !== next) chooseTopic(next);
     }
   }
 
@@ -165,7 +131,7 @@ export function ContactPanel() {
       if (submission && next.url) urlRef.current?.focus();
       else if (next.message) messageRef.current?.focus();
       else if (next.url) urlRef.current?.focus();
-      else emailRef.current?.focus();
+      else if (next.email) emailRef.current?.focus();
       return;
     }
     setStatus("loading");
@@ -198,7 +164,7 @@ export function ContactPanel() {
     <div className={styles.field}>
       <label htmlFor={`${id}-url`}>
         <span>{t(submission ? "Link to the demo or source" : "Reference link")}</span>
-        {fields.topic === "message" ? <span className={styles.optional}>{t("Optional")}</span> : null}
+        {!submission ? <span className={styles.optional}>{t("Optional")}</span> : null}
       </label>
       <input ref={urlRef} id={`${id}-url`} name="url" type="url" inputMode="url" required={submission} placeholder="https://" maxLength={2048} value={fields.url} disabled={busy} onChange={(event) => update("url", event.target.value)} aria-invalid={fieldErrors.url ? true : undefined} aria-describedby={fieldErrors.url ? `${id}-url-error` : undefined} />
       {fieldErrors.url ? <p id={`${id}-url-error`} role="alert" className="text-xs leading-5 text-destructive">{t(fieldErrors.url)}</p> : null}
@@ -219,22 +185,21 @@ export function ContactPanel() {
       <h2 ref={titleRef} id={id + "-title"} tabIndex={-1} className="sr-only">{t("Contact and submissions")}</h2>
       <form onSubmit={submit} noValidate className={styles.form}>
         <div className={styles.header}>
-          <fieldset ref={topicTrackRef}>
+          <fieldset>
             <legend className="sr-only">{t("Message type")}</legend>
-            <span ref={topicIndicatorRef} className={styles.indicator} aria-hidden />
-            {([["message", "Message", MessageSquare], ["submission", "Recommend", Box]] as const).map(([value, label, Icon]) => (
+            {([["message", "Message"], ["submission", "Submit a component"]] as const).map(([value, label]) => (
               <label key={value}>
-                <input type="radio" name="topic" value={value} checked={fields.topic === value} disabled={busy}
-                  onChange={() => update("topic", value)} className="sr-only" />
-                <span><Icon aria-hidden size={17} strokeWidth={1.75} />{t(label)}</span>
+                <input type="radio" name="topic" value={value} checked={topic === value} disabled={busy}
+                  onChange={() => chooseTopic(value)} className="sr-only" />
+                <span>{t(label)}</span>
               </label>
             ))}
           </fieldset>
-          <button type="button" onClick={() => closeRef.current()} aria-label={t("Close contact form")} className={styles.close}>
+          <button type="button" onClick={() => closeRef.current()} aria-label={t("Close contact form")} className="panel-close">
             <X aria-hidden size={18} strokeWidth={1.75} />
           </button>
         </div>
-        <div className={styles.body}>
+        <div className={`${styles.body} scrollbar-none`}>
           {submission && linkField}
           <div className={styles.field}>
             <label htmlFor={`${id}-message`}>{t(submission ? "Recommendation" : "Your message")}</label>
@@ -270,7 +235,7 @@ export function ContactPanel() {
                 <span>{RECIPIENT}</span>
                 <CopyButton text={RECIPIENT} className="shrink-0 px-1.5" />
               </div>
-              <a className={styles.compose} href={mailto}>{t("Open email")}<ArrowUpRight aria-hidden size={16} /></a>
+              <a className={styles.compose} href={mailto}>{t("Open email")}</a>
             </>
           ) : (
             <>

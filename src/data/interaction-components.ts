@@ -1,4 +1,9 @@
 import { navigationEntries } from "./navigation-ideas.ts";
+import { gardenEntries } from "./composer-gardens.ts";
+import { typeEntries } from "./type-motion.ts";
+import { typePrompt } from "./type-prompts.mjs";
+import { entranceEntries } from "./entrances.ts";
+import { entrancePrompt } from "./entrance-prompts.mjs";
 import { LIQUID_GLASS_ENTRIES } from "./liquid-glass.ts";
 import { GLASS_BADGE_UPGRADE_ENTRY } from "./glass-badge-upgrade.ts";
 import { GLASS_NAVIGATION_PROMPT } from "./liquid-glass-navigation.mjs";
@@ -100,6 +105,9 @@ export interface MotionEntry {
 }
 
 export const INTERACTION_COMPONENTS: MotionEntry[] = [
+  ...gardenEntries,
+  ...typeEntries.map(entry => ({ ...entry, prompt: typePrompt(entry.slug) })),
+  ...entranceEntries.map(entry => ({ ...entry, prompt: entrancePrompt(entry.slug) })),
   ...menuCatEntries,
   ...LIQUID_GLASS_ENTRIES,
   ...navigationEntries,
@@ -607,15 +615,15 @@ export const INTERACTION_COMPONENTS: MotionEntry[] = [
   },
   {
     slug: "brand-poster-cards", href: "/docs/animations/brand-poster-cards", name: "Brand Poster Cards", category: "Brand layout",
-    description: "Three portrait posters pair a small corner symbol, a centered brand wordmark, and a shared introduction. The photographs gently zoom while the branding stays fixed.",
-    keywords: "品牌 海报 三联 卡片 人像 图片 肖像 字标 标志 排版 LeiBox brand poster cards portrait triptych logo identity photography",
+    description: "Three LeiBox posters pair glass, a galloping horse and rippling water with bilingual titles for Form, Motion and Echo.",
+    keywords: "品牌 海报 三联 卡片 玻璃 雪山 奔马 花 涟漪 双语 字标 排版 构成 动势 回响 LeiBox brand poster cards triptych form motion echo editorial typography",
     preview: "/assets/components/brand-poster-cards.png", sourceFile: "品牌海报三联卡片.html", canvasWidth: 1200, canvasHeight: 675,
-    instructions: "Hover or focus a portrait for a gentle photo zoom. Tap, Enter or Space pins it; Escape clears it. Copy the component to replace the three photos, wordmark, corner symbol, and description.",
-    prompt: BRAND_POSTER_CARDS_PROMPT, recreatedHtml: true,
-    referenceAuthor: "User-provided screenshot; author unknown",
-    referenceNotes: "Measured the user-provided 3840×2160 static Ninja presentation: three approximately 728×1226 panels at x640/1558/2475, left-top symbols, centered white lockups and repeated bottom copy. Replaced all portraits with the user's three 816×1456 images and reused the exact existing LeiBox SVG wordmark and symbol. Shared English copy is the current site's approved brand introduction, retaining the reference's English language. The user confirmed no original author or URL is available. Photo zoom, keyboard, touch and image replacement are local adaptations, not observed original motion.",
-    referenceLicense: "Original layout designer/license unknown. User supplied the replacement portraits and requested reuse of the site's own LeiBox brand assets; no original Ninja images, logo or copy are redistributed.",
-    codeSource: "Independent DOM/CSS/GSAP reconstruction of a user-provided screenshot, with user-provided portrait assets and existing LeiBox brand vectors.",
+    instructions: "Hover or focus to zoom. Click, tap, Enter or Space to pin a poster. Use the arrow keys to switch, or Escape to clear. Swipe on small screens.",
+    prompt: BRAND_POSTER_CARDS_PROMPT, recreatedHtml: true, original: true,
+    referenceAuthor: "LeiBox",
+    referenceNotes: "Original LeiBox series. A glass cube, a galloping horse and a translucent flower illustrate Form, Motion and Echo.",
+    referenceLicense: "AI-generated artwork for this series. The LeiBox wordmark belongs to its owner. Bodoni Moda and Noto Serif SC subsets are supplied under the SIL Open Font License 1.1.",
+    codeSource: "LeiBox HTML, CSS, and GSAP. The editable headings, native buttons, and line motifs are separate from the three embedded images.",
   },
   {
     slug: "dot-matrix-trio", href: "/docs/animations/dot-matrix-trio", name: "Dot Matrix Ripple and Spiral", category: "Dot animation",

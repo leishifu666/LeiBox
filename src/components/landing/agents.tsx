@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { T, useLanguage } from "@/components/common/language-provider";
 import { HeroInstallCommand } from "./hero-install-command";
+import { SoftArrow } from "./soft-arrow";
 import { Reveal } from "./reveal";
 
 const tools = [
@@ -15,7 +15,7 @@ const tools = [
 ];
 
 export function Agents() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   return (
     <section aria-labelledby="agents-heading" className="landing-section agents">
       <Reveal className="section-center">
@@ -33,8 +33,9 @@ export function Agents() {
         </Link>
         <div className="skill-install">
           <HeroInstallCommand />
-          <Link href="/docs/mcp#install-skill" prefetch={false} className="section-link">
-            <T>AI integration</T><ArrowRight aria-hidden size={16} />
+          <Link href="/docs/mcp#install-skill" prefetch={false} className="primary-action">
+            <span data-language-label>{locale === "zh" ? "接入指南" : "Setup guide"}</span>
+            <SoftArrow />
           </Link>
         </div>
       </Reveal>

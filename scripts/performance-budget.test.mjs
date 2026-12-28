@@ -126,11 +126,17 @@ test('website delivery budgets include scripts and fonts, not just the small HTM
  assert.deepEqual(await fs.readFile(path.join(root,'out',manifest.chineseFontStylesheet)),await fs.readFile(path.join(root,'public/fonts/han-sans.css')),'The optional Han Sans CSS must match its versioned copy');
 });
 
-test('the homepage points to the demo bundle without embedding it in its route data',async()=>{
- const react=index.motion['glass-folder'].find(pack=>pack.framework==='react');
+test('the homepage uses the two tour prompts without embedding their source bundles',async()=>{
  const route=await read('out/__next.__PAGE__.txt');
- assert(route.includes(react.bundleUrl));
  assert(Buffer.byteLength(route)<45_000,'The initial route must not embed the full demo source');
+ for(const slug of ['deadwax-vinyl-shelf','country-menu']){
+  const example=index.motion[slug][0];
+  const prompt=JSON.parse(await read('public'+example.promptUrl)).source;
+  const bundle=JSON.parse(await read('public'+example.bundleUrl)).source;
+  assert(route.includes(slug)&&route.includes(example.files[0].fileName),`Missing homepage example: ${slug}`);
+  assert(route.includes(prompt)||route.includes(JSON.stringify(prompt)),`Homepage prompt differs from docs: ${slug}`);
+  assert(!route.includes(bundle)&&!route.includes(JSON.stringify(bundle)),`Embedded source bundle: ${slug}`);
+ }
 });
 
 test('the guided homepage preview shares the downloadable native engine',async()=>{

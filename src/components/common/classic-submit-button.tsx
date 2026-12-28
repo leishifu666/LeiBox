@@ -18,7 +18,7 @@ export function animateClassicSubmission(root: HTMLButtonElement, state: Submiss
   const error = root.querySelector<SVGSVGElement>("[data-submit-error]")!;
   const waiting = state === "loading" || state === "checking";
   const result = state === "success" ? success : state === "error" ? error : null;
-  const width = parseFloat(getComputedStyle(root).getPropertyValue("--submit-width")) || 104;
+  const width = getComputedStyle(root).getPropertyValue("--submit-width").trim() || "104px";
   gsap.set(root, { width });
 
   if (reduced) {

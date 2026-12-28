@@ -198,7 +198,7 @@ export default async function FrostPage() {
       <ComponentDoc
         title="Frost"
         description={DESCRIPTION}
-        variants={[]} installation={<OriginalEffectSource slug="frost" />} code={<OriginalEffectSource slug="frost" code />}
+        variants={[]} code={<OriginalEffectSource slug="frost" />}
         installItem="frost"
         tags={["html-in-canvas"]}
         apiReference={API_REFERENCE}

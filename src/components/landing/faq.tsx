@@ -2,10 +2,11 @@
 
 import { T } from "@/components/common/language-provider";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Plus } from "lucide-react";
 
 import { Reveal } from "@/components/landing/reveal";
+import { useFooterLayout } from "./use-footer-layout";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
@@ -43,15 +44,15 @@ function FaqItem({
 }: {
   item: (typeof ITEMS)[number];
   open: boolean;
-  onToggle: () => void;
+  onToggle: (button: HTMLButtonElement) => void;
 }) {
   return (
     <div className="border-b border-border">
       <button
         type="button"
         aria-expanded={open}
-        onClick={onToggle}
-        className="flex w-full items-center justify-between gap-4 py-6 text-left font-medium aria-expanded:font-[550]"
+        onClick={event => onToggle(event.currentTarget)}
+        className="flex w-full items-center justify-between gap-4 py-6 text-left font-medium"
       >
         <span className="text-base sm:text-lg">
           <T>{item.question}</T>
@@ -60,7 +61,7 @@ function FaqItem({
           aria-hidden
           strokeWidth={2}
           className={cn(
-            "size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-out motion-reduce:transition-none",
+            "size-4 shrink-0 text-muted-foreground motion-reduce:transition-none",
             open && "rotate-45",
           )}
         />
@@ -68,18 +69,12 @@ function FaqItem({
       <div
         aria-hidden={!open}
         className={cn(
-          "grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none",
-          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+          "grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none",
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
-        style={{ transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)" }}
       >
         <div className="overflow-hidden">
-          <p
-            className={cn(
-              "max-w-2xl pb-5 text-[15px] leading-[1.78] text-muted-foreground transition-opacity duration-200",
-              open ? "opacity-100" : "opacity-0",
-            )}
-          >
+          <p className="max-w-2xl pb-6 text-[15px] leading-[1.7] text-muted-foreground">
             <T>{item.answer}</T>
           </p>
         </div>
@@ -88,8 +83,58 @@ function FaqItem({
   );
 }
 
-export function Faq() {
+export function QuestionList() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const anchor = useRef<{ button: HTMLButtonElement; top: number; answer: Element } | null>(null);
+
+  useLayoutEffect(() => {
+    const target = anchor.current;
+    anchor.current = null;
+    if (!target) return;
+    const { button, top, answer } = target;
+    // Only compensate for the preceding answer collapsing. Give control back
+    // immediately if the reader starts scrolling or selects another question.
+    const controller = new AbortController();
+    const stop = () => {
+      observer.disconnect();
+      controller.abort();
+    };
+    const align = () => {
+      const delta = button.getBoundingClientRect().top - top;
+      if (Math.abs(delta) >= .5) window.scrollBy({ top: delta, behavior: "instant" });
+      if (answer.getBoundingClientRect().height === 0) stop();
+    };
+    const observer = new ResizeObserver(align);
+    observer.observe(answer);
+    for (const event of ["wheel", "touchmove", "pointerdown", "keydown"]) {
+      window.addEventListener(event, stop, { passive: true, signal: controller.signal });
+    }
+    align();
+    return stop;
+  }, [openIndex]);
+
+  return (
+    <div className="question-list">
+      {ITEMS.map((item, index) => (
+        <FaqItem
+          key={item.question}
+          item={item}
+          open={openIndex === index}
+          onToggle={button => {
+            if (openIndex !== null && openIndex < index) {
+              const answer = button.closest(".question-list")?.querySelector('[aria-hidden="false"]');
+              if (answer) anchor.current = { button, answer, top: button.getBoundingClientRect().top };
+            }
+            setOpenIndex(openIndex === index ? null : index);
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+export function Faq() {
+  if (useFooterLayout() === "02") return null;
 
   return (
     <section
@@ -99,23 +144,12 @@ export function Faq() {
       <div className="flow-width">
         <div className="question-grid">
           <Reveal>
-            <h2 id="faq-heading" className="landing-heading"><T>
+            <h2 id="faq-heading" className="landing-heading" tabIndex={-1}><T>
               FAQ
             </T></h2>
           </Reveal>
           <Reveal delay={220}>
-            <div className="question-list">
-              {ITEMS.map((item, index) => (
-                <FaqItem
-                  key={item.question}
-                  item={item}
-                  open={openIndex === index}
-                  onToggle={() =>
-                    setOpenIndex(openIndex === index ? null : index)
-                  }
-                />
-              ))}
-            </div>
+            <QuestionList />
           </Reveal>
         </div>
       </div>

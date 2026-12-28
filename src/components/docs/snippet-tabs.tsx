@@ -58,9 +58,9 @@ export function SnippetTabs({
         </div>
         {active.html || active.fileName ? (
           <>
-            {active.fileName ? (
+            {active.fileName && active.fileName !== active.label ? (
               <div className="flex items-center justify-between border-b border-border/40 px-4 py-2">
-                <span className="text-[12px] text-muted-foreground">
+                <span className="text-[12px] break-all text-muted-foreground">
                   {active.fileName}
                 </span>
               </div>

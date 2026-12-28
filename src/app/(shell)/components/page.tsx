@@ -1,4 +1,3 @@
-import { T } from "@/components/common/language-provider";
 import type { Metadata } from "next";
 
 import { ComponentCatalogView } from "@/components/docs/component-catalog-view";
@@ -6,9 +5,16 @@ import { Footer } from "@/components/landing/footer";
 import { INTERACTION_COMPONENTS } from "@/data/interaction-components";
 import { motionDocLayout } from "@/lib/motion-doc-layout";
 
-const motionLayouts = Object.fromEntries(INTERACTION_COMPONENTS
-  .filter(entry => entry.href.startsWith("/docs/animations/"))
-  .map(entry => [entry.slug, JSON.stringify(motionDocLayout(entry))]));
+// The garden, text and navigation families each share a preview layout.
+const groups = new Map<string, string[]>();
+for (const entry of INTERACTION_COMPONENTS) {
+  if (!entry.href.startsWith("/docs/animations/")) continue;
+  const layout = JSON.stringify(motionDocLayout(entry));
+  const slugs = groups.get(layout) ?? [];
+  slugs.push(entry.slug);
+  groups.set(layout, slugs);
+}
+const motionLayouts = Array.from(groups);
 
 export const metadata: Metadata = {
   title: "Components",
@@ -19,16 +25,10 @@ export const metadata: Metadata = {
 
 export default function ComponentsPage() {
   return (
-    <article className="page-enter mx-auto w-full max-w-5xl">
-      <h1 id="components-title" className="text-3xl font-semibold tracking-[-0.02em]"><T>Components</T></h1>
-      <p className="mt-3 max-w-xl text-base leading-7 text-balance text-muted-foreground"><T>
-        Creative components you can drop into any project. Browse the collection
-        and make them yours. More on the way.
-      </T></p>
-
+    <article className="page-enter component-catalog">
       <ComponentCatalogView motionLayouts={motionLayouts} />
 
-      <div className="mt-24">
+      <div className="mt-12 lg:mt-16">
         <Footer variant="docs" />
       </div>
     </article>

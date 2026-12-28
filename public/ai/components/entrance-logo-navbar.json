@@ -1,0 +1,170 @@
+{
+  "slug": "entrance-logo-navbar",
+  "name": {
+    "en": "Logo into Navbar",
+    "zh": "标志移入导航"
+  },
+  "description": {
+    "en": "A line traces the logo, then the mark moves into the header as the image drops.",
+    "zh": "线条描出标志，主图向下展开，标志缩入导航栏。"
+  },
+  "keywords": "标志移入导航 入场动画 开场 预加载 preloader entrance 路径 描边 品牌 导航 logo stroke koppkev",
+  "docsPath": "/docs/animations/entrance-logo-navbar",
+  "detailPath": "/ai/components/entrance-logo-navbar.json",
+  "markdownPath": "/ai/components/entrance-logo-navbar.md",
+  "previewPath": "/assets/components/entrance-logo-navbar.webp",
+  "discovery": {
+    "category": "layout",
+    "useCases": [
+      "标志移入导航",
+      "线条描出标志，主图向下展开，标志缩入导航栏。",
+      "A line traces the logo, then the mark moves into the header as the image drops."
+    ],
+    "searchTerms": [
+      "Logo into Navbar",
+      "标志移入导航",
+      "入场动画",
+      "开场",
+      "预加载",
+      "preloader",
+      "entrance",
+      "路径",
+      "描边",
+      "品牌",
+      "导航",
+      "logo",
+      "stroke",
+      "koppkev",
+      "页面入场",
+      "首屏加载",
+      "page intro"
+    ],
+    "visualTags": [
+      "preloader",
+      "entrance",
+      "logo-navbar"
+    ],
+    "interactions": [
+      "autoplay",
+      "replay",
+      "keyboard",
+      "touch"
+    ],
+    "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+    "designReference": "https://x.com/koppkev/status/2136816805565870579/video/7",
+    "designAuthor": "@koppkev",
+    "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/entrance-logo-navbar/react.json",
+      "component": "EntranceLogoNavbar",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { EntranceLogoNavbar } from \"./EntranceLogoNavbar\";\n\nexport default function App() {\n  return <EntranceLogoNavbar />;\n}",
+      "files": [
+        "EntranceLogoNavbar.tsx",
+        "EntranceLogoNavbarEngine.js",
+        "motion-runtime.ts",
+        "EntranceLogoNavbarEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/entrance-logo-navbar/vue.json",
+      "component": "EntranceLogoNavbar",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport EntranceLogoNavbar from \"./EntranceLogoNavbar.vue\";\n</script>\n<template><EntranceLogoNavbar /></template>",
+      "files": [
+        "EntranceLogoNavbar.vue",
+        "EntranceLogoNavbarEngine.js",
+        "motion-runtime.ts",
+        "EntranceLogoNavbarEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/entrance-logo-navbar/svelte.json",
+      "component": "EntranceLogoNavbar",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport EntranceLogoNavbar from \"./EntranceLogoNavbar.svelte\";\n</script>\n<EntranceLogoNavbar />",
+      "files": [
+        "EntranceLogoNavbar.svelte",
+        "EntranceLogoNavbarEngine.js",
+        "motion-runtime.ts",
+        "EntranceLogoNavbarEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/entrance-logo-navbar/solid.json",
+      "component": "EntranceLogoNavbar",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { EntranceLogoNavbar } from \"./EntranceLogoNavbar.solid\";\n\nexport default function App() {\n  return <EntranceLogoNavbar />;\n}",
+      "files": [
+        "EntranceLogoNavbar.solid.tsx",
+        "EntranceLogoNavbarEngine.js",
+        "motion-runtime.ts",
+        "EntranceLogoNavbarEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/entrance-logo-navbar/preact.json",
+      "component": "EntranceLogoNavbar",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { EntranceLogoNavbar } from \"./EntranceLogoNavbar.preact\";\n\nexport default function App() {\n  return <EntranceLogoNavbar />;\n}",
+      "files": [
+        "EntranceLogoNavbar.preact.tsx",
+        "EntranceLogoNavbarEngine.js",
+        "motion-runtime.ts",
+        "EntranceLogoNavbarEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/entrance-logo-navbar/vanilla.json",
+      "component": "EntranceLogoNavbar",
+      "dependencies": [],
+      "usage": "import { mount } from \"./EntranceLogoNavbar\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "EntranceLogoNavbar.ts",
+        "EntranceLogoNavbarEngine.js",
+        "motion-runtime.ts",
+        "EntranceLogoNavbarEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Click or tap the scene to replay. With the scene focused, press Enter or Space.",
+    "zh": "点击画面重播。聚焦画面后，按回车或空格也能重播。"
+  }
+}

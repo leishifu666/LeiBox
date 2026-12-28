@@ -68,7 +68,7 @@ export function CopyButton({
         aria-disabled={copying || undefined}
         onClick={copy}
         className={cn(
-          "inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[13px] text-muted-foreground transition-[color,transform] duration-150 ease-out hover:text-foreground active:scale-95 aria-disabled:cursor-progress motion-reduce:transition-none",
+          "inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[13px] text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground active:bg-[var(--tile-hover)] aria-disabled:cursor-progress motion-reduce:transition-none",
           className,
         )}
       >

@@ -199,7 +199,7 @@ export default async function ParticleObjectPage() {
       <ComponentDoc
         title="Particle Object"
         description={DESCRIPTION}
-        variants={[]} installation={<OriginalEffectSource slug="particle-object" />} code={<OriginalEffectSource slug="particle-object" code />}
+        variants={[]} code={<OriginalEffectSource slug="particle-object" />}
         installItem="particle-object"
         tags={["webgl", "three.js", "3D"]}
         apiReference={API_REFERENCE}

@@ -16,9 +16,9 @@ export default async function OtpVerificationPage() {
     <ComponentDoc {...doc} title="OTP Input Verification" installItem="otp-verification"
       description="A six-digit code unfolds from a pill, contracts to verify, and responds with an error shake or a green confirmation."
       tags={["Panel morphing", "6 frameworks", "TypeScript", "GSAP"]}
-      beforeInstall={<section className="mt-8" aria-label="Demo">
-        <h2 className="text-lg font-semibold tracking-[-0.01em]"><T>Demo</T></h2>
-        <p className="mt-2 text-[13px] text-muted-foreground"><T>Click Enter code and type 123456 to succeed. Any other six digits show the error animation. This is local demo validation.</T></p>
+      beforeInstall={<section className="component-preview-section" aria-label="Demo">
+        <h2 className="sr-only" id="demo"><T>Demo</T></h2>
+        <p className="text-[13px] text-muted-foreground"><T>Enter 123456 to succeed. Other six-digit codes trigger the error animation.</T></p>
         <div className="mt-3"><OtpVerificationDemo /></div>
       </section>}
       afterCode={<>{doc.afterCode}<p className="mt-3 text-[13px] leading-6 text-muted-foreground"><T>This is local demo validation. Replace it with your own server-side verification before using it for authentication.</T></p><p className="mt-3 text-xs text-muted-foreground"><a href="https://x.com/sucodeee" target="_blank" rel="noreferrer" className="rounded py-1 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"><T>Author</T> · sucodee</a></p></>}

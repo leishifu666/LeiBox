@@ -96,7 +96,7 @@ function ComponentEntryPreview({ opening, retry }: { opening: Opening; retry: ()
 
   return (
     <article data-component-entry-preview className="mx-auto w-full max-w-3xl">
-      <ComponentDocHeader title={opening.title} description={opening.description} tags={layout?.tags} actions={layout && (
+      <ComponentDocHeader slug={opening.href.split("/").at(-1)!} title={opening.title} description={opening.description} tags={layout?.tags} actions={layout && (
         <div className="relative shrink-0">
           <span aria-hidden className="invisible inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px]">
             <T>Copy for AI</T><ChevronDown className="size-3.5" />
@@ -105,7 +105,7 @@ function ComponentEntryPreview({ opening, retry }: { opening: Opening; retry: ()
         </div>
       )} />
       {layout ? (
-        <MotionDemoSection instructions={layout.instructions}>
+        <MotionDemoSection>
           <MotionDemoFrame width={layout.width} height={layout.height} responsive={layout.responsive}>{cover}</MotionDemoFrame>
         </MotionDemoSection>
       ) : (
@@ -235,6 +235,35 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
   const [returnVisit, setReturnVisit] = useState(0);
   const context = useRef<gsap.Context | null>(null);
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastPath = useRef(pathname);
+  const lastScrollY = useRef(0);
+
+  useLayoutEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    const home = document.querySelector<HTMLElement>("main.landing-main");
+    if (home && isHomeRoute(pathname)) home.dataset.homeReturning = "true";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // History traversals can commit without a native transition. Keep the same entrance.
+    const transition = (document as Document & { activeViewTransition?: ViewTransition }).activeViewTransition;
+    const card = pending.current || openingRef.current || restore.current;
+    if (card && !transition) return;
+    const root = document.documentElement;
+    root.dataset.pageMotion = card ? "card" : transition ? "native" : "enter";
+    const clear = () => {
+      delete root.dataset.pageMotion;
+      root.style.removeProperty("--page-scroll-delta");
+    };
+    if (transition) {
+      // The old snapshot is anchored to the new page after Next resets its scroll.
+      if (!card) root.style.setProperty("--page-scroll-delta", `${window.scrollY - lastScrollY.current}px`);
+      // A rapid second navigation may have replaced this transition before it settles.
+      const finish = () => { if (lastPath.current === pathname) clear(); };
+      transition.finished.then(finish, finish);
+    }
+    return clear;
+  }, [pathname]);
 
   const finish = useCallback((focus = false) => {
     const completed = pending.current;
@@ -342,7 +371,13 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
       if (target?.closest("[data-motion-preview]")) return;
       const navigation = target?.closest<HTMLAnchorElement>("a[href]");
       const destination = navigation ? new URL(navigation.href) : null;
-      const collectionTarget = destination?.origin === location.origin && destination.pathname === collectionHref
+      // The detail toolbar returns to the exact filtered collection that opened it.
+      const savedVisit = window.history.state?.[collectionHistoryKey];
+      const back = navigation?.hasAttribute("data-back-to-catalog");
+      const source = openingRef.current ?? (savedVisit?.href === pathname ? savedVisit : previous.current);
+      const collectionTarget = back && source?.returnHref && (source.href === pathname || openingRef.current)
+        ? source.returnHref
+        : destination?.origin === location.origin && destination.pathname === collectionHref
         ? destination.pathname + destination.search
         : null;
       if (navigation?.target === "_blank" || navigation?.hasAttribute("download")) return;
@@ -355,7 +390,6 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
         }
         return;
       }
-      const savedVisit = window.history.state?.[collectionHistoryKey];
       const matchesVisit = savedVisit?.href === pathname && savedVisit.returnHref === collectionTarget;
       const matchesLegacyVisit = savedVisit === pathname && collectionTarget === collectionHref;
       if (matchesVisit || matchesLegacyVisit) {
@@ -469,6 +503,7 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
     };
     const stop = () => finish();
     const rememberPanel = () => {
+      lastScrollY.current = window.scrollY;
       if (pathname !== previous.current?.href || pending.current) return;
       const article = main.current?.querySelector<HTMLElement>("[data-component-document]");
       if (article && previous.current) {
@@ -615,11 +650,10 @@ export function ComponentEntryTransition({ children }: { children: ReactNode }) 
         if (panel) gsap.set(panel, { [panelFade]: 0 });
         const children = [...article.children];
         const description = returning ? null : children.find(node => node.tagName === "P");
-        const tags = description?.nextElementSibling?.tagName === "DIV" ? description.nextElementSibling : null;
         const demo = returning ? null : panel?.closest("section");
         const demoTitle = demo?.querySelector("h2");
         const demoDescription = demo?.querySelector("p");
-        const delayedText = [description, tags, demoTitle].filter((node): node is Element => Boolean(node));
+        const delayedText = [description, demoTitle].filter((node): node is Element => Boolean(node));
         if (!returning) gsap.set([heading, ...delayedText, ...(demoDescription ? [demoDescription] : [])], { autoAlpha: 0 });
         // The title travels separately from the card so it can reach the actual
         // document heading without scaling or clipping the surrounding page.

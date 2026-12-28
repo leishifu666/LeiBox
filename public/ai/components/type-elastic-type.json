@@ -1,0 +1,173 @@
+{
+  "slug": "type-elastic-type",
+  "name": {
+    "en": "Elastic Type",
+    "zh": "弹性文字重排"
+  },
+  "description": {
+    "en": "Words stretch and squeeze, changing rows as a five-line poster takes shape.",
+    "zh": "单词拉长、压扁、换行，最后排成五行海报。"
+  },
+  "keywords": "弹性文字重排 文字动效 文字动画 滚动驱动 scroll 排版 字体 文字 标题 text animation typography 海报 伸缩 弹性 挤压 kinetic stretch koppkev",
+  "docsPath": "/docs/animations/type-elastic-type",
+  "detailPath": "/ai/components/type-elastic-type.json",
+  "markdownPath": "/ai/components/type-elastic-type.md",
+  "previewPath": "/assets/components/type-elastic-type.webp",
+  "discovery": {
+    "category": "text",
+    "useCases": [
+      "弹性文字重排",
+      "单词拉长、压扁、换行，最后排成五行海报。",
+      "Words stretch and squeeze, changing rows as a five-line poster takes shape."
+    ],
+    "searchTerms": [
+      "Elastic Type",
+      "弹性文字重排",
+      "文字动效",
+      "文字动画",
+      "滚动驱动",
+      "scroll",
+      "排版",
+      "字体",
+      "文字",
+      "标题",
+      "text",
+      "animation",
+      "typography",
+      "海报",
+      "伸缩",
+      "弹性",
+      "挤压",
+      "kinetic",
+      "stretch",
+      "koppkev"
+    ],
+    "visualTags": [
+      "typography",
+      "kinetic type",
+      "elastic-type"
+    ],
+    "interactions": [
+      "scroll",
+      "wheel",
+      "keyboard",
+      "touch"
+    ],
+    "caveat": "更换文字后需核对字宽、换行及动画的对齐位置。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "LeiBox scroll-driven typography with reversible tracks and local media.",
+    "designReference": "https://x.com/koppkev/status/2137501830749749572/video/7",
+    "designAuthor": "@koppkev",
+    "license": "Original designs belong to their creators. No license to the original sites or recordings is implied. Replace LeiBox branding and media for your own use."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/type-elastic-type/react.json",
+      "component": "TypeElasticType",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { TypeElasticType } from \"./TypeElasticType\";\n\nexport default function App() {\n  return <TypeElasticType />;\n}",
+      "files": [
+        "TypeElasticType.tsx",
+        "TypeElasticTypeEngine.js",
+        "motion-runtime.ts",
+        "TypeElasticTypeEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/type-elastic-type/vue.json",
+      "component": "TypeElasticType",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport TypeElasticType from \"./TypeElasticType.vue\";\n</script>\n<template><TypeElasticType /></template>",
+      "files": [
+        "TypeElasticType.vue",
+        "TypeElasticTypeEngine.js",
+        "motion-runtime.ts",
+        "TypeElasticTypeEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/type-elastic-type/svelte.json",
+      "component": "TypeElasticType",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport TypeElasticType from \"./TypeElasticType.svelte\";\n</script>\n<TypeElasticType />",
+      "files": [
+        "TypeElasticType.svelte",
+        "TypeElasticTypeEngine.js",
+        "motion-runtime.ts",
+        "TypeElasticTypeEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/type-elastic-type/solid.json",
+      "component": "TypeElasticType",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { TypeElasticType } from \"./TypeElasticType.solid\";\n\nexport default function App() {\n  return <TypeElasticType />;\n}",
+      "files": [
+        "TypeElasticType.solid.tsx",
+        "TypeElasticTypeEngine.js",
+        "motion-runtime.ts",
+        "TypeElasticTypeEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/type-elastic-type/preact.json",
+      "component": "TypeElasticType",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { TypeElasticType } from \"./TypeElasticType.preact\";\n\nexport default function App() {\n  return <TypeElasticType />;\n}",
+      "files": [
+        "TypeElasticType.preact.tsx",
+        "TypeElasticTypeEngine.js",
+        "motion-runtime.ts",
+        "TypeElasticTypeEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/type-elastic-type/vanilla.json",
+      "component": "TypeElasticType",
+      "dependencies": [],
+      "usage": "import { mount } from \"./TypeElasticType\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "TypeElasticType.ts",
+        "TypeElasticTypeEngine.js",
+        "motion-runtime.ts",
+        "TypeElasticTypeEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Scroll or swipe up over the preview to advance. Scroll back to reverse. Use arrow keys, Home or End when focused.",
+    "zh": "在预览区向下滚动或向上滑动，反向可退回。聚焦后也可用方向键、Home 和 End。"
+  }
+}

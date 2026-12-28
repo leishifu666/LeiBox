@@ -30,7 +30,9 @@ npm run deploy:server:check
 
 ## 过期资源和备份
 
-新版清理器还识别 `assets/motion/` 中带 24 位内容哈希的 HTML、JS、CSS 和字体。须通过管理员通道更新服务器的 `leibox-release-cleanup.py` 后才会退休这些文件；同样保留 24 小时宽限、当前清单和两份可回滚备份。
+生产服务器在每次发布成功后自动清理。接收器完成源站校验后原子替换 `.releases/current-manifest.json`，`leibox-cleanup.path` 监听该文件并启动 `leibox-cleanup.service`。清理等发布锁释放后独立运行。SSH 和宝塔终端调用同一个接收器时都生效。检查、仅打包和未写入正式清单的失败发布不会触发。公网验证与清理并行，清理失败保留日志，不回退已经发布的网站。
+
+正常保留最近两次发布备份。清理器也识别 `assets/motion/` 中带 24 位内容哈希的 HTML、JS、CSS 和字体。资源退出清单满 24 小时后，在下次清理时处理。
 
 `cleanup.py` 默认只预览；`--apply` 才删除。规则为：构建资源保留至少 24 小时，已识别的发布备份保留最近两次。当前清单和这两次备份恢复时需要的全部文件始终保留，不因文件年龄被删除。只清理 `_next/static` 中已识别的构建文件、`doc-assets` 中的哈希源码包、`assets/optimized` 中已退出清单的哈希 WebP，以及发布历史中已记录并退出清单的 `motion-frameworks` 文件；上传文件、环境配置、证书、管理配置备份和无法识别的文件不纳入清理。
 
@@ -42,18 +44,26 @@ npm run deploy:server:check
 
 清理通过管理员通道执行，发布密钥的 `manifest` / `deploy` 权限保持不变。当前生产目录为 **`/opt/ProJect/leibox`**，大小写必须完全一致。新版清理器支持 `--root`，也读取接收器使用的 `LEIBOX_DEPLOY_ROOT`；显式参数优先。不指定时保留旧目录默认值 `/opt/Project/leibox`，当前服务器应始终显式指定 `--root`。
 
-管理员同步本目录的 `cleanup.py` 为服务器 `scripts/leibox-release-cleanup.py` 后，在宝塔终端以 **root** 运行下面的命令。历史构建目录中仍有 root 所有的文件，以 `www` 清理会报 `PermissionError`；沿用管理员身份执行清理，无需递归修改站点权限。
+清理器安装在管理员维护的 `/usr/local/libexec/`，服务以网站账户 `www` 运行。迁移时先确认该账户能读取当前清单和备份、写入发布状态目录和需清理的构建目录。只修正有问题的目录权限，勿递归修改站点权限。迁移或更新清理器时，由管理员从本目录安装已核对的脚本并预览。
 
 ```sh
-# 查看包含候选路径、空间和保留备份的完整 JSON；不删除
-python3 /opt/ProJect/leibox/scripts/leibox-release-cleanup.py --root /opt/ProJect/leibox --list
-# 核对后执行同一规则；执行时重新校验当前版本并取得发布锁
-python3 /opt/ProJect/leibox/scripts/leibox-release-cleanup.py --root /opt/ProJect/leibox --apply
+install -D -o root -g root -m 0644 cleanup.py /usr/local/libexec/leibox-release-cleanup.py
+runuser -u www -- /usr/bin/python3 -I -B /usr/local/libexec/leibox-release-cleanup.py --root /opt/ProJect/leibox --list
 ```
 
-可在 `.releases/cleanup-policy.json` 增加保留时间和份数，例如 `{"assetGraceHours":48,"keepBackups":3}`；不允许少于 24 小时或两份备份。最近一次执行清单和释放空间记录在 `.releases/cleanup-last.json`。调整规则后先查看预览，再执行清理。
+生产策略采用默认的 `{"assetGraceHours":24,"keepBackups":2}`。迁移时检查 `.releases/cleanup-policy.json` 是否覆盖了默认值。最近一次执行清单和释放空间记录在 `.releases/cleanup-last.json`。
 
-定时清理模板 `leibox-cleanup.service` 已使用当前目录，并以管理员身份运行；迁移服务器时同步修改 `WorkingDirectory`、`ExecStart` 中的脚本路径和 `--root`、`ReadWritePaths`。需要启用每日清理时，再安装该服务与 `leibox-cleanup.timer`，运行 `systemctl daemon-reload`、`systemctl enable --now leibox-cleanup.timer`，并检查 `systemctl status leibox-cleanup.timer`。修改模板文件不会自动安装或启用定时器。
+迁移服务器时，在管理员终端核对清理器及其父目录权限、服务内的站点路径和 `.path` 监听的清单路径。确认 `cleanup.py` 已安装且预览结果正确后，从本目录安装下面两个文件。按发布触发无需启用每日定时器。
+
+```sh
+systemd-analyze verify ./leibox-cleanup.service ./leibox-cleanup.path
+install -o root -g root -m 0644 leibox-cleanup.service leibox-cleanup.path /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now leibox-cleanup.path
+systemctl is-active leibox-cleanup.path
+```
+
+下次上线后检查 `journalctl -u leibox-cleanup.service -n 10 --no-pager` 和 `.releases/cleanup-last.json`，确认 `keptBackups` 含本次发布编号。清理服务执行完即退出，常驻的是监听单元。暂停自动清理可运行 `systemctl disable --now leibox-cleanup.path`。
 
 ## 当前机器
 

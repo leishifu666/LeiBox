@@ -1,0 +1,173 @@
+{
+  "slug": "type-masked-headline",
+  "name": {
+    "en": "Masked Headline",
+    "zh": "标题镂空缩放"
+  },
+  "description": {
+    "en": "A moving image recedes into the letters of a two-line headline.",
+    "zh": "画面缩进字形，第二行标题和正文随后出现。"
+  },
+  "keywords": "标题镂空缩放 文字动效 文字动画 滚动驱动 scroll 排版 字体 文字 标题 text animation typography 蒙版 遮罩 图像 透字 mask zoom koppkev",
+  "docsPath": "/docs/animations/type-masked-headline",
+  "detailPath": "/ai/components/type-masked-headline.json",
+  "markdownPath": "/ai/components/type-masked-headline.md",
+  "previewPath": "/assets/components/type-masked-headline.webp",
+  "discovery": {
+    "category": "text",
+    "useCases": [
+      "标题镂空缩放",
+      "画面缩进字形，第二行标题和正文随后出现。",
+      "A moving image recedes into the letters of a two-line headline."
+    ],
+    "searchTerms": [
+      "Masked Headline",
+      "标题镂空缩放",
+      "文字动效",
+      "文字动画",
+      "滚动驱动",
+      "scroll",
+      "排版",
+      "字体",
+      "文字",
+      "标题",
+      "text",
+      "animation",
+      "typography",
+      "蒙版",
+      "遮罩",
+      "图像",
+      "透字",
+      "mask",
+      "zoom",
+      "koppkev"
+    ],
+    "visualTags": [
+      "typography",
+      "kinetic type",
+      "masked-headline"
+    ],
+    "interactions": [
+      "scroll",
+      "wheel",
+      "keyboard",
+      "touch"
+    ],
+    "caveat": "更换文字后需核对字宽、换行及动画的对齐位置。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "LeiBox scroll-driven typography with reversible tracks and local media.",
+    "designReference": "https://x.com/koppkev/status/2137501830749749572/video/3",
+    "designAuthor": "@koppkev",
+    "license": "Original designs belong to their creators. No license to the original sites or recordings is implied. Replace LeiBox branding and media for your own use."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/type-masked-headline/react.json",
+      "component": "TypeMaskedHeadline",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { TypeMaskedHeadline } from \"./TypeMaskedHeadline\";\n\nexport default function App() {\n  return <TypeMaskedHeadline />;\n}",
+      "files": [
+        "TypeMaskedHeadline.tsx",
+        "TypeMaskedHeadlineEngine.js",
+        "motion-runtime.ts",
+        "TypeMaskedHeadlineEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/type-masked-headline/vue.json",
+      "component": "TypeMaskedHeadline",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport TypeMaskedHeadline from \"./TypeMaskedHeadline.vue\";\n</script>\n<template><TypeMaskedHeadline /></template>",
+      "files": [
+        "TypeMaskedHeadline.vue",
+        "TypeMaskedHeadlineEngine.js",
+        "motion-runtime.ts",
+        "TypeMaskedHeadlineEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/type-masked-headline/svelte.json",
+      "component": "TypeMaskedHeadline",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport TypeMaskedHeadline from \"./TypeMaskedHeadline.svelte\";\n</script>\n<TypeMaskedHeadline />",
+      "files": [
+        "TypeMaskedHeadline.svelte",
+        "TypeMaskedHeadlineEngine.js",
+        "motion-runtime.ts",
+        "TypeMaskedHeadlineEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/type-masked-headline/solid.json",
+      "component": "TypeMaskedHeadline",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { TypeMaskedHeadline } from \"./TypeMaskedHeadline.solid\";\n\nexport default function App() {\n  return <TypeMaskedHeadline />;\n}",
+      "files": [
+        "TypeMaskedHeadline.solid.tsx",
+        "TypeMaskedHeadlineEngine.js",
+        "motion-runtime.ts",
+        "TypeMaskedHeadlineEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/type-masked-headline/preact.json",
+      "component": "TypeMaskedHeadline",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { TypeMaskedHeadline } from \"./TypeMaskedHeadline.preact\";\n\nexport default function App() {\n  return <TypeMaskedHeadline />;\n}",
+      "files": [
+        "TypeMaskedHeadline.preact.tsx",
+        "TypeMaskedHeadlineEngine.js",
+        "motion-runtime.ts",
+        "TypeMaskedHeadlineEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/type-masked-headline/vanilla.json",
+      "component": "TypeMaskedHeadline",
+      "dependencies": [],
+      "usage": "import { mount } from \"./TypeMaskedHeadline\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "TypeMaskedHeadline.ts",
+        "TypeMaskedHeadlineEngine.js",
+        "motion-runtime.ts",
+        "TypeMaskedHeadlineEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Scroll or swipe up over the preview to advance. Scroll back to reverse. Use arrow keys, Home or End when focused.",
+    "zh": "在预览区向下滚动或向上滑动，反向可退回。聚焦后也可用方向键、Home 和 End。"
+  }
+}

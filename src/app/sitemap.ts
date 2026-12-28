@@ -1,11 +1,17 @@
 import type { MetadataRoute } from "next";
 import { COMPONENTS } from "@/data/components";
+import { gardenEntries } from "@/data/composer-gardens";
+import { typeEntries } from "@/data/type-motion";
+import { entranceEntries } from "@/data/entrances";
 import { librariesDevEntries } from "@/data/libraries-dev";
 import { SITE_URL } from "@/lib/site-url";
 
 export const dynamic = "force-static";
 
 const ROUTES: { path: string; priority: number }[] = [
+  ...gardenEntries.map(entry => ({ path: entry.href, priority: 0.8 })),
+  ...typeEntries.map(entry => ({ path: entry.href, priority: 0.8 })),
+  ...entranceEntries.map(entry => ({ path: entry.href, priority: 0.8 })),
   { path: "/docs/animations/deadwax-vinyl-shelf", priority: 0.8 },
   { path: "/docs/animations/model-ring-lookbook", priority: 0.8 },
   { path: "/docs/animations/aurora-christmas-tree", priority: 0.8 },

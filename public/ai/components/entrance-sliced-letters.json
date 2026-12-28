@@ -1,0 +1,169 @@
+{
+  "slug": "entrance-sliced-letters",
+  "name": {
+    "en": "Sliced Letters",
+    "zh": "字母切片入场"
+  },
+  "description": {
+    "en": "Letters roll through a narrow mask and settle above the rising page.",
+    "zh": "字母依次滚过窄窗，拼成标题后上移，露出正文。"
+  },
+  "keywords": "字母切片入场 入场动画 开场 预加载 preloader entrance 文字 标题 滚动 遮罩 typography koppkev",
+  "docsPath": "/docs/animations/entrance-sliced-letters",
+  "detailPath": "/ai/components/entrance-sliced-letters.json",
+  "markdownPath": "/ai/components/entrance-sliced-letters.md",
+  "previewPath": "/assets/components/entrance-sliced-letters.webp",
+  "discovery": {
+    "category": "layout",
+    "useCases": [
+      "字母切片入场",
+      "字母依次滚过窄窗，拼成标题后上移，露出正文。",
+      "Letters roll through a narrow mask and settle above the rising page."
+    ],
+    "searchTerms": [
+      "Sliced Letters",
+      "字母切片入场",
+      "入场动画",
+      "开场",
+      "预加载",
+      "preloader",
+      "entrance",
+      "文字",
+      "标题",
+      "滚动",
+      "遮罩",
+      "typography",
+      "koppkev",
+      "页面入场",
+      "首屏加载",
+      "page intro"
+    ],
+    "visualTags": [
+      "preloader",
+      "entrance",
+      "sliced-letters"
+    ],
+    "interactions": [
+      "autoplay",
+      "replay",
+      "keyboard",
+      "touch"
+    ],
+    "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+    "designReference": "https://x.com/koppkev/status/2136816805565870579/video/2",
+    "designAuthor": "@koppkev",
+    "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/entrance-sliced-letters/react.json",
+      "component": "EntranceSlicedLetters",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { EntranceSlicedLetters } from \"./EntranceSlicedLetters\";\n\nexport default function App() {\n  return <EntranceSlicedLetters />;\n}",
+      "files": [
+        "EntranceSlicedLetters.tsx",
+        "EntranceSlicedLettersEngine.js",
+        "motion-runtime.ts",
+        "EntranceSlicedLettersEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/entrance-sliced-letters/vue.json",
+      "component": "EntranceSlicedLetters",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport EntranceSlicedLetters from \"./EntranceSlicedLetters.vue\";\n</script>\n<template><EntranceSlicedLetters /></template>",
+      "files": [
+        "EntranceSlicedLetters.vue",
+        "EntranceSlicedLettersEngine.js",
+        "motion-runtime.ts",
+        "EntranceSlicedLettersEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/entrance-sliced-letters/svelte.json",
+      "component": "EntranceSlicedLetters",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport EntranceSlicedLetters from \"./EntranceSlicedLetters.svelte\";\n</script>\n<EntranceSlicedLetters />",
+      "files": [
+        "EntranceSlicedLetters.svelte",
+        "EntranceSlicedLettersEngine.js",
+        "motion-runtime.ts",
+        "EntranceSlicedLettersEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/entrance-sliced-letters/solid.json",
+      "component": "EntranceSlicedLetters",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { EntranceSlicedLetters } from \"./EntranceSlicedLetters.solid\";\n\nexport default function App() {\n  return <EntranceSlicedLetters />;\n}",
+      "files": [
+        "EntranceSlicedLetters.solid.tsx",
+        "EntranceSlicedLettersEngine.js",
+        "motion-runtime.ts",
+        "EntranceSlicedLettersEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/entrance-sliced-letters/preact.json",
+      "component": "EntranceSlicedLetters",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { EntranceSlicedLetters } from \"./EntranceSlicedLetters.preact\";\n\nexport default function App() {\n  return <EntranceSlicedLetters />;\n}",
+      "files": [
+        "EntranceSlicedLetters.preact.tsx",
+        "EntranceSlicedLettersEngine.js",
+        "motion-runtime.ts",
+        "EntranceSlicedLettersEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/entrance-sliced-letters/vanilla.json",
+      "component": "EntranceSlicedLetters",
+      "dependencies": [],
+      "usage": "import { mount } from \"./EntranceSlicedLetters\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "EntranceSlicedLetters.ts",
+        "EntranceSlicedLettersEngine.js",
+        "motion-runtime.ts",
+        "EntranceSlicedLettersEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Click or tap the scene to replay. With the scene focused, press Enter or Space.",
+    "zh": "点击画面重播。聚焦画面后，按回车或空格也能重播。"
+  }
+}

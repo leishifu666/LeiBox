@@ -131,7 +131,7 @@ export default async function AsciifyPage() {
       <ComponentDoc
         title="Asciify"
         description={DESCRIPTION}
-        variants={[]} installation={<OriginalEffectSource slug="asciify" />} code={<OriginalEffectSource slug="asciify" code />}
+        variants={[]} code={<OriginalEffectSource slug="asciify" />}
         installItem="asciify"
         tags={["html-in-canvas"]}
         apiReference={API_REFERENCE}

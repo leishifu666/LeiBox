@@ -1,4 +1,7 @@
 import { navigationEntries, navigationTranslations } from "./navigation-ideas.ts";
+import { gardenEntries, gardenTranslations } from "./composer-gardens.ts";
+import { typeEntries, typeTranslations } from "./type-motion.ts";
+import { entranceEntries, entranceTranslations } from "./entrances.ts";
 import { librariesDevDiscovery } from "./libraries-dev.ts";
 import { LIQUID_GLASS_COMPONENTS } from "./liquid-glass.ts";
 
@@ -13,6 +16,24 @@ export type Discovery = {
 };
 
 export const AI_DISCOVERY: Record<string, Discovery> = {
+  ...Object.fromEntries(gardenEntries.map(({slug,name,description,keywords}) => [slug, {
+    category:"input", useCases:[gardenTranslations[name],gardenTranslations[description],description],
+    searchTerms:[name,...keywords.split(" ")], visualTags:["garden","canvas",slug.slice(7)],
+    interactions:["pointer","touch","keyboard","growth","compression"],
+    caveat:"用 percent 传入用量百分比，组件不读取对话内容。设置 stripOnly 仅显示花园条。",
+  }])),
+  ...Object.fromEntries(typeEntries.map(({slug, name, description, keywords}) => [slug, {
+    category: "text", useCases: [typeTranslations[name], typeTranslations[description], description],
+    searchTerms: [name, ...keywords.split(" ")],
+    visualTags: ["typography", "kinetic type", slug.slice(5)], interactions: ["scroll", "wheel", "keyboard", "touch"],
+    caveat: "更换文字后需核对字宽、换行及动画的对齐位置。",
+  }])),
+  ...Object.fromEntries(entranceEntries.map(({slug, name, description, keywords}) => [slug, {
+    category: "layout", useCases: [entranceTranslations[name], entranceTranslations[description], description],
+    searchTerms: [name, ...keywords.split(" "), "页面入场", "首屏加载", "page intro"],
+    visualTags: ["preloader", "entrance", slug.slice(9)], interactions: ["autoplay", "replay", "keyboard", "touch"],
+    caveat: "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。",
+  }])),
   ...Object.fromEntries(navigationEntries.map(({slug, name, description, keywords}) => [slug, {
     category: "navigation", useCases: [navigationTranslations[name], navigationTranslations[description], description],
     searchTerms: [name, ...keywords.split(" ")], visualTags: ["menu", "navigation", slug.slice(4)],
@@ -417,10 +438,10 @@ export const AI_DISCOVERY: Record<string, Discovery> = {
     caveat: "接入时替换演示图片和条目，保留共享元素的连续布局。",
   },
   "brand-poster-cards": {
-    category: "cards", useCases: ["品牌海报展示", "人物作品集", "brand poster portfolio"],
-    searchTerms: ["品牌", "海报", "人物", "作品集", "brand", "poster", "portrait", "portfolio"],
+    category: "cards", useCases: ["品牌海报展示", "系列作品集", "brand poster portfolio"],
+    searchTerms: ["品牌", "海报", "三联", "双语", "作品集", "brand", "poster", "triptych", "typography", "portfolio"],
     visualTags: ["photography", "editorial"], interactions: ["hover", "click", "keyboard"],
-    caveat: "替换演示人像、品牌标志和文案，并确认素材使用权限。",
+    caveat: "建议使用 3:4 竖图，上下留出暗部。可逐张修改标题与副标题，发布前替换 LeiBox 字标。",
   },
   "dot-matrix-trio": {
     category: "background", useCases: ["品牌点阵展示", "印刷风动效卡片", "dot matrix brand cards"],

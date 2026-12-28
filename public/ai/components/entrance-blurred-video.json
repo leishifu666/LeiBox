@@ -1,0 +1,169 @@
+{
+  "slug": "entrance-blurred-video",
+  "name": {
+    "en": "Blurred Video Reveal",
+    "zh": "虚焦视频展开"
+  },
+  "description": {
+    "en": "A tilted video expands into focus as three lines of type rise in sequence.",
+    "zh": "倾斜的视频展开、回正并对焦，三行标题错峰升起。"
+  },
+  "keywords": "虚焦视频展开 入场动画 开场 预加载 preloader entrance 模糊 视频 对焦 blur focus koppkev",
+  "docsPath": "/docs/animations/entrance-blurred-video",
+  "detailPath": "/ai/components/entrance-blurred-video.json",
+  "markdownPath": "/ai/components/entrance-blurred-video.md",
+  "previewPath": "/assets/components/entrance-blurred-video.webp",
+  "discovery": {
+    "category": "layout",
+    "useCases": [
+      "虚焦视频展开",
+      "倾斜的视频展开、回正并对焦，三行标题错峰升起。",
+      "A tilted video expands into focus as three lines of type rise in sequence."
+    ],
+    "searchTerms": [
+      "Blurred Video Reveal",
+      "虚焦视频展开",
+      "入场动画",
+      "开场",
+      "预加载",
+      "preloader",
+      "entrance",
+      "模糊",
+      "视频",
+      "对焦",
+      "blur",
+      "focus",
+      "koppkev",
+      "页面入场",
+      "首屏加载",
+      "page intro"
+    ],
+    "visualTags": [
+      "preloader",
+      "entrance",
+      "blurred-video"
+    ],
+    "interactions": [
+      "autoplay",
+      "replay",
+      "keyboard",
+      "touch"
+    ],
+    "caveat": "预设时序演示，不代表网络加载进度。可用 images 替换素材，用 onComplete 衔接后续内容。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "Independent LeiBox implementation using Web Animations and existing LeiBox demo media.",
+    "designReference": "https://x.com/koppkev/status/2136816805565870579/video/6",
+    "designAuthor": "@koppkev",
+    "license": "Design rights remain with the respective creators. No license to the source recordings or original websites is implied. Replace LeiBox branding and demo media for your own use."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/entrance-blurred-video/react.json",
+      "component": "EntranceBlurredVideo",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { EntranceBlurredVideo } from \"./EntranceBlurredVideo\";\n\nexport default function App() {\n  return <EntranceBlurredVideo />;\n}",
+      "files": [
+        "EntranceBlurredVideo.tsx",
+        "EntranceBlurredVideoEngine.js",
+        "motion-runtime.ts",
+        "EntranceBlurredVideoEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/entrance-blurred-video/vue.json",
+      "component": "EntranceBlurredVideo",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport EntranceBlurredVideo from \"./EntranceBlurredVideo.vue\";\n</script>\n<template><EntranceBlurredVideo /></template>",
+      "files": [
+        "EntranceBlurredVideo.vue",
+        "EntranceBlurredVideoEngine.js",
+        "motion-runtime.ts",
+        "EntranceBlurredVideoEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/entrance-blurred-video/svelte.json",
+      "component": "EntranceBlurredVideo",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport EntranceBlurredVideo from \"./EntranceBlurredVideo.svelte\";\n</script>\n<EntranceBlurredVideo />",
+      "files": [
+        "EntranceBlurredVideo.svelte",
+        "EntranceBlurredVideoEngine.js",
+        "motion-runtime.ts",
+        "EntranceBlurredVideoEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/entrance-blurred-video/solid.json",
+      "component": "EntranceBlurredVideo",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { EntranceBlurredVideo } from \"./EntranceBlurredVideo.solid\";\n\nexport default function App() {\n  return <EntranceBlurredVideo />;\n}",
+      "files": [
+        "EntranceBlurredVideo.solid.tsx",
+        "EntranceBlurredVideoEngine.js",
+        "motion-runtime.ts",
+        "EntranceBlurredVideoEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/entrance-blurred-video/preact.json",
+      "component": "EntranceBlurredVideo",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { EntranceBlurredVideo } from \"./EntranceBlurredVideo.preact\";\n\nexport default function App() {\n  return <EntranceBlurredVideo />;\n}",
+      "files": [
+        "EntranceBlurredVideo.preact.tsx",
+        "EntranceBlurredVideoEngine.js",
+        "motion-runtime.ts",
+        "EntranceBlurredVideoEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/entrance-blurred-video/vanilla.json",
+      "component": "EntranceBlurredVideo",
+      "dependencies": [],
+      "usage": "import { mount } from \"./EntranceBlurredVideo\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "EntranceBlurredVideo.ts",
+        "EntranceBlurredVideoEngine.js",
+        "motion-runtime.ts",
+        "EntranceBlurredVideoEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Click or tap the scene to replay. With the scene focused, press Enter or Space.",
+    "zh": "点击画面重播。聚焦画面后，按回车或空格也能重播。"
+  }
+}

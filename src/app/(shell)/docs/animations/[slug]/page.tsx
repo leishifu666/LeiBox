@@ -20,6 +20,9 @@ import { DEADWAX_API } from "@/data/deadwax-vinyl-shelf";
 import { MODEL_RING_LOOKBOOK_API } from "@/data/model-ring-lookbook";
 import { DOT_STATUS_API } from "@/data/dot-status";
 import { navigationApi, navigationSlugs } from "@/data/navigation-ideas";
+import { gardenApi } from "@/data/composer-gardens";
+import { typeMotionApi } from "@/data/type-motion";
+import { entranceApi } from "@/data/entrances";
 import { GLASS_BADGE_UPGRADE_API } from "@/data/glass-badge-upgrade";
 import { BELIEF_CARD_DECK_API } from "@/data/belief-card-deck.mjs";
 import { liquidGlassApi } from "@/lib/liquid-glass/docs";
@@ -41,8 +44,8 @@ export default async function MotionPage({params}:Props){
   const componentApi = slug === "metaball-menu" ? METABALL_MENU_API : slug === "upload-tile" ? UPLOAD_TILE_API : slug === "thinking-orb" ? THINKING_ORB_API : menuCatApi[slug] ?? [];
   return <div className="page-enter">
     <ComponentDoc {...doc} title={entry.name} description={entry.description} installItem={slug} tags={tags}
-      beforeInstall={<MotionDemoSection instructions={instructions}>
-        <MotionPreview slug={slug} name={entry.name} width={width} height={height} poster={entry.preview} responsive={responsive} />
+      beforeInstall={<MotionDemoSection>
+        <MotionPreview slug={slug} name={entry.name} width={width} height={height} poster={entry.preview} responsive={responsive} instructions={instructions} />
         {entry.referenceSourceUrl && entry.referenceUrl && (
           <p className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs leading-relaxed text-muted-foreground">
             <a className="rounded underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2" href={entry.referenceUrl} target="_blank" rel="noreferrer"><T>Reference</T> · {entry.referenceAuthor}</a>
@@ -67,6 +70,9 @@ export default async function MotionPage({params}:Props){
       apiReference={[
         ...liquidGlassApi(slug),
         ...(navigationSlugs.includes(slug) ? navigationApi : []),
+        ...(slug.startsWith("entrance-") ? entranceApi : []),
+        ...(slug.startsWith("garden-") ? gardenApi : []),
+        ...(slug.startsWith("type-") ? typeMotionApi : []),
         ...(slug === "glass-badge-upgrade" ? GLASS_BADGE_UPGRADE_API.map(({key,type,en,defaultValue}) => ({name:`options.${key}`,type,description:en,defaultValue})) : []),
         ...(slug === "belief-card-deck" ? BELIEF_CARD_DECK_API.map(({key,type,en,defaultValue}) => ({name:`options.${key}`,type,description:en,defaultValue})) : []),
         ...(slug === "dot-status" ? DOT_STATUS_API.map(({key,type,en,defaultValue}) => ({name:key.startsWith('controller.') ? key : `options.${key}`,type,description:en,defaultValue})) : []),
@@ -286,7 +292,13 @@ export default async function MotionPage({params}:Props){
         ...(slug === "collection-layout-morph" ? [
           {name:"options.view",type:'"list" | "card" | "pack"',defaultValue:'"list"',description:"Initial or updated collection layout; the three image nodes remain mounted."},
         ] : []),
-        ...((slug === "brand-poster-cards" || slug === "ai-brand-cover-cards") ? [
+        ...(slug === "brand-poster-cards" ? [
+          {name:"options.images",type:"(string | { src: string; alt?: string; position?: string; title?: string; subtitle?: string })[]",description:"Three image URLs or objects. Each can override the image position, alt text, title and vertical subtitle."},
+          {name:"options.description",type:"string",description:"Optional caption above each wordmark. Omitted by default."},
+          {name:"options.logoSrc",type:"string",description:"Wordmark at the lower left. Defaults to the LeiBox vector logo."},
+          {name:"options.symbolSrc",type:"string",description:"Replace the three line drawings at the lower right with one shared mark."},
+        ] : []),
+        ...(slug === "ai-brand-cover-cards" ? [
           {name:"options.images",type:"(string | { src: string; alt?: string; position?: string })[]",description:"Three image URLs or objects with src, alt and position. Default portraits are embedded."},
           {name:"options.description",type:"string",description:"Shared introduction shown at the bottom of all three posters."},
           {name:"options.logoSrc",type:"string",description:"Full centered wordmark image. The default uses the existing LeiBox vector artwork."},

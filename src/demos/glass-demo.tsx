@@ -46,12 +46,12 @@ export function GlassDemo({ children }: { children: ReactNode }) {
         {...values}
         shape={shape}
         targets="h1, h2, h3, a, button, code"
-        className="page-enter inset-0 z-30"
+        className="page-enter inset-0 z-20"
         style={{ position: "fixed" }}
       >
         <div
           ref={setContentEl}
-          className="min-h-full bg-background px-5 pt-24 pb-10 sm:px-8 lg:pt-16 lg:pr-8 lg:pl-72"
+          className="docs-canvas-content"
         >
           {children}
         </div>

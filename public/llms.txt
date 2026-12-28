@@ -7,7 +7,7 @@
 - [Task search index](https://leibox.pantoria.cn/ai/search-index.json): Compact use cases, bilingual intent terms, categories, visual tags, interactions, caveats, supported frameworks and detail links. Read this first.
 - [Index schema](https://leibox.pantoria.cn/ai/search-index.schema.json): Versioned field contract for agents and indexers.
 - [Agent guide](https://leibox.pantoria.cn/ai/README.md): Recommendation workflow, filters, source retrieval and static endpoint behavior.
-- [Catalog JSON](https://leibox.pantoria.cn/ai/catalog.json): All 122 entries, stable slugs, bilingual descriptions, frameworks, renderers, and provenance.
+- [Catalog JSON](https://leibox.pantoria.cn/ai/catalog.json): All 142 entries, stable slugs, bilingual descriptions, frameworks, renderers, and provenance.
 - [Component list](https://leibox.pantoria.cn/components): Human-facing previews.
 - [Documentation](https://leibox.pantoria.cn/docs): Usage and browser capabilities.
 - [AI integration guide](https://leibox.pantoria.cn/docs/mcp): Skill installation, search and source downloads.
@@ -18,6 +18,26 @@ Paths beginning with / are relative to the origin serving this file. When only a
 ## Components
 
 - [Orbit 404 Page / 组件环游 404](https://leibox.pantoria.cn/ai/components/orbit-not-found.md): A 404 page that turns component previews into an orbit. Hover or focus a card to pause it, and open the component from the ring.
+- [Meadow Breeze / 风吹花甸](https://leibox.pantoria.cn/ai/components/garden-meadow.md): Wildflowers sway along the top of the composer.
+- [Cherry Blossom / 一枝春樱](https://leibox.pantoria.cn/ai/components/garden-sakura.md): Pink blossoms open along a growing cherry branch.
+- [Lotus Rain / 小荷听雨](https://leibox.pantoria.cn/ai/components/garden-lotus.md): A dragonfly glides over lotus leaves and flowers.
+- [Sunlit Wheat / 向阳麦浪](https://leibox.pantoria.cn/ai/components/garden-wheat.md): Wheat and sunflowers follow the context level.
+- [Autumn Maple / 枫叶流丹](https://leibox.pantoria.cn/ai/components/garden-maple.md): Scarlet maple leaves unfurl above the composer.
+- [Winter Plum / 雪里寻梅](https://leibox.pantoria.cn/ai/components/garden-plum.md): A small bird hops between snowy plum blossoms.
+- [Scattered Letters / 字母散落归位](https://leibox.pantoria.cn/ai/components/type-scattered-letters.md): Scattered letters settle onto a baseline as the sentence travels left.
+- [Flickering Highlights / 逐词明暗闪烁](https://leibox.pantoria.cn/ai/components/type-flickering-highlights.md): A shifting band of light picks out city names as the list moves up.
+- [Masked Headline / 标题镂空缩放](https://leibox.pantoria.cn/ai/components/type-masked-headline.md): A moving image recedes into the letters of a two-line headline.
+- [Letter Fly-Through / 字母穿越](https://leibox.pantoria.cn/ai/components/type-letter-fly-through.md): The view moves through the crossbar of an e into a dark page.
+- [Color Sweep / 逐行扫色](https://leibox.pantoria.cn/ai/components/type-color-sweep.md): All three lines start gray. As you scroll, a lime highlight sweeps left to right, darkening one line at a time.
+- [Collapsing Title / 标题收拢为缩写](https://leibox.pantoria.cn/ai/components/type-collapsing-title.md): As the title fades, three initials move together and change from light to dark.
+- [Elastic Type / 弹性文字重排](https://leibox.pantoria.cn/ai/components/type-elastic-type.md): Words stretch and squeeze, changing rows as a five-line poster takes shape.
+- [Portfolio Zoom / 作品墙推近](https://leibox.pantoria.cn/ai/components/entrance-portfolio-zoom.md): Columns slide past one another, then a single work fills the screen.
+- [Sliced Letters / 字母切片入场](https://leibox.pantoria.cn/ai/components/entrance-sliced-letters.md): Letters roll through a narrow mask and settle above the rising page.
+- [Curtain Lift / 幕布上提](https://leibox.pantoria.cn/ai/components/entrance-curtain-lift.md): A solid curtain lifts while the centered monogram glides to the top.
+- [Gradient Sweep / 径向渐变扫场](https://leibox.pantoria.cn/ai/components/entrance-gradient-sweep.md): A pool of light recedes upward before the image and type emerge.
+- [Spinning Cube / 立方体旋转入场](https://leibox.pantoria.cn/ai/components/entrance-spinning-cube.md): A rotating cube becomes a wordmark as a photo rises to fill the frame.
+- [Blurred Video Reveal / 虚焦视频展开](https://leibox.pantoria.cn/ai/components/entrance-blurred-video.md): A tilted video expands into focus as three lines of type rise in sequence.
+- [Logo into Navbar / 标志移入导航](https://leibox.pantoria.cn/ai/components/entrance-logo-navbar.md): A line traces the logo, then the mark moves into the header as the image drops.
 - [Landmark Language Menu / 地标语言切换菜单](https://leibox.pantoria.cn/ai/components/country-menu.md): Switch languages to see the menu rewrite itself letter by letter as a miniature landscape rises above the divider.
 - [GitHub Cat Button / GitHub 猫咪逃跑按钮](https://leibox.pantoria.cn/ai/components/github-cat.md): The cat follows your pointer, jumps out of the GitHub mark and peeks back in when you move away.
 - [Glass Button / 玻璃按钮](https://leibox.pantoria.cn/ai/components/liquid-glass-button.md): A clear or tinted glass button that swells under the pointer.
@@ -103,7 +123,7 @@ Paths beginning with / are relative to the origin serving this file. When only a
 - [Fluid Tooltip / 流体提示气泡](https://leibox.pantoria.cn/ai/components/fluid-tooltip.md): One dark capsule follows six navigation items, changes width, and reveals anchored labels through a moving crop. The profile uses the LeiBox logo.
 - [Spider Track Switcher / 蜘蛛牵引切歌](https://leibox.pantoria.cn/ai/components/spider-music-player.md): An eight-legged spider spins a web around an album cover and carries it between the queue and player, with real album artwork and working local controls.
 - [Collection Layout Morph / 列表卡片堆叠切换](https://leibox.pantoria.cn/ai/components/collection-layout-morph.md): The same three Claude, Codex and Grok SVG images smoothly move between a list, a card row and an overlapping pack.
-- [Brand Poster Cards / 品牌海报三联卡片](https://leibox.pantoria.cn/ai/components/brand-poster-cards.md): Three portrait posters pair a small corner symbol, a centered brand wordmark, and a shared introduction. The photographs gently zoom while the branding stays fixed.
+- [Brand Poster Cards / 品牌海报三联卡片](https://leibox.pantoria.cn/ai/components/brand-poster-cards.md): Three LeiBox posters pair glass, a galloping horse and rippling water with bilingual titles for Form, Motion and Echo.
 - [Dot Matrix Ripple and Spiral / 点阵波纹与旋涡](https://leibox.pantoria.cn/ai/components/dot-matrix-trio.md): Three synchronized dot grids form expanding two-color ripples, a rotating spiral, and a growing circular pulse on printed cards.
 - [Text Selection Flowers / 文字选区开花](https://leibox.pantoria.cn/ai/components/selection-flower.md): Drag to select real text and grow seeded, outlined flowers around each character; release to fold the petals, leaves, and stems back into the page.
 - [Inline Phrase Morph / 内联词组变形](https://leibox.pantoria.cn/ai/components/inline-text-morph.md): Click three inline pills to morph shared letters, resize the sentence, and swap illustrated stickers with a spring.

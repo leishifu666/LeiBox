@@ -29,7 +29,10 @@ export function Reveal({
     const observer = new IntersectionObserver(
       (entries) => {
         delivered = true;
-        if (entries.some((entry) => entry.isIntersecting)) {
+        const visible = entries.find(entry => entry.isIntersecting);
+        if (visible) {
+          // A jump or fast scroll can land well inside a section in a single frame.
+          if (visible.boundingClientRect.top < window.innerHeight * .8) el.dataset.instant = "";
           el.dataset.inView = "true";
           observer.disconnect();
         }

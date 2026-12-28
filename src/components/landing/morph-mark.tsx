@@ -11,6 +11,7 @@ const shell = "M212 59.403 A88 88 0 0 1 300 59.403 L404.258 119.597 A88 88 0 0 1
 const point = "M290 339 L290 339 A0 0 0 0 0 290 339 L290 339 A0 0 0 0 0 290 339 L290 339 L290 339 A0 0 0 0 0 290 339 Z";
 const counter = "M247 273.618802154 L247 392.618802154 A27 27 0 0 0 287.5 416.001488056 L390.55702305 356.501488056 A27 27 0 0 0 363.55702305 309.736116252 L301 345.85343035 L301 273.618802154 A27 27 0 0 0 247 273.618802154 Z";
 const logo = shell + counter;
+export { logo as leiBoxMarkPath };
 const introShapes = {
   "--mark-dot": `path("${dot + point}")`,
   "--mark-box": `path("${logo}")`,

@@ -1,0 +1,174 @@
+{
+  "slug": "type-letter-fly-through",
+  "name": {
+    "en": "Letter Fly-Through",
+    "zh": "字母穿越"
+  },
+  "description": {
+    "en": "The view moves through the crossbar of an e into a dark page.",
+    "zh": "镜头向字母 e 的横画推进，穿过笔画进入深色页面。"
+  },
+  "keywords": "字母穿越 文字动效 文字动画 滚动驱动 scroll 排版 字体 文字 标题 text animation typography 穿梭 镜头 放大 转场 字形 zoom through koppkev",
+  "docsPath": "/docs/animations/type-letter-fly-through",
+  "detailPath": "/ai/components/type-letter-fly-through.json",
+  "markdownPath": "/ai/components/type-letter-fly-through.md",
+  "previewPath": "/assets/components/type-letter-fly-through.webp",
+  "discovery": {
+    "category": "text",
+    "useCases": [
+      "字母穿越",
+      "镜头向字母 e 的横画推进，穿过笔画进入深色页面。",
+      "The view moves through the crossbar of an e into a dark page."
+    ],
+    "searchTerms": [
+      "Letter Fly-Through",
+      "字母穿越",
+      "文字动效",
+      "文字动画",
+      "滚动驱动",
+      "scroll",
+      "排版",
+      "字体",
+      "文字",
+      "标题",
+      "text",
+      "animation",
+      "typography",
+      "穿梭",
+      "镜头",
+      "放大",
+      "转场",
+      "字形",
+      "zoom",
+      "through",
+      "koppkev"
+    ],
+    "visualTags": [
+      "typography",
+      "kinetic type",
+      "letter-fly-through"
+    ],
+    "interactions": [
+      "scroll",
+      "wheel",
+      "keyboard",
+      "touch"
+    ],
+    "caveat": "更换文字后需核对字宽、换行及动画的对齐位置。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "LeiBox scroll-driven typography with reversible tracks and local media.",
+    "designReference": "https://x.com/koppkev/status/2137501830749749572/video/4",
+    "designAuthor": "@koppkev",
+    "license": "Original designs belong to their creators. No license to the original sites or recordings is implied. Replace LeiBox branding and media for your own use."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/type-letter-fly-through/react.json",
+      "component": "TypeLetterFlyThrough",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { TypeLetterFlyThrough } from \"./TypeLetterFlyThrough\";\n\nexport default function App() {\n  return <TypeLetterFlyThrough />;\n}",
+      "files": [
+        "TypeLetterFlyThrough.tsx",
+        "TypeLetterFlyThroughEngine.js",
+        "motion-runtime.ts",
+        "TypeLetterFlyThroughEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/type-letter-fly-through/vue.json",
+      "component": "TypeLetterFlyThrough",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport TypeLetterFlyThrough from \"./TypeLetterFlyThrough.vue\";\n</script>\n<template><TypeLetterFlyThrough /></template>",
+      "files": [
+        "TypeLetterFlyThrough.vue",
+        "TypeLetterFlyThroughEngine.js",
+        "motion-runtime.ts",
+        "TypeLetterFlyThroughEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/type-letter-fly-through/svelte.json",
+      "component": "TypeLetterFlyThrough",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport TypeLetterFlyThrough from \"./TypeLetterFlyThrough.svelte\";\n</script>\n<TypeLetterFlyThrough />",
+      "files": [
+        "TypeLetterFlyThrough.svelte",
+        "TypeLetterFlyThroughEngine.js",
+        "motion-runtime.ts",
+        "TypeLetterFlyThroughEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/type-letter-fly-through/solid.json",
+      "component": "TypeLetterFlyThrough",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { TypeLetterFlyThrough } from \"./TypeLetterFlyThrough.solid\";\n\nexport default function App() {\n  return <TypeLetterFlyThrough />;\n}",
+      "files": [
+        "TypeLetterFlyThrough.solid.tsx",
+        "TypeLetterFlyThroughEngine.js",
+        "motion-runtime.ts",
+        "TypeLetterFlyThroughEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/type-letter-fly-through/preact.json",
+      "component": "TypeLetterFlyThrough",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { TypeLetterFlyThrough } from \"./TypeLetterFlyThrough.preact\";\n\nexport default function App() {\n  return <TypeLetterFlyThrough />;\n}",
+      "files": [
+        "TypeLetterFlyThrough.preact.tsx",
+        "TypeLetterFlyThroughEngine.js",
+        "motion-runtime.ts",
+        "TypeLetterFlyThroughEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/type-letter-fly-through/vanilla.json",
+      "component": "TypeLetterFlyThrough",
+      "dependencies": [],
+      "usage": "import { mount } from \"./TypeLetterFlyThrough\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "TypeLetterFlyThrough.ts",
+        "TypeLetterFlyThroughEngine.js",
+        "motion-runtime.ts",
+        "TypeLetterFlyThroughEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Scroll or swipe up over the preview to advance. Scroll back to reverse. Use arrow keys, Home or End when focused.",
+    "zh": "在预览区向下滚动或向上滑动，反向可退回。聚焦后也可用方向键、Home 和 End。"
+  }
+}

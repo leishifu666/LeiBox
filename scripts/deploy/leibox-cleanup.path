@@ -1,0 +1,10 @@
+[Unit]
+Description=Run LeiBox cleanup when a verified release replaces the current manifest
+
+[Path]
+# The receiver atomically replaces this file only after verifying the live export.
+PathChanged=/opt/ProJect/leibox/.releases/current-manifest.json
+Unit=leibox-cleanup.service
+
+[Install]
+WantedBy=multi-user.target

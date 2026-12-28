@@ -133,7 +133,7 @@ export default async function GlassPage() {
       <ComponentDoc
         title="Glass"
         description={DESCRIPTION}
-        variants={[]} installation={<OriginalEffectSource slug="glass" />} code={<OriginalEffectSource slug="glass" code />}
+        variants={[]} code={<OriginalEffectSource slug="glass" />}
         installItem="glass"
         tags={["html-in-canvas"]}
         apiReference={API_REFERENCE}

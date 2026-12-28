@@ -39,12 +39,9 @@ export function ContactButton({ className }: { className?: string }) {
       aria-haspopup="dialog"
       data-contact-trigger="header"
       onClick={(event) => setContactOpen(true, event.currentTarget)}
-      className={cn(
-        "grid size-8 shrink-0 place-items-center rounded-full border border-border/70 text-muted-foreground transition-[color,background-color,transform] duration-150 ease-out hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-95 motion-reduce:transition-none sm:border-transparent",
-        className,
-      )}
+      className={cn("site-tool", className)}
     >
-      <Mail aria-hidden className="size-[17px]" />
+      <Mail aria-hidden size={17} />
     </button>
   );
 }

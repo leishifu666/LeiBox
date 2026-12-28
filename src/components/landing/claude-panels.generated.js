@@ -269,7 +269,7 @@ const api = (function() {
     }
 
     function render(i, anim) {
-      idx = i; var fw = DATA.frameworks[i];
+      idx = i; var fw = DATA.frameworks[i]; if(b.opts.onFrameworkCode) b.opts.onFrameworkCode(fw.usage);
       tabs.forEach(function(t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); t.tabIndex = k === i ? 0 : -1; });
       moveInk(tabs[i], anim);
       codeEl.innerHTML = renderCode(fw.usage); instEl.textContent = fw.install;
@@ -285,7 +285,7 @@ const api = (function() {
         if(n!==null) { e.preventDefault(); render(n, true); tabs[n].focus(); b.emit(n, "user"); }
       });
     });
-    b.on(copyBtn, "click", function() { copyText(DATA.frameworks[idx].usage).then(function(){ b.flash(copyBtn, true); }, function(){ b.flash(copyBtn, false); }); });
+    if(!b.opts.onFrameworkCode) b.on(copyBtn, "click", function() { copyText(DATA.frameworks[idx].usage).then(function(){ b.flash(copyBtn, true); }, function(){ b.flash(copyBtn, false); }); });
     
     b.sync = function() {}; // No auto-play here
     var resize = new ResizeObserver(function(){ moveInk(tabs[idx], false); }); resize.observe(el); b.cleans.push(function(){ resize.disconnect(); });

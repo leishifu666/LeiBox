@@ -1,0 +1,174 @@
+{
+  "slug": "garden-maple",
+  "name": {
+    "en": "Autumn Maple",
+    "zh": "枫叶流丹"
+  },
+  "description": {
+    "en": "Scarlet maple leaves unfurl above the composer.",
+    "zh": "红枫沿输入框上沿展开，压缩后落叶随用量回落。"
+  },
+  "keywords": "枫叶流丹 输入框花园 雷师傅 原创 LeiShiFu 上下文 用量 压缩 生长 开花 AI context composer garden 枫树 落叶 秋天",
+  "docsPath": "/docs/animations/garden-maple",
+  "detailPath": "/ai/components/garden-maple.json",
+  "markdownPath": "/ai/components/garden-maple.md",
+  "previewPath": "/assets/components/garden-maple.webp",
+  "discovery": {
+    "category": "input",
+    "useCases": [
+      "枫叶流丹",
+      "红枫沿输入框上沿展开，压缩后落叶随用量回落。",
+      "Scarlet maple leaves unfurl above the composer."
+    ],
+    "searchTerms": [
+      "Autumn Maple",
+      "枫叶流丹",
+      "输入框花园",
+      "雷师傅",
+      "原创",
+      "LeiShiFu",
+      "上下文",
+      "用量",
+      "压缩",
+      "生长",
+      "开花",
+      "AI",
+      "context",
+      "composer",
+      "garden",
+      "枫树",
+      "落叶",
+      "秋天"
+    ],
+    "visualTags": [
+      "garden",
+      "canvas",
+      "maple"
+    ],
+    "interactions": [
+      "pointer",
+      "touch",
+      "keyboard",
+      "growth",
+      "compression"
+    ],
+    "caveat": "用 percent 传入用量百分比，组件不读取对话内容。设置 stripOnly 仅显示花园条。"
+  },
+  "frameworks": [
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "preact",
+    "vanilla"
+  ],
+  "renderers": [],
+  "source": {
+    "kind": "project-source",
+    "provider": "LeiBox",
+    "implementation": "雷师傅原创 · LeiBox Composer Garden",
+    "designReference": null,
+    "designAuthor": "雷师傅",
+    "original": true,
+    "author": "雷师傅",
+    "license": "Retain source notices and design-reference attribution; no blanket license is assigned by the catalog."
+  },
+  "distribution": {
+    "canRedistributeSource": true,
+    "installFromThisSite": true,
+    "installProvider": "leibox",
+    "notice": {
+      "en": "Complete source files from this project's existing framework package. Preserve included notices and reference attribution.",
+      "zh": "提供本站已有框架代码包的完整文件，保留源码声明与设计参考署名。"
+    }
+  },
+  "packages": {
+    "react": {
+      "url": "/ai/packages/garden-maple/react.json",
+      "component": "GardenMaple",
+      "dependencies": [
+        "react",
+        "react-dom"
+      ],
+      "usage": "import { GardenMaple } from \"./GardenMaple\";\n\nexport default function App() {\n  return <GardenMaple />;\n}",
+      "files": [
+        "GardenMaple.tsx",
+        "GardenMapleEngine.js",
+        "motion-runtime.ts",
+        "GardenMapleEngine.d.ts"
+      ]
+    },
+    "vue": {
+      "url": "/ai/packages/garden-maple/vue.json",
+      "component": "GardenMaple",
+      "dependencies": [
+        "vue"
+      ],
+      "usage": "<script setup lang=\"ts\">\nimport GardenMaple from \"./GardenMaple.vue\";\n</script>\n<template><GardenMaple /></template>",
+      "files": [
+        "GardenMaple.vue",
+        "GardenMapleEngine.js",
+        "motion-runtime.ts",
+        "GardenMapleEngine.d.ts"
+      ]
+    },
+    "svelte": {
+      "url": "/ai/packages/garden-maple/svelte.json",
+      "component": "GardenMaple",
+      "dependencies": [
+        "svelte"
+      ],
+      "usage": "<script lang=\"ts\">\nimport GardenMaple from \"./GardenMaple.svelte\";\n</script>\n<GardenMaple />",
+      "files": [
+        "GardenMaple.svelte",
+        "GardenMapleEngine.js",
+        "motion-runtime.ts",
+        "GardenMapleEngine.d.ts"
+      ]
+    },
+    "solid": {
+      "url": "/ai/packages/garden-maple/solid.json",
+      "component": "GardenMaple",
+      "dependencies": [
+        "solid-js"
+      ],
+      "usage": "import { GardenMaple } from \"./GardenMaple.solid\";\n\nexport default function App() {\n  return <GardenMaple />;\n}",
+      "files": [
+        "GardenMaple.solid.tsx",
+        "GardenMapleEngine.js",
+        "motion-runtime.ts",
+        "GardenMapleEngine.d.ts"
+      ]
+    },
+    "preact": {
+      "url": "/ai/packages/garden-maple/preact.json",
+      "component": "GardenMaple",
+      "dependencies": [
+        "preact"
+      ],
+      "usage": "import { GardenMaple } from \"./GardenMaple.preact\";\n\nexport default function App() {\n  return <GardenMaple />;\n}",
+      "files": [
+        "GardenMaple.preact.tsx",
+        "GardenMapleEngine.js",
+        "motion-runtime.ts",
+        "GardenMapleEngine.d.ts"
+      ]
+    },
+    "vanilla": {
+      "url": "/ai/packages/garden-maple/vanilla.json",
+      "component": "GardenMaple",
+      "dependencies": [],
+      "usage": "import { mount } from \"./GardenMaple\";\nconst target = document.querySelector<HTMLElement>(\"#demo\")!;\nconst component = mount(target);\n// When your page or route unmounts:\n// component.destroy();",
+      "files": [
+        "GardenMaple.ts",
+        "GardenMapleEngine.js",
+        "motion-runtime.ts",
+        "GardenMapleEngine.d.ts"
+      ]
+    }
+  },
+  "instructions": {
+    "en": "Drag the percentage to grow the garden, brush the plants, or compress to reduce usage.",
+    "zh": "拖动用量滑杆让花园生长，划过花草或点「压缩」看它们收拢。"
+  }
+}

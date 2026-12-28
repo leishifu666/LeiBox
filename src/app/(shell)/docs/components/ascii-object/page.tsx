@@ -222,7 +222,7 @@ export default async function AsciiObjectPage() {
       <ComponentDoc
         title="ASCII Object"
         description={DESCRIPTION}
-        variants={[]} installation={<OriginalEffectSource slug="ascii-object" />} code={<OriginalEffectSource slug="ascii-object" code />}
+        variants={[]} code={<OriginalEffectSource slug="ascii-object" />}
         installItem="ascii-object"
         tags={["webgl", "three.js", "3D"]}
         apiReference={API_REFERENCE}

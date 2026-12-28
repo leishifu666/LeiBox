@@ -6,7 +6,7 @@ import path from 'node:path';
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:3001';
 const output = path.resolve('work/contact-submit-01-20261027');
 await fs.mkdir(output, { recursive: true });
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: 'chrome', headless: true, ignoreDefaultArgs: ['--hide-scrollbars'] });
 const results = [];
 
 function sample(root) {
@@ -39,9 +39,11 @@ try {
   });
   const dialog = page.locator('dialog[data-growing-panel="contact"]');
   const button = dialog.locator('[data-submit-button]');
+  const selectTopic = label => dialog.locator('fieldset label').filter({ hasText: label }).click();
   const open = async () => {
     await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => !!document.documentElement.dataset.locale);
+    // The font bootstrap sets locale before hydration. Wait for the client to mount.
+    await page.waitForFunction(() => document.documentElement.classList.contains('lenis'));
     await page.locator('header [data-contact-trigger="header"]').click();
     await dialog.waitFor({ state: 'visible' });
     await page.waitForTimeout(650);
@@ -70,11 +72,19 @@ try {
   await state('idle');
   await page.waitForTimeout(350);
   assert.equal((await button.evaluate(sample)).width, 104);
+  const surface = dialog.locator('[data-contact-surface]');
+  assert.equal((await surface.boundingBox()).width, 520);
+  assert.equal((await surface.boundingBox()).height, 496);
+  assert.equal((await dialog.locator('textarea').boundingBox()).height, 112);
+  const link = dialog.locator('[name="url"]');
+  assert.equal((await link.boundingBox()).height, 44);
+  assert.equal(await link.evaluate(node => node.required), false);
+  assert((await link.boundingBox()).y > (await dialog.locator('textarea').boundingBox()).y);
 
   await button.click();
   await state('invalid');
   assert.equal(posts.length, 0);
-  assert(await dialog.locator('[name="message"]').evaluate(node => document.activeElement === node));
+  assert(await dialog.locator('textarea').evaluate(node => document.activeElement === node));
   await page.waitForTimeout(450);
   const repeatedFeedback = await button.evaluate(async node => {
     const frames = [], start = performance.now();
@@ -93,16 +103,31 @@ try {
   await button.click();
   assert(await dialog.locator('[name="url"]').evaluate(node => document.activeElement === node));
   assert.equal(posts.length, 0);
-  await dialog.locator('[name="url"]').fill('');
-  await dialog.locator('fieldset label').nth(1).click();
+  await dialog.locator('[name="url"]').fill('https://example.test/reference');
+  await selectTopic('投稿组件');
+  assert.equal(await dialog.locator('[name="email"]').inputValue(), 'reader@example.test');
+  assert.equal(await dialog.locator('[name="url"]').inputValue(), '');
+  assert.equal(await dialog.locator('textarea').inputValue(), '');
+  assert.equal((await surface.boundingBox()).height, 496);
+  assert(await link.evaluate(node => node.required));
+  assert((await link.boundingBox()).y < (await dialog.locator('textarea').boundingBox()).y);
+  await dialog.locator('textarea').fill('这个交互适合用来展示组件的多种状态。');
+  await selectTopic('留言');
+  assert.equal(await dialog.locator('[name="url"]').inputValue(), 'https://example.test/reference');
+  assert.match(await dialog.locator('textarea').inputValue(), /验证提交按钮/);
+  await selectTopic('投稿组件');
   await button.click();
   assert.equal(await dialog.locator('[name="url"]').getAttribute('aria-invalid'), 'true');
+  assert(await link.evaluate(node => node === document.activeElement));
   assert.equal(posts.length, 0);
   await dialog.locator('[name="url"]').fill('https://example.test/component');
   await dialog.locator('[name="name"]').fill('测试访客');
   const before = await button.boundingBox();
   await button.click();
   const failedRoute = await waitPost();
+  assert.equal(posts[0].topic, 'submission');
+  assert.equal(posts[0].message, '这个交互适合用来展示组件的多种状态。');
+  assert.equal(posts[0].url, 'https://example.test/component');
   await state('loading');
   await page.waitForTimeout(550);
   const sending = await button.evaluate(sample);
@@ -132,6 +157,34 @@ try {
   assert.deepEqual(posts[0], posts[1], 'retry preserves the exact form payload');
   await page.screenshot({ path: path.join(output, 'success-1440-light.png') });
   results.push({ checking: true, fieldValidation: true, requiredSubmissionLink: true, duplicatePrevention: true, serverFailure: true, retry: true, payloadPreserved: true, fastResponse: true });
+
+  // At the top of the page a broken sticky header is indistinguishable from a pinned one.
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  const homeSubmit = page.locator('#contact [data-contact-topic="submission"]');
+  await homeSubmit.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const reveal = page.locator('#contact .reveal[data-in-view]');
+  await reveal.waitFor();
+  await reveal.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)));
+  const position = () => page.evaluate(() => ({
+    header: document.querySelector('.site-header').getBoundingClientRect().top,
+    scroll: window.scrollY,
+  }));
+  const start = await position();
+  assert(start.scroll > 0 && start.header === 0);
+  const origin = await homeSubmit.boundingBox();
+  await page.mouse.click(origin.x + origin.width / 2, origin.y + origin.height / 2);
+  await dialog.waitFor({ state: 'visible' });
+  assert.deepEqual(await position(), start, 'opening from the bottom must not uncover content behind the header');
+  assert(await dialog.locator('input[value="submission"]').isChecked());
+  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(650);
+  assert.deepEqual(await position(), start, 'the background stays still while the form is open');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  assert.deepEqual(await position(), start);
+  assert(await homeSubmit.evaluate(node => node === document.activeElement));
+  results.push({ homeSubmissionHeaderStable: true, homeSubmissionFocusRestored: true });
 
   await open();
   await state('idle');
@@ -167,6 +220,37 @@ try {
     assert.equal(url.searchParams.get('body'), '组件 & motion');
   }
   results.push({ serviceUnavailableStopsLoading: true, emailFallbackRetained: true });
+
+  // A scrollbar used to consume only the form's right inset, not the toolbar's.
+  for (const [width, height] of [[1440, 900], [375, 560], [375, 460]]) {
+    await page.setViewportSize({ width, height });
+    for (const value of ['投稿组件', '留言']) {
+      await selectTopic(value);
+      const layout = await dialog.evaluate(root => {
+        const box = selector => root.querySelector(selector).getBoundingClientRect();
+        const text = box('textarea'), email = box('[name=email]'), name = box('[name=name]');
+        const body = root.querySelector('textarea').closest('form > div');
+        return {
+          left: [box('fieldset').left, text.left, email.left, box('[name=url]').left],
+          right: [box('.panel-close').right, text.right, name.right, box('footer a').right],
+          footerVisible: box('footer').bottom <= innerHeight - 16,
+          row: [email.top, name.top, email.width, name.width],
+          overflow: body.scrollHeight > body.clientHeight,
+        };
+      });
+      assert.equal(new Set(layout.left).size, 1);
+      assert.equal(new Set(layout.right).size, 1);
+      assert.equal(layout.overflow, width === 375);
+      assert(layout.footerVisible);
+      if (width === 1440) {
+        assert.equal(layout.row[0], layout.row[1]);
+        assert.equal(layout.row[2], layout.row[3]);
+      }
+    }
+  }
+  await dialog.locator('[name=name]').focus();
+  assert(await dialog.evaluate(root => root.querySelector('[name=name]').getBoundingClientRect().bottom <= root.querySelector('footer').getBoundingClientRect().top));
+  results.push({ contactAlignment: true, shortScreenFocus: true });
 
   getMode = 'ready';
   for (const width of [375, 768, 1440]) {

@@ -14,7 +14,12 @@ import { SITE_URL } from "@/lib/site-url";
 import { FONT_BOOTSTRAP_SCRIPT } from "@/lib/site-fonts";
 const DESCRIPTION =
   "LeiBox is a personal collection of UI inspiration, interaction experiments and design references for learning and research.";
-
+const SHARE_IMAGE = {
+  url: "/leibox-og.png?v=hills-20261226",
+  width: 1200,
+  height: 630,
+  alt: "LeiBox — 为你的页面，挑一箱好玩的组件",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -55,11 +60,11 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "LeiBox",
     locale: "zh_CN",
-    images: [{ url: "/leibox-og.png?v=ei-20261023", width: 1200, height: 630, alt: "LeiBox" }],
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/leibox-og.png?v=ei-20261023"],
+    images: [SHARE_IMAGE],
   },
   icons: {
     // Separate static marks prevent the browser from reusing the opposite theme's cached pixels.
@@ -96,7 +101,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: FONT_BOOTSTRAP_SCRIPT }} />
       </head>
-      <body className="flex min-h-full flex-col bg-background text-foreground">
+      <body id="page-top" className="flex min-h-full flex-col bg-background text-foreground">
         <ThemeProvider>
           <ThemeFavicon />
           <LanguageProvider><UrlStateProvider><LogoTransitionProvider><ComponentEntryTransition>{children}</ComponentEntryTransition></LogoTransitionProvider></UrlStateProvider></LanguageProvider>

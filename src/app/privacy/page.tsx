@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageMain } from "@/components/common/page-main";
 import { T } from "@/components/common/language-provider";
 import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
@@ -6,7 +7,7 @@ import { Footer } from "@/components/landing/footer";
 export const metadata: Metadata = { title: "LeiBox 隐私政策", description: "雷师傅的 LeiBox 网站如何处理留言与投稿、浏览器偏好、组件演示和第三方服务。", alternates: { canonical: "/privacy" } };
 
 export default function PrivacyPage() {
-  return <><Navbar /><main className="legal-page page-enter flex flex-1 flex-col">
+  return <><Navbar /><PageMain className="legal-page page-enter flex flex-1 flex-col">
     <article className="mx-auto w-full max-w-2xl px-5 pt-28 pb-24 text-[15px] leading-7 text-muted-foreground sm:px-8 sm:pt-36">
       <h1 className="text-3xl font-medium tracking-tighter text-foreground sm:text-4xl"><T>Privacy policy</T></h1>
       <p className="mt-4 text-sm"><T>Last updated: October 22, 2026</T></p>
@@ -26,5 +27,5 @@ export default function PrivacyPage() {
       <p className="mt-3"><T>You can browse without submitting a message. To ask about information you sent, request a correction, or ask me to remove a message from my mailbox, contact the address below. I will check the request and handle information within my control; third-party providers may retain records under their own policies.</T></p>
       <p className="mt-3"><T>I will update this page when the website’s information-handling features change. The date above identifies the current version.</T></p>
       <p className="mt-3"><a className="text-foreground underline underline-offset-4" href="mailto:leir0491@gmail.com">leir0491@gmail.com</a></p>
-    </article><Footer /></main></>;
+    </article><Footer /></PageMain></>;
 }

@@ -708,7 +708,9 @@ export function interactionPreviewCss(slug: string) {
 }
 
 export function interactionPreviewDocument(source: string, slug: string) {
-  if (slug === 'model-ring-lookbook') source = source.replace(/<html\b/i, '<html data-leibox-motion-preview');
+  // Type studies get real wheel input from the card link, never synthetic events.
+  if (slug.startsWith("type-")) return source.replace(/<html\b/i, "<html data-leibox-motion-preview");
+  if (slug.startsWith('entrance-') || slug === 'model-ring-lookbook' || slug === 'focus-switch') source = source.replace(/<html\b/i, '<html data-leibox-motion-preview');
   const library = source.includes("data-leibox-library");
   if (library || slug === "liquid-glass-navigation" || slug === "window-shade-theme" || slug === "optical-glass-cards" || slug === "perforated-stamp-cards" || slug === "elemental-card-carousel" || slug === "image-dust-disintegration" || slug === "retro-computer-cord" || slug === "distortion-waves" || slug === "pixel-toggle" || slug === "image-accordion" || slug === "image-compare" || slug === "card-swap" || slug === "multi-cursor-builder" || slug === "album-cover-tunnel" || slug === "stacked-metadata" || slug === "transfer-glow" || slug === "matcha-powder-reveal" || slug === "shader-flood") source = source.replace(/<html\b/i, "<html data-leibox-motion-preview");
   const script = library ? "" : slug === "focus-switch" ? `
@@ -737,7 +739,7 @@ export function interactionPreviewDocument(source: string, slug: string) {
   const scheduler = `<script>(() => {
     const request = window.requestAnimationFrame.bind(window);
     const cancel = window.cancelAnimationFrame.bind(window);
-    const queue = new Map(); let next = 0, frame = 0, last = 0;
+    const queue = new Map(); let next = 0, frame = 0, last = 0, paused = false;
     const tick = now => {
       frame = 0;
       if (now - last >= 1000 / 30 - .5) {
@@ -748,12 +750,18 @@ export function interactionPreviewDocument(source: string, slug: string) {
     };
     window.requestAnimationFrame = callback => {
       const id = ++next; queue.set(id, callback);
-      if (!frame) frame = request(tick);
+      if (!paused && !frame) frame = request(tick);
       return id;
     };
     window.cancelAnimationFrame = id => {
       queue.delete(id); if (!queue.size && frame) { cancel(frame); frame = 0; }
     };
+    addEventListener('message', event => {
+      if (event.source !== parent || event.data?.type !== 'leibox-preview-pause') return;
+      paused = event.data.paused === true;
+      if (paused && frame) { cancel(frame); frame = 0; }
+      if (!paused && queue.size && !frame) frame = request(tick);
+    });
   })();</script>`;
   return source
     .replace(/@import\s+url\(['"]?https:\/\/fonts\.googleapis\.com[^)]*\)\s*;/gi, '')

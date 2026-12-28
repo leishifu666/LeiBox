@@ -3,13 +3,16 @@ Description=Expire unused LeiBox build assets and release backups
 
 [Service]
 Type=oneshot
-# Root is required for assets retained from older publishers with root-owned directories.
+User=www
+Group=www
 WorkingDirectory=/opt/ProJect/leibox
-ExecStart=/usr/bin/python3 /opt/ProJect/leibox/scripts/leibox-release-cleanup.py --root /opt/ProJect/leibox --apply
+ExecStart=/usr/bin/python3 -I -B /usr/local/libexec/leibox-release-cleanup.py --root /opt/ProJect/leibox --apply
 Nice=10
 IOSchedulingClass=idle
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectHome=true
 ProtectSystem=strict
-ReadWritePaths=/opt/ProJect/leibox
+ReadWritePaths=/opt/ProJect/leibox/.releases /opt/ProJect/leibox/backups
+ReadWritePaths=-/opt/ProJect/leibox/out/_next/static -/opt/ProJect/leibox/out/doc-assets
+ReadWritePaths=-/opt/ProJect/leibox/out/assets/optimized -/opt/ProJect/leibox/out/assets/motion -/opt/ProJect/leibox/out/motion-frameworks

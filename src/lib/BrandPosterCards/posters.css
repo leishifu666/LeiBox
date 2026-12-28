@@ -1,0 +1,137 @@
+.bp-scene {
+  width: 100%;
+  height: var(--motion-height, 675px);
+  background: #fff;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.bp-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(100% / 56);
+  width: min(90cqw, 209cqh, 1344px);
+}
+.bp-card {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  text-align: left;
+  color: #fffdf5;
+  background: #090f45;
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.bp-card[data-index="1"] { background: #31080a }
+.bp-card[data-index="2"] { background: #100d11 }
+.bp-card > * { position: absolute; pointer-events: none }
+.bp-photo {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bp-card[data-index="1"] .bp-photo { transform-origin: 74% center }
+.bp-photo[data-state="error"] { visibility: hidden }
+.bp-heading {
+  left: 6.713%;
+  top: 2.431%;
+  display: flex;
+  align-items: start;
+  font: 28.4722cqw/1 LBPosterLatin, 'Times New Roman', serif;
+  letter-spacing: -1.644cqw;
+  white-space: nowrap;
+  transform-origin: left top;
+}
+.bp-card[data-index="1"] .bp-heading {
+  left: 5.787%;
+  top: 2.778%;
+  font-size: 24.537cqw;
+  letter-spacing: -1.25cqw;
+}
+.bp-card[data-index="2"] .bp-heading {
+  left: 6.944%;
+  top: 2.257%;
+  font-size: 28.704cqw;
+  letter-spacing: -1.458cqw;
+}
+.bp-number {
+  position: relative;
+  font-size: 4.861cqw;
+  line-height: 1.143;
+  letter-spacing: -.139cqw;
+  margin: 1.85cqw 0 0 1.85cqw;
+}
+.bp-card[data-index="1"] .bp-number { margin: 1.389cqw 0 0 .926cqw }
+.bp-card[data-index="2"] .bp-number { margin: 2.083cqw 0 0 2.778cqw }
+.bp-subtitle {
+  top: 4.167%;
+  right: 5.556%;
+  width: 1em;
+  font: 10.1852cqw/1.02273 LBPosterHan, 'Songti SC', SimSun, serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transform-origin: right top;
+}
+.bp-logo {
+  width: 28.4722%;
+  height: 7.36%;
+  bottom: 4.1%;
+  left: 5.556%;
+  object-fit: contain;
+  object-position: left center;
+}
+.bp-symbol {
+  width: 12.963%;
+  height: 6.25%;
+  bottom: 4.514%;
+  right: 5.556%;
+  object-fit: contain;
+}
+.bp-copy {
+  inset: auto 0 13%;
+  padding: 2.8% 5.556%;
+  font: 4cqw/1.34 Arial, sans-serif;
+  background: #090b13dc;
+  overflow-wrap: anywhere;
+}
+.bp-copy:empty { display: none }
+.bp-card:focus-visible { outline: 2px solid #111; outline-offset: -2px }
+.bp-card:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 3px solid white;
+}
+.bp-card[aria-pressed="true"] .bp-number::after {
+  content: '';
+  display: block;
+  margin: 1.1cqw auto 0;
+  width: 2cqw;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: currentColor;
+}
+@container (max-width: 660px) and (max-aspect-ratio: 6/5) {
+  .bp-row {
+    --card-width: min(81cqw, 66cqh, 432px);
+    display: flex;
+    gap: 4cqw;
+    width: 100cqw;
+    padding: 6px calc((100cqw - var(--card-width)) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
+  }
+  .bp-card { flex: 0 0 var(--card-width); scroll-snap-align: center }
+}

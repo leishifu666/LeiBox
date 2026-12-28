@@ -7,6 +7,8 @@ import { useContext, useLayoutEffect, useRef } from "react";
 import { LogoTransitionContext } from "@/components/common/logo-transition-provider";
 import { cn } from "@/lib/utils";
 
+export const SITE_LOGO_SRC = "/leibox-logo.svg?v=ei-20261023";
+
 export function SiteLogo({ className, navigation = false }: { className?: string; navigation?: boolean }) {
   const ref = useRef<HTMLImageElement>(null);
   const transition = useContext(LogoTransitionContext);
@@ -21,7 +23,7 @@ export function SiteLogo({ className, navigation = false }: { className?: string
   return (
     <Image
       ref={ref}
-      src="/leibox-logo.svg?v=ei-20261023"
+      src={SITE_LOGO_SRC}
       alt="LeiBox"
       width={604}
       height={208}

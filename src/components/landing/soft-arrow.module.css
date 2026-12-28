@@ -6,6 +6,10 @@
   background-image: url("../../../public/landing/soft-arrow/black-loop.webp");
 }
 
+:global([data-cta="06"]) .arrow {
+  background-image: url("../../../public/landing/soft-arrow/silver-loop.webp");
+}
+
 @media (prefers-reduced-motion: reduce) {
   .arrow {
     background-image: url("../../../public/landing/soft-arrow/silver.webp");
@@ -13,5 +17,9 @@
 
   :global(.dark) .arrow {
     background-image: url("../../../public/landing/soft-arrow/black.webp");
+  }
+
+  :global([data-cta="06"]) .arrow {
+    background-image: url("../../../public/landing/soft-arrow/silver.webp");
   }
 }
