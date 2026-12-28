@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {deploymentGitOptions} from './git-options.mjs';
 import {verifyPublicRelease} from './public-verification.mjs';
+import {changedRoutePaths} from './route-purge.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const args=process.argv.slice(2),dry=args.includes('--prepare-only'),checkOnly=args.includes('--check');
 if(args.length===1&&args[0]==='--help'){
@@ -36,6 +37,12 @@ async function main(){
 try{
  if(args.some(arg=>!['--prepare-only','--check'].includes(arg))||(dry&&checkOnly))throw new Error('Use --check or --prepare-only, or no flags. See --help.');
  const config=JSON.parse(await fs.readFile(path.join(root,'.deploy/server.json'),'utf8'));
+ const purgeAdapter=config.routePurgeScript ? path.resolve(root,config.routePurgeScript) : null;
+ if(purgeAdapter)await fs.access(purgeAdapter);
+ if(purgeAdapter===path.join(root,'scripts/deploy/purge-tencent-cdn.mjs')){
+  if(new URL(config.siteUrl).origin!=='https://leibox.pantoria.cn')throw new Error('Unexpected Tencent CDN origin');
+  await run('tccli',['--version'],{capture:true,signal:AbortSignal.timeout(10000)});
+ }
  if(!/^[a-zA-Z0-9._-]+$/.test(config.host)||!/^\w[\w-]*$/.test(config.user)||!Number.isInteger(config.port)||config.port<1||config.port>65535)throw new Error('Invalid SSH target');
  const key=path.resolve(config.key.replace(/^~(?=[/\\])/,os.homedir())),known=path.resolve(config.knownHosts.replace(/^~(?=[/\\])/,os.homedir()));
  await fs.access(key);await fs.access(known);
@@ -79,6 +86,9 @@ try{
  // Read site files from the commit and use the publisher paired with the installed receiver.
  await run(config.python||'python',['scripts/deploy/package.py',source,folder,commit,release]);
  const manifest=JSON.parse(await fs.readFile(path.join(folder,'release-manifest.json'),'utf8'));
+ const purgePaths=changedRoutePaths(manifest);
+ const purgeFile=path.join(folder,'route-purge.json');
+ await fs.writeFile(purgeFile,JSON.stringify({origin:new URL(config.siteUrl).origin,release,paths:purgePaths},null,2));
  if(dry){console.log(`Prepared and checked: ${folder}`);return;}
  if(await run('git',['rev-parse','HEAD'],{capture:true})!==commit)throw new Error('HEAD changed during the build; rerun deployment');
  if(await remoteRevision()===commit)console.log('GitHub main already contains this revision.');
@@ -87,6 +97,11 @@ try{
  const receipt=JSON.parse(output);if(receipt.commit!==commit)throw new Error('Server returned the wrong revision');
  if(receipt.archiveSha256!==sha256(await fs.readFile(path.join(folder,'release.tar.gz'))))throw new Error('Server received a different archive');
  await fs.writeFile(path.join(folder,'receipt.json'),JSON.stringify(receipt,null,2));
+ if(purgePaths.length && purgeAdapter) {
+  await run(process.execPath,[purgeAdapter,purgeFile],{signal:AbortSignal.timeout(120000)});
+ } else if(purgePaths.length) {
+  console.log(`CDN purge adapter not configured. Changed route paths: ${purgeFile}`);
+ }
  const readPublic=route=>async fresh=>{
   const response=await publicGet(config.siteUrl,route,fresh);
   return {status:response.status,hash:sha256(Buffer.from(await response.arrayBuffer()))};

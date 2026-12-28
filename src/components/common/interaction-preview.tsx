@@ -6,6 +6,7 @@ import { motionDocuments } from "@/lib/motion-document";
 import { hasSiteNativePreview, siteMotionUrl, usesViewportMotionPlayback } from "@/lib/site-motion";
 import { lazyPreview } from "./lazy-preview";
 import { observePreview, type Playback } from "./preview-playback";
+import { saveDataEnabled } from "@/lib/component-navigation";
 
 const PreviewScene = lazyPreview(() => import("./preview-scene").then(module => module.default));
 
@@ -72,24 +73,10 @@ export function InteractionPreview({ slug, poster, posterSizes, source, width, h
     const blur = (event: FocusEvent) => {
       if (!card.contains(event.relatedTarget as Node | null)) { focused = false; update(); }
     };
-    const navigate = (event: MouseEvent | KeyboardEvent) => {
-      if (event instanceof KeyboardEvent && event.key !== "Enter") return;
-      if (event instanceof MouseEvent && event.button !== 0) return;
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
-      if (link && link.origin === location.origin && link.pathname.endsWith(`/${slug}`)) {
-        // A fast press can beat the hover timer. Let the detail own that first
-        // request instead of starting it on a card that is about to unmount.
-        window.clearTimeout(hoverTimer);
-        motionDocuments.prepareNavigation(siteMotionUrl(slug));
-      }
-    };
     card.addEventListener("pointerenter", enter);
     card.addEventListener("pointerleave", leave);
     card.addEventListener("focusin", focus);
     card.addEventListener("focusout", blur);
-    card.addEventListener("pointerdown", navigate, true);
-    card.addEventListener("keydown", navigate, true);
     return () => {
       window.clearTimeout(hoverTimer);
       subscription.disconnect();
@@ -98,8 +85,6 @@ export function InteractionPreview({ slug, poster, posterSizes, source, width, h
       card.removeEventListener("pointerleave", leave);
       card.removeEventListener("focusin", focus);
       card.removeEventListener("focusout", blur);
-      card.removeEventListener("pointerdown", navigate, true);
-      card.removeEventListener("keydown", navigate, true);
     };
   }, [slug, viewportPlayback, interactive]);
 
@@ -118,9 +103,9 @@ export function InteractionPreview({ slug, poster, posterSizes, source, width, h
   }, [active]);
 
   useEffect(() => {
-    if (!active || !source || siteSlug) return;
+    if (!active || !source || siteSlug || saveDataEnabled()) return;
     let current = true;
-    const lease = motionDocuments.acquire(siteMotionUrl(slug, !interactive));
+    const lease = motionDocuments.acquire(siteMotionUrl(slug, !interactive), { preview: !interactive });
     lease.promise.then(
       text => { if (current) setHtml(text); },
       () => { /* Retain the poster if the source cannot be loaded. */ },

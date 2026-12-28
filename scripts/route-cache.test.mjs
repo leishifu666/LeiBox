@@ -60,3 +60,37 @@ test('real gzip wire bytes decode to the identity route and preserve validators 
   assert.equal(disabled.headers['content-encoding'],undefined);
  }
 });
+
+test('RSC-only rollout shares just explicit anonymous files with the single permitted edge cookie', async t => {
+ const socket=createServer();
+ await new Promise(resolve=>socket.listen(0,'127.0.0.1',resolve));
+ const port=socket.address().port;
+ await new Promise(resolve=>socket.close(resolve));
+ const proc=spawn(process.execPath,['scripts/serve-local.mjs'],{env:{...process.env,PORT:String(port),PUBLIC_ROUTE_CACHE_SECONDS:'0',EXPORTED_ROUTE_CACHE_SECONDS:'0',EXPORTED_RSC_CACHE_SECONDS:'30',EXPORTED_RSC_ALLOW_SL_SESSION:'true'},stdio:['ignore','pipe','inherit']});
+ t.after(()=>proc.kill());
+ await new Promise((resolve,reject)=>{
+  proc.once('error',reject);
+  proc.once('exit',code=>reject(new Error('Preview exited '+code)));
+  proc.stdout.once('data',resolve);
+ });
+ const get=(url,headers={})=>fetch('http://127.0.0.1:'+port+url,{headers});
+ for(const route of ['/components.txt','/components/__next.!KHNoZWxsKQ.components.__PAGE__.txt?_rsc=test','/docs/animations/glass-folder/__next._tree.txt']){
+  const anonymous=await get(route);
+  const edge=await get(route,{rsc:'1',cookie:'sl-session=example','next-router-prefetch':'1'});
+  assert.equal(edge.headers.get('cache-control'),'public,max-age=0,s-maxage=30,must-revalidate');
+  assert.match(edge.headers.get('content-type'),/text\/x-component/);
+  assert.equal(await anonymous.text(),await edge.text());
+ }
+ for(const url of ['/components','/components.html']) {
+  assert.equal((await get(url)).headers.get('cache-control'),'no-cache');
+  assert.equal((await get(url,{cookie:'sl-session=test'})).headers.get('cache-control'),'no-store');
+ }
+ for (const headers of [{cookie:'sl-session=test; login=private'},{cookie:'sl-session=a; sl-session=b'},{cookie:'other=test'},{cookie:'sl-session='},{cookie:'sl-session=test',authorization:'Bearer test'},{cookie:'sl-session=test',range:'bytes=0-9'}]){
+  assert.equal((await get('/components.txt',headers)).headers.get('cache-control'),'no-store');
+ }
+ for(const path of ['/components?_rsc=test','/components.txt?filter=private','/404.txt','/api/missing']){
+  assert.equal((await get(path,{cookie:'sl-session=test'})).headers.get('cache-control'),'no-store',path);
+ }
+ const disabled=await fetch(base+'/components.txt',{headers:{cookie:'sl-session=test'}});
+ assert.equal(disabled.headers.get('cache-control'),'no-store');
+});

@@ -5,11 +5,13 @@
 `scripts/serve-local.mjs` 服务 Next 静态导出的 `out/`。压缩和缓存可分别启用，不需要第三方运行时依赖。
 
 - 默认不缓存未版本化页面和导出 RSC：`no-cache` 保留重验证。
-- `EXPORTED_ROUTE_CACHE_SECONDS=30` 为显式导出 `.txt` 和 `.html` URL 开启边缘短缓存；普通 robots.txt 不属于 RSC。
+- 首次灰度设置 `EXPORTED_RSC_CACHE_SECONDS=30`，仅对公开路由 `.txt` 生效，包括根文件、嵌套分段和平铺别名。普通 robots.txt 不属于 RSC。
+- `EXPORTED_ROUTE_CACHE_SECONDS` 兼容旧部署，控制显式 `.html` 和未单独指定 TTL 的导出 RSC。仅灰度 RSC 时保持为 0。
 - `PUBLIC_ROUTE_CACHE_SECONDS=30` 为无扩展名 HTML 开启边缘短缓存。只有 CDN 表示隔离和实际 TTL 都验证通过后才能使用。
-- 两个开关默认均为 0，范围 0–60。启用后响应为 `public,max-age=0,s-maxage=30,must-revalidate`：浏览器重验证，边缘短缓存，不主动允许过期副本延长有效期。
+- TTL 默认均为 0，范围 0–60 秒。配置 30 秒时响应为 `public,max-age=0,s-maxage=30,must-revalidate`，浏览器重验证，边缘短缓存。
 - 页面 URL 上的 `RSC: 1` 或 `_rsc` 优先解析导出的 `.txt`，这些同 URL 表示不缓存。其他路由表示头也禁止缓存；显式文件 URL 内容由路径确定，不受这些头影响。
-- 页面/RSC 的 Cookie、Authorization、Range 请求，以及 API、错误、私有点目录，禁止缓存。`/404.html` 和 `/404.txt` 返回404/no-store。其他公共静态资源沿用原策略，哈希资源一年 immutable；AI catalog保留no-cache。
+- 默认禁止缓存带 Cookie 的页面和 RSC。确认 `sl-session` 仅由边缘使用且不影响公共导出文件内容后，可设置 `EXPORTED_RSC_ALLOW_SL_SESSION=true`。只有 RSC 短缓存已启用、URL 显式指向导出 RSC 且只有一个非空 `sl-session` 时才放行。其他 Cookie、Authorization、Range、API、错误和私有目录继续绕过。边缘必须同步设置读写绕过，不能共享 Set-Cookie。
+- 哈希资源最长七天（604800 秒）。静态托管配置的普通媒体最多一天新鲜期加六天后台重验证。CDN 同时限制浏览器及节点 TTL，不允许额外延长旧副本。切换后刷新旧的长缓存对象，已下发给浏览器的一年缓存无法远程缩短，必要时更换资源 URL。
 - 可压缩文本 >=1024 字节时按 Accept-Encoding 实际 gzip。保留弱 ETag、Last-Modified、304；Range 返回原始字节，不 gzip。压缩前后表示共享弱 ETag，Vary 包含 Accept-Encoding。
 
 ## CDN 必须满足的条件
@@ -22,7 +24,16 @@
 4. 无扩展名 HTML 必须对 RSC、Next-Router-State-Tree、Next-Router-Prefetch、Next-Url 表示头，以及 `_rsc` 查询，执行读取和写入双向绕过，或实证这些字段进入缓存键。仅转发 Vary 不足以保证隔离。
 5. 开启前先清除旧规则留在相关路由上的缓存。发布只刷新本次变化或退役的路由，不清空全站静态资源缓存。哈希资源跟随页面正确发布，保留已有资源退役规则。
 
-若边缘规则或TTL无法验证，两个缓存开关保持0，可独立发布gzip和路由解析修正。
+若边缘规则或 TTL 无法验证，三个 TTL 保持 0，Cookie 例外保持关闭。隔离路径验证通过后，首批仅开启以下组合。
+
+```dotenv
+PUBLIC_ROUTE_CACHE_SECONDS=0
+EXPORTED_ROUTE_CACHE_SECONDS=0
+EXPORTED_RSC_CACHE_SECONDS=30
+EXPORTED_RSC_ALLOW_SL_SESSION=true
+```
+
+用新浏览器会话复测 `npm run test:navigation`，通过 `TEST_BASE_URL` 指定站点。报告保存在 `.tmp/navigation-*.json`，只记录有无 Cookie，不保存其值。对照 `npm run test:network -- --base https://leibox.pantoria.cn` 的匿名请求，检查根 RSC 和平铺分段的响应类型、缓存状态和首字节耗时。真实过期与更新仍需在隔离路径上替换文件后验证。
 
 ## 发布与回滚
 
@@ -34,7 +45,7 @@
 
 部署公网核对接受有限的边缘旧版本窗口：普通URL若恰好等于发布前基线摘要，先通过fresh query证明新内容正确，再最多65秒轮询普通URL。普通页面、配对根RSC及退役页都要核对。未知内容、fresh错误、未收敛仍报错，不能用请求参数绕过后的成功冒充普通URL更新成功。
 
-回滚时将两个缓存开关设0、正常重启，移除新增边缘规则并刷新受影响路由缓存。必要时恢复备份的运行脚本及Nginx include，语法检查后重载；无需回退哈希资源策略。
+回滚时将三个 TTL 设为 0，关闭 Cookie 例外，正常重启，移除新增边缘规则并刷新受影响路由缓存。必要时恢复备份的运行脚本及 Nginx include，语法检查后重载。保留七天静态资源上限。
 
 ## 验收
 
@@ -43,7 +54,7 @@
 - 连续请求同一个显式 `.txt?_rsc=固定值`，验证Miss→Hit；等待超过TTL，确认源站已更新的时间戳/摘要真正更新。普通 `.txt` 和嵌套 `__next.*.txt` 都要测。
 - 先热缓存普通HTML，再对同URL发送RSC:1（不带query），反向顺序再测。Content-Type和内容必须始终正确；同时测试 `_rsc` 和其他路由表示头。
 - 比较gzip解压内容与identity；同ETag返回304，Range bytes=0-9返回206且为10个原始字节。
-- 检查API、错误、Cookie/Authorization页面请求不会读到匿名缓存；哈希JS/字体仍一年缓存。
+- 检查API、错误、Cookie/Authorization页面请求不会读到匿名缓存；哈希JS/字体仍七天缓存。
 - 发布后核对普通与预取路由，检查旧版本已打开页面的导航。
 
 本地命令：`node --test scripts/route-cache.test.mjs scripts/resource-cache.test.mjs scripts/deploy/test_server.mjs scripts/deploy/public-verification.test.mjs`。这些测试不等于Nginx或腾讯配置已应用。

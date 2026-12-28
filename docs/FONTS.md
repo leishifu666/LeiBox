@@ -10,6 +10,8 @@
 
 ## 更新字库
 
+性能优化保留上述原始字体文件。带哈希的自托管分片已配置七天 immutable 缓存，本地预览、Netlify 和静态资源 headers 保持一致；没有为减小体积而裁剪、修改或重新编码 MiSans。
+
 日常开发和构建直接使用仓库中的 WOFF2 文件。新增中文文案后，如需刷新界面字库，从 [Adobe 原仓库](https://github.com/adobe-fonts/source-han-sans/blob/release/Variable/TTF/Subset/SourceHanSansCN-VF.ttf) 取得 2.005 版可变字体。脚本会校验源文件的 SHA-256。使用 Python 3.10 或更高版本，生成这一版时使用了 fontTools 4.67.0 和 Brotli 1.2.0。
 
 ```sh

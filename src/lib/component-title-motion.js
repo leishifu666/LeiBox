@@ -37,8 +37,7 @@ export function mountTitleLayout(node, layout, gsap) {
     whiteSpace: 'normal', overflow: 'visible',
   });
   gsap.set(node, { x: layout.rect.x, y: layout.rect.y, width: layout.rect.width, height: layout.rect.height, scale: 1 });
-  const measured = [];
-  for (const glyph of layout.glyphs) {
+  const spans = layout.glyphs.map(glyph => {
     const span = node.ownerDocument.createElement('span');
     span.textContent = glyph.text;
     Object.assign(span.style, {
@@ -48,15 +47,22 @@ export function mountTitleLayout(node, layout, gsap) {
       fontWeight: layout.fontWeight, lineHeight: layout.lineHeight,
       letterSpacing: layout.letterSpacing,
     });
-    node.append(span);
+    return span;
+  });
+  // Attach once, measure the complete run, then write transforms. Alternating
+  // append/read for every grapheme forced the browser to lay out each prefix.
+  node.append(...spans);
+  const measured = spans.map(span => {
     const range = node.ownerDocument.createRange();
     range.selectNodeContents(span);
     const textRect = range.getBoundingClientRect();
     const spanRect = span.getBoundingClientRect();
-    const offset = { x: textRect.left - spanRect.left, y: textRect.top - spanRect.top };
-    measured.push(offset);
+    return { x: textRect.left - spanRect.left, y: textRect.top - spanRect.top };
+  });
+  spans.forEach((span, index) => {
+    const glyph = layout.glyphs[index], offset = measured[index];
     gsap.set(span, { x: glyph.x - offset.x, y: glyph.y - offset.y });
-  }
+  });
   offsets.set(node, measured);
 }
 

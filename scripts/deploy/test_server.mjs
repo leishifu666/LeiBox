@@ -41,3 +41,50 @@ test('help and invalid release modes exit before any connection or publication',
     assert.equal(result.stdout, '');
   }
 });
+
+test('CDN invalidation lists only changed or retired Flight files including flat aliases', async () => {
+  const { changedRoutePaths } = await import('./route-purge.mjs');
+  const paths = changedRoutePaths({
+    files: [
+      { path: 'out/components.html', included: false },
+      { path: 'out/components.txt', included: true },
+      { path: 'out/components/__next._head.txt', included: false },
+      { path: 'out/robots.txt', included: true },
+      { path: 'out/assets/motion/ignore.html', included: true },
+      { path: 'out/docs/animations/a/__next.!shell/docs/$d$slug/__PAGE__.txt', included: true },
+    ],
+    retired: [{ path: 'out/docs/old.html' }, { path: 'out/docs/old.txt' }, { path: 'out/docs/old/__next._tree.txt' }],
+  });
+  assert.deepEqual(paths, [
+    '/components.txt',
+    '/docs/animations/a/__next.!shell.docs.$d$slug.__PAGE__.txt',
+    '/docs/animations/a/__next.!shell/docs/$d$slug/__PAGE__.txt',
+    '/docs/old.txt',
+    '/docs/old/__next._tree.txt',
+  ]);
+});
+
+test('Tencent CDN adapter validates the target and batches URL-only refreshes without a shell', async () => {
+  const { purgeTencentRoutes } = await import('./purge-tencent-cdn.mjs');
+  const origin = 'https://leibox.pantoria.cn';
+  const paths = Array.from({ length: 450 }, (_, i) => '/docs/animations/example-' + i + '/__next.!shell.docs.$d$slug.__PAGE__.txt');
+  const submitted = [];
+  let calls = 0;
+  const execute = async (command, args, options) => {
+    assert.equal(command, 'tccli');
+    assert.deepEqual(args.slice(0, 3), ['cdn', 'PurgeUrlsCache', '--cli-input-json']);
+    assert(!options.shell);
+    const { Urls } = JSON.parse(args[3]);
+    assert(Urls.length <= 1000 && args[3].length < 22000);
+    submitted.push(...Urls);
+    return { stdout: JSON.stringify({ TaskId: 'test-' + (++calls) }) };
+  };
+  await purgeTencentRoutes({ origin, paths: [...paths, paths[0]] }, execute);
+  assert(calls > 1);
+  assert.deepEqual(submitted, paths.map(path => origin + path));
+  await assert.rejects(purgeTencentRoutes({ origin: 'https://example.org', paths }, execute), /Invalid CDN target/);
+  for (const path of ['//example.org/foo.txt', '/api/../example.txt', '/components.txt?key=value', '/components.html']) {
+    await assert.rejects(purgeTencentRoutes({ origin, paths: [path] }, execute), /Invalid exported route/);
+  }
+  await assert.rejects(purgeTencentRoutes({ origin, paths: ['/components.txt'] }, async () => ({ stdout: '{}' })), /acknowledge/);
+});

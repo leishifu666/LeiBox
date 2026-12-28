@@ -30,6 +30,18 @@ npm run deploy:server:check
 
 ## 过期资源和备份
 
+### 路由缓存刷新
+
+准备和发布都会在发布目录写入 `route-purge.json`。其中的 `origin`、`release` 和 `paths` 分别标识站点、版本及新增、变化或退役的导出 RSC 路径。清单包含 Next 的平铺和嵌套路径，排除哈希资源和普通文本文件。
+
+如果站点使用腾讯云 CDN，先确认显式 RSC 路径的缓存键已忽略 `_rsc`，其他查询参数仍然绕过缓存。验证无参数刷新能让同一路径的预取请求失效后，在本机配置 [TCCLI](https://cloud.tencent.com/document/product/440/129328)，为发布账号授予该域名的 [PurgeUrlsCache](https://cloud.tencent.com/document/api/228/37870) 权限。将 `"routePurgeScript": "scripts/deploy/purge-tencent-cdn.mjs"` 加入本机 `.deploy/server.json`。此程序只接受 `https://leibox.pantoria.cn`，不能用于 EdgeOne 或其他供应商。不要把凭据写入仓库。
+
+发布器在保存服务器回执后、核对公网前运行 `node <routePurgeScript> <清单绝对路径>`。内置程序分批提交 URL 并打印任务 ID。提交成功只表示服务端已受理，仍需检查公网版本是否收敛。程序失败或超过 120 秒会中止后续验证并保留发布回执。只检查和只准备模式均不会提交刷新任务。其他 CDN 可提供遵守相同清单格式的独立程序。
+
+未配置刷新程序时仅生成清单，保持线上 RSC 缓存关闭，直至完成[过期与隔离验证](../../docs/ROUTE-CACHE.md)。发布密钥只更新静态文件，Node 服务脚本和 CDN 缓存上限需单独应用。
+
+### 资源保留
+
 生产服务器在每次发布成功后自动清理。接收器完成源站校验后原子替换 `.releases/current-manifest.json`，`leibox-cleanup.path` 监听该文件并启动 `leibox-cleanup.service`。清理等发布锁释放后独立运行。SSH 和宝塔终端调用同一个接收器时都生效。检查、仅打包和未写入正式清单的失败发布不会触发。公网验证与清理并行，清理失败保留日志，不回退已经发布的网站。
 
 正常保留最近两次发布备份。清理器也识别 `assets/motion/` 中带 24 位内容哈希的 HTML、JS、CSS 和字体。资源退出清单满 24 小时后，在下次清理时处理。

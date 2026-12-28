@@ -61,8 +61,22 @@ test('versioned runtime HTML, scripts and fonts are immutable and usable by opaq
   for (const url of [sample.documentUrl, ...sample.resources, manifest.chineseFontStylesheet]) {
     const response = await fetch(base + url, { method: 'HEAD' });
     assert.equal(response.status, 200, url);
-    assert.match(response.headers.get('cache-control'), /max-age=31536000,immutable/);
+    assert.match(response.headers.get('cache-control'), /max-age=604800,immutable/);
     assert.equal(response.headers.get('access-control-allow-origin'), '*');
     if (/\.woff2?$/.test(url)) assert.match(response.headers.get('content-type'), /font\/woff/);
+  }
+});
+
+test('declared freshness plus stale reuse on all static hosts stays within seven days', async () => {
+  for (const file of ['public/_headers', 'netlify.toml', 'docs/nginx/leibox-motion-static.conf']) {
+    const config = await fs.readFile(file, 'utf8');
+    const policies = config.split(/\r?\n/).filter(line => /cache-control.*max-age=/i.test(line));
+    assert(policies.length > 0, file);
+    for (const policy of policies) {
+      const age = Number(policy.match(/max-age=(\d+)/)[1]);
+      const stale = Number(policy.match(/stale-while-revalidate=(\d+)/)?.[1] ?? 0);
+      assert(age + stale <= 604800, file + ' ' + policy);
+      if (policy.includes('immutable')) assert.equal(age, 604800);
+    }
   }
 });

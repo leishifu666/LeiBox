@@ -141,3 +141,4 @@ __pycache__/
 /public/motion/entrance-*.html
 /public/motion/type-*.html
 /public/motion/garden-*.html
+.tmp/
