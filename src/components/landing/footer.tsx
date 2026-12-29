@@ -3,6 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { cubicBezier } from "motion";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, type ComponentProps } from "react";
 import { T, useLanguage } from "@/components/common/language-provider";
@@ -126,9 +127,13 @@ export function FooterGroups({ home }: { home: boolean }) {
     <div className="footer-groups">
       <div className="footer-brand">
         <FooterLink href={home ? "#home-top" : "/"} aria-label={t("LeiBox home")}><SiteLogo className="h-8" /></FooterLink>
-        <div>
-          <a href={`https://github.com/${PROJECT_REPO}`} target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://github.com/leishifu666" target="_blank" rel="noreferrer"><T>Lei Shifu</T></a>
+        <div className="footer-project">
+          <a href={`https://github.com/${PROJECT_REPO}`} aria-label={t("LeiBox on GitHub")} target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+        <div className="footer-identity">
+          <Image src="/landing/lei-shifu.webp" width={40} height={40} alt="" unoptimized />
+          <strong><T>Lei Shifu</T></strong>
+          <p><T>LeiBox maintainer</T> <span><T>AI visual designer</T></span></p>
         </div>
       </div>
       {groups.map(({ title, links }) => (
@@ -146,9 +151,28 @@ export function FooterGroups({ home }: { home: boolean }) {
           ))}
         </nav>
       ))}
+      <nav aria-label={t("Follow Lei Shifu")} className="footer-profiles">
+        <h3>{t("Follow Lei Shifu")}</h3>
+        {profiles.map(({ icon, format, label, href }) => (
+          <a key={icon} href={href} target="_blank" rel="noopener noreferrer" data-platform={icon}>
+            <Image src={`/landing/social/${icon}.${format}`} alt="" width={20} height={20} unoptimized />
+            {t(label)}
+          </a>
+        ))}
+      </nav>
     </div>
   );
 }
+
+// Local copies of the platforms' touch icons, Bilibili's favicon and the three sites' header marks.
+const profiles = [
+  { icon: "xhs", format: "png", label: "Xiaohongshu", href: "https://www.xiaohongshu.com/user/profile/6099461d000000000100a198" },
+  { icon: "douyin", format: "png", label: "Douyin", href: "https://www.douyin.com/user/MS4wLjABAAAA52vL_DY6wZ88oy716GEdXpbu8vOxeaBaNoVaDokNC3E" },
+  { icon: "bilibili", format: "png", label: "Bilibili", href: "https://space.bilibili.com/3537117812623519" },
+  { icon: "liblib", format: "svg", label: "LiblibAI", href: "https://www.liblib.art/userpage/bf12e75e802440c6adb32c6adefd3e5c/publish/model" },
+  { icon: "x", format: "svg", label: "Twitter", href: "https://x.com/LeiShifu79071" },
+  { icon: "github", format: "svg", label: "GitHub", href: "https://github.com/leishifu666" },
+];
 
 export function FooterBase({ home, backToTop = true }: { home: boolean; backToTop?: boolean }) {
   const { t } = useLanguage();

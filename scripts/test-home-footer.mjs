@@ -2,6 +2,32 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
 const baseURL = process.env.TEST_BASE_URL || "http://127.0.0.1:3001";
+async function checkProfiles(footer) {
+  const links = footer.locator(".footer-profiles a");
+  await links.first().scrollIntoViewIfNeeded();
+  await links.evaluateAll(items => Promise.all(items.map(a => a.querySelector("img").decode())));
+  const headings = await footer.locator(".footer-groups nav h3").evaluateAll(items =>
+    items.map(h => ({ x: h.getBoundingClientRect().left, y: h.getBoundingClientRect().top })));
+  assert.equal(headings.length, 5);
+  assert.ok(headings.every((h, i) => h.y === headings[0].y && (!i || h.x > headings[i - 1].x)));
+  const positions = await links.evaluateAll(items => items.map(a => a.getBoundingClientRect().toJSON()));
+  assert.ok(positions.every((r, i) => r.left === headings.at(-1).x && (!i || r.top >= positions[i - 1].bottom)),
+    "Social links should form the rightmost column of the footer");
+  const profiles = await links.evaluateAll(items => items.map(a => ({
+    url: a.href, target: a.target, label: a.innerText.trim(), visible: a.getClientRects().length > 0,
+  })));
+  assert.equal(profiles.length, 6);
+  assert.equal(new Set(profiles.map(p => new URL(p.url).hostname)).size, 6);
+  for (const { url, target, label, visible } of profiles) {
+    const { protocol, pathname } = new URL(url);
+    assert.equal(protocol, "https:");
+    assert.ok(!["/", "/user/self"].includes(pathname), `Expected a public profile at ${url}`);
+    assert.ok(label && visible, `Missing platform label for ${url}`);
+    assert.equal(target, "_blank");
+  }
+  assert.equal(await footer.locator(".footer-profiles a[href*='xiaohongshu.com/user/profile/']").count(), 1);
+}
+
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({ baseURL, viewport: { width: 1440, height: 900 } });
@@ -12,6 +38,7 @@ try {
   assert.equal(await mark.getAttribute("data-finish"), "dots");
   assert.equal(await mark.getAttribute("aria-hidden"), "true");
   await mark.scrollIntoViewIfNeeded();
+  await checkProfiles(home);
   const canvas = mark.locator("canvas");
   await page.waitForFunction(() => document.querySelector(".footer-wordmark canvas")?.width > 300);
   await page.evaluate(() => document.fonts.ready);
@@ -65,6 +92,7 @@ try {
   await page.waitForFunction(() => location.hash === "#home-top" && scrollY === 0);
   await home.locator('a[href="/docs"]').click();
   await page.locator('.site-footer[data-variant="docs"]').waitFor();
+  await checkProfiles(page.locator('.site-footer[data-variant="docs"]'));
   assert.equal(await page.locator(".footer-wordmark").count(), 0);
   await page.goBack();
   await home.waitFor();
@@ -79,7 +107,8 @@ try {
   for (const key of ["01", "03", "04", "05", "06", "07"]) {
     await options.getByRole("button", { name: new RegExp("^" + key) }).click();
     assert.equal(new URL(page.url()).searchParams.get("footer"), key);
-    assert.equal(await home.locator("nav").count(), 4);
+    assert.equal(await home.locator(".footer-groups nav:not(.footer-profiles)").count(), 4);
+    assert.equal(await home.locator(".footer-profiles a").count(), 6);
     assert.equal(await page.locator("#faq-heading").count(), 1);
     assert.equal(await home.locator(".question-list").count(), 0);
   }

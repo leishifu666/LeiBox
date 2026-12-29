@@ -114,7 +114,7 @@ export function HomeFooter() {
                 <h2 id="faq-heading">{t("FAQ")}</h2>
                 <QuestionList />
               </section>
-              <FooterGroups home />
+              <div className={styles.splitLinks}><FooterGroups home /></div>
             </div>
           ) : <FooterGroups home />}
           {(layout === "01" || layout === "06") && <Wordmark />}
